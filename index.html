@@ -78,6 +78,118 @@
   a:hover{color:var(--brass);}
   a:focus-visible, button:focus-visible{outline:2px solid var(--brass-deep); outline-offset:3px;}
 
+  /* --- SIDE NAVIGATION STYLES --- */
+  .nav-toggle-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .nav-toggle-btn:hover {
+    border-color: var(--brass);
+    background: var(--paper);
+  }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 26, 23, 0.4);
+    backdrop-filter: blur(2px);
+    z-index: 1002;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .nav-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .side-nav {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100%;
+    background: var(--paper);
+    border-left: 1px solid var(--rule);
+    z-index: 1003;
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: right 0.3s ease;
+    box-shadow: -8px 0 24px rgba(0,0,0,0.1);
+  }
+  .side-nav.active {
+    right: 0;
+  }
+
+  .nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1rem;
+  }
+  .nav-header h3 {
+    font-family: 'Fraunces', serif;
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--ink-soft);
+    line-height: 1;
+  }
+
+  .nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 1rem;
+    color: var(--ink);
+    font-weight: 500;
+    display: block;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover {
+    color: var(--brass);
+  }
+
+  .nav-footer {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+  }
+
+  /* --- EXISTING PAGE STYLES --- */
   .wrap{
     max-width:var(--max);
     margin:0 auto;
@@ -274,10 +386,38 @@
 </style>
 </head>
 <body>
+
 <marquee behavior="scroll" direction="left" scrollamount="8" style="background-color: #ffcc00; color: #000; font-family: sans-serif; font-weight: bold; padding: 10px; font-size: 16px;">
   🚧 UNDER DEVELOPMENT — CHECK BACK SOON! 🚧
 </marquee>
-<header class="hero">
+
+<!-- Toggle Button -->
+<button class="nav-toggle-btn" id="openNav" aria-label="Open Navigation">
+  ☰ Menu
+</button>
+
+<!-- Navigation Overlay & Sidebar Drawer -->
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="side-nav" id="sideNav">
+  <div>
+    <div class="nav-header">
+      <h3>Navigation</h3>
+      <button class="close-btn" id="closeNav" aria-label="Close Navigation">&times;</button>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-item">About</a></li>
+      <li><a href="#app" class="nav-item">App (Crush Counter)</a></li>
+      <li><a href="#artcon1" class="nav-item">Art Con 1 Results</a></li>
+      <li><a href="#webcomics" class="nav-item">Webcomics</a></li>
+      <li><a href="#music" class="nav-item">Music & Violin</a></li>
+    </ul>
+  </div>
+  <div class="nav-footer">
+    RD Osio Portfolio &copy;
+  </div>
+</nav>
+
+<header class="hero" id="hero">
   <div class="staff" aria-hidden="true">
     <span></span><span></span><span></span><span></span>
   </div>
@@ -288,7 +428,7 @@
 
 <div class="wrap" style="padding-top:0;">
 
-  <section>
+  <section id="app">
     <div class="section-head">
       <h2>App</h2>
       <span class="tag">android</span>
@@ -302,7 +442,21 @@
     </a>
   </section>
 
-  <section>
+  <section id="artcon1">
+    <div class="section-head">
+      <h2>Contest</h2>
+      <span class="tag">art con 1</span>
+    </div>
+    <a class="app-card" href="artcon1_result.html">
+      <span class="app-glyph" style="background: linear-gradient(160deg, #ffc417, #7a5c00);" aria-hidden="true">🏆</span>
+      <span class="app-copy">
+        <h3>Art Con 1 Official Results</h3>
+        <p>Theme: "TO MY CRUSH" — view the winners and full breakdown.</p>
+      </span>
+    </a>
+  </section>
+
+  <section id="webcomics">
     <div class="section-head">
       <h2>Webcomics</h2>
       <span class="tag">webtoon canvas</span>
@@ -313,7 +467,7 @@
     <p><a class="comic-link" href="https://www.webtoons.com/p/community/en/u/_caud8">Read the comics on WEBTOON &rarr;</a></p>
   </section>
 
-  <section>
+  <section id="music">
     <div class="section-head">
       <h2>Violin & Songwriting</h2>
       <span class="tag">music</span>
@@ -332,10 +486,36 @@
   </footer>
 
 </div>
+
 <script>
+  // Page View Tracker Script
   fetch("https://rdosio.vercel.app/?page=" + encodeURIComponent(window.location.href))
     .then(response => console.log("View logged"))
     .catch(error => console.error("Error logging view:", error));
+
+  // Side Navigation Drawer JavaScript
+  const openNav = document.getElementById('openNav');
+  const closeNav = document.getElementById('closeNav');
+  const sideNav = document.getElementById('sideNav');
+  const navOverlay = document.getElementById('navOverlay');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  function toggleMenu() {
+    sideNav.classList.toggle('active');
+    navOverlay.classList.toggle('active');
+  }
+
+  openNav.addEventListener('click', toggleMenu);
+  closeNav.addEventListener('click', toggleMenu);
+  navOverlay.addEventListener('click', toggleMenu);
+
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      sideNav.classList.remove('active');
+      navOverlay.classList.remove('active');
+    });
+  });
 </script>
+  
 </body>
 </html>
