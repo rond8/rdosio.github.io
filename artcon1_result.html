@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crush Counter Art Con 1 — Official Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#4f0099;--bg2:#3a0073;--card:#fff;--ink:#2a1450;--mute:#6b5a8e;--line:#ece6f7;--gold:#ffc417;--goldd:#7a5c00;--pur:#5b1fc4;--red:#e11d48;--chip:#f6f2fc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#1f0f3d;--ink:#f3ecff;--mute:#b6a6d8;--line:#3a2663;--chip:#2a1752}}
+:root[data-theme="dark"]{--card:#1f0f3d;--ink:#f3ecff;--mute:#b6a6d8;--line:#3a2663;--chip:#2a1752}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0,var(--bg),var(--bg2));background-color:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:0}
+.hearts svg{position:absolute;width:clamp(70px,14vw,170px);opacity:.85}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 16px 48px}
+.hero{text-align:center;color:#fff;padding:24px 0 8px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.14);padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+h1{font:800 clamp(34px,9vw,60px)/1.02 "Baloo 2",Inter,sans-serif;color:var(--gold);margin:14px 0 6px;text-transform:uppercase;-webkit-text-stroke:2px var(--goldd);paint-order:stroke fill;letter-spacing:.01em}
+.hero p{margin:0 auto;max-width:520px;opacity:.92}
+.card{background:var(--card);border-radius:22px;padding:22px 18px;margin-top:20px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+h2{font:800 22px "Baloo 2",Inter,sans-serif;margin:0 0 4px;color:var(--pur)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#c9a8ff}}
+:root[data-theme="dark"] h2{color:#c9a8ff}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.podium{display:grid;gap:10px}
+.win{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:14px;border-radius:16px;background:var(--chip);border:1px solid var(--line)}
+.win.first{background:linear-gradient(135deg,#ffe27a,#ffc417);color:#3b2a00;border:0}
+.medal{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 17px "Baloo 2",sans-serif;background:#d9d9e3;color:#333}
+.first .medal{background:#fff;font-size:24px}
+.win:nth-child(3) .medal{background:#d39a62;color:#3b2200}
+.nm{font:800 20px/1.1 "Baloo 2",sans-serif}
+.art{font-size:13px;opacity:.8}
+.pts{font:800 22px "Baloo 2",sans-serif;text-align:right;white-space:nowrap}
+.pts small{display:block;font:600 11px Inter;opacity:.7}
+.tag{display:inline-block;background:#7a5c00;color:#fff;font:700 10px Inter;letter-spacing:.08em;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px;font-size:15px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;padding:8px 6px;border-bottom:2px solid var(--line)}
+td{padding:11px 6px;border-bottom:1px solid var(--line)}
+td.n{font-weight:700}td.f{font-weight:800;color:var(--pur)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) td.f{color:#c9a8ff}}
+:root[data-theme="dark"] td.f{color:#c9a8ff}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:5px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pur),#a06bff)}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.how div{background:var(--chip);border-radius:14px;padding:14px;text-align:center}
+.how b{display:block;font:800 30px "Baloo 2",sans-serif;color:var(--pur)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .how b{color:#c9a8ff}}
+.thanks p{margin:.4em 0}
+.btn{display:inline-block;margin-top:10px;background:var(--gold);color:#3b2a00;font:800 17px "Baloo 2",sans-serif;padding:12px 22px;border-radius:99px;text-decoration:none;box-shadow:0 4px 0 var(--goldd)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--goldd)}
+.center{text-align:center}
+footer{text-align:center;color:#fff;opacity:.75;font-size:13px;margin-top:22px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b4dff"/><stop offset="1" stop-color="#4a12b8"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#b3002b"/></linearGradient>
+<linearGradient id="gy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#c78a00"/></linearGradient>
+<symbol id="h" viewBox="0 0 100 90"><path d="M50 88C20 62 2 44 2 25 2 11 13 2 27 2c10 0 18 5 23 13C55 7 63 2 73 2c14 0 25 9 25 23 0 19-18 37-48 63z"/><path d="M50 88 27 2M50 88 73 2M50 88 2 25M50 88 98 25M50 15v73" stroke="rgba(255,255,255,.22)" stroke-width="1.5" fill="none"/></symbol>
+</defs></svg>
+<div class="hearts" aria-hidden="true">
+<svg style="left:-2%;top:2%;transform:rotate(-12deg)" fill="url(#gp)"><use href="#h"/></svg>
+<svg style="right:-2%;top:4%;transform:rotate(10deg)" fill="url(#gr)"><use href="#h"/></svg>
+<svg style="left:2%;bottom:3%;transform:rotate(14deg)" fill="url(#gy)"><use href="#h"/></svg>
+<svg style="right:1%;bottom:2%;transform:rotate(-8deg)" fill="url(#gp)"><use href="#h"/></svg>
+</div>
+<main>
+<header class="hero">
+<span class="eyebrow">Official Results</span>
+<h1>Crush Counter<br>Art Con 1</h1>
+<p>Theme: <b>“TO MY CRUSH”</b><br>Congratulations to all the artists who poured their hearts out! 💜</p>
+</header>
+
+<section class="card">
+<h2>The Winners</h2>
+<p class="sub">Final score = 50% judges + 50% public votes</p>
+<div class="podium">
+<div class="win first"><div class="medal">👑</div><div><div class="nm">FATIMART<span class="tag">CHAMPION</span></div><div class="art">ENT-002 · “not chosen”</div></div><div class="pts">63.05<small>PTS</small></div></div>
+<div class="win"><div class="medal">2nd</div><div><div class="nm">SUQ</div><div class="art">ENT-004 · “me and her”</div></div><div class="pts">60.10<small>PTS</small></div></div>
+<div class="win"><div class="medal">3rd</div><div><div class="nm">KIAN RAMOS</div><div class="art">ENT-001 · “My first try”</div></div><div class="pts">57.80<small>PTS</small></div></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Full Breakdown</h2>
+<p class="sub">Judges’ scores are out of 100 · 176 total public votes</p>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Entry</th><th>Judges</th><th>Public votes</th><th>Final</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="n">FATIMART</td><td>96</td><td>53 · 30.1%<div class="bar"><i style="width:30.1%"></i></div></td><td class="f">63.05</td></tr>
+<tr><td>2</td><td class="n">SUQ</td><td>98</td><td>39 · 22.2%<div class="bar"><i style="width:22.2%"></i></div></td><td class="f">60.10</td></tr>
+<tr><td>3</td><td class="n">KIAN RAMOS</td><td>94</td><td>38 · 21.6%<div class="bar"><i style="width:21.6%"></i></div></td><td class="f">57.80</td></tr>
+<tr><td>4</td><td class="n">ACE NG LIPA</td><td>74</td><td>37 · 21.0%<div class="bar"><i style="width:21%"></i></div></td><td class="f">47.50</td></tr>
+<tr><td>5</td><td class="n">ANNNNNNNN</td><td>82</td><td>9 · 5.1%<div class="bar"><i style="width:5.1%"></i></div></td><td class="f">43.55</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card">
+<h2>How It Was Scored</h2>
+<p class="sub">Two equal halves, one final ranking.</p>
+<div class="how"><div><b>50%</b>Judge’s score</div><div><b>50%</b>Public votes</div></div>
+</section>
+
+<section class="card thanks center">
+<h2>Thank You!</h2>
+<p>Thank you to everyone who voted and to our judge, <a href="https://web.facebook.com/ton.pacano" target="_blank" rel="noopener"><b>Sir Ton</b></a>, for lending his eye to every entry.</p>
+<p><b>Winners will be contacted for their prizes.</b></p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter&amp;pcampaignid=web_share" target="_blank" rel="noopener">Get Crush Counter on Google Play</a>
+</section>
+<footer>Crush Counter Art Con 1 · Final results</footer>
+</main>
+</body>
+</html>
