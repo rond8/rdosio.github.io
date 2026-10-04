@@ -1,0 +1,117 @@
+:root{
+  --bg:#1a1640; --panel:#26215a; --line:#3d3784; --text:#f4f2ff; --muted:#b0abdc;
+  --red:#ff5d73; --cyan:#2ee6d6; --gold:#ffd23f; --face:#fffdf7; --ink:#1a1640; --ok:#3ddc84;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--text);font:600 17px/1.5 "Nunito",system-ui,sans-serif;min-height:100vh;
+  background:radial-gradient(900px 500px at 80% -10%,#3a2f9a55,transparent 60%),var(--bg)}
+[hidden]{display:none!important}
+.top{padding:14px 20px}
+.logo{background:none;border:0;color:var(--gold);font:400 1.5rem "Lilita One",sans-serif;cursor:pointer;padding:0}
+main{max-width:680px;margin:0 auto;padding:8px 20px 64px}
+
+h1{font:400 clamp(2.1rem,7vw,3.2rem)/1.05 "Lilita One",sans-serif;margin:8px 0 12px}
+h2{font:400 1.35rem "Lilita One",sans-serif;margin:28px 0 10px}
+.lead{color:var(--muted);margin:0 0 20px}
+.muted{color:var(--muted)}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;color:var(--text);background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:800}
+button:hover:not(:disabled){border-color:var(--cyan)}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.primary:hover:not(:disabled){background:#ffe27a;border-color:#ffe27a}
+.ghost{background:transparent}
+.x{padding:6px 12px}
+input:not([type=radio]):not([type=checkbox]),select,textarea{width:100%;color:var(--text);background:#14113a;border:2px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{margin:6px 0}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:18px 0}
+.check input{margin-top:6px}
+details{margin:16px 0;padding:10px 14px;background:#14113a;border-radius:10px}
+summary{cursor:pointer;font-weight:800}
+
+.row{display:flex;gap:10px;margin:14px 0}
+.wrap{flex-wrap:wrap}
+.inline{display:flex;gap:10px;margin:10px 0}
+.inline button{white-space:nowrap}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:20px}
+.msg{min-height:1.5em;margin:10px 0 0;color:var(--muted)}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--red)}
+
+/* sets */
+.grid{display:grid;gap:12px}
+.setcard{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.setcard b{font-size:1.15rem}
+.setcard .row{margin:8px 0 0}
+
+/* editor rows */
+.crow{display:grid;grid-template-columns:28px 1fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px}
+.idx{color:var(--muted);text-align:center}
+@media(max-width:560px){.crow{grid-template-columns:1fr auto}.crow .idx{display:none}.crow input:nth-of-type(2){grid-column:1}}
+
+/* lobby */
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:800;margin-bottom:6px;padding:0}
+.pick{display:block;margin:0 0 8px;cursor:pointer;font-weight:600}
+.pick input{position:absolute;opacity:0}
+.pick span{display:block;padding:10px 14px;border:2px solid var(--line);border-radius:10px;font-weight:800;background:#14113a}
+.pick small{display:block;color:var(--muted);font-weight:600}
+.pick input:checked+span{border-color:var(--gold);background:#3a2f7a}
+.pick input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+#plist{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+#plist li{display:flex;gap:10px;align-items:center;background:#14113a;border-radius:10px;padding:8px 12px}
+.pname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{padding:4px 14px}
+.chip.t0,.t0 .pts{color:var(--red)} .chip.t1,.t1 .pts{color:var(--cyan)}
+.chip.t0{border-color:var(--red)} .chip.t1{border-color:var(--cyan)}
+.invite{margin:16px 0;padding:14px;border:2px dashed var(--gold);border-radius:12px}
+.invite p{margin:0 0 8px}
+#start{width:100%;margin-top:14px}
+
+/* game */
+.score{display:flex;gap:10px;flex-wrap:wrap}
+.team{flex:1 1 140px;background:var(--panel);border:2px solid var(--line);border-left:8px solid var(--red);border-radius:12px;padding:8px 14px;display:grid}
+.team.t1{border-left-color:var(--cyan)}
+.team.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.team.on.t0{border-left-color:var(--red)} .team.on.t1{border-left-color:var(--cyan)}
+.team b{font-weight:800}
+.pts{font:400 2rem/1 "Lilita One",sans-serif}
+.team small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.turn{margin:16px 0 8px;font-weight:800;min-height:1.5em}
+.timer{position:relative;height:14px;background:#14113a;border-radius:8px;overflow:hidden;margin-bottom:12px}
+#tbar{display:block;height:100%;background:var(--cyan);transform-origin:left}
+#tsec{position:absolute;right:8px;top:-4px;font-size:.8rem;color:var(--text)}
+.items{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.items button{flex:1 1 150px}
+.items small{display:block;color:var(--muted);font-weight:600}
+
+.face{background:var(--face);color:var(--ink);border-radius:16px;padding:20px 22px;margin:8px 0 14px;border:4px solid #fff;box-shadow:0 8px 0 #0006}
+.face small{color:#6a64a8;font-weight:800}
+.face h2{font:400 1.7rem/1.2 "Lilita One",sans-serif;margin:4px 0 14px;white-space:pre-wrap}
+.face .muted{color:#6a64a8}
+.face input{color:var(--ink);background:#fff;border-color:#bbb6ee}
+.face .primary{border-color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{background:#fff;color:var(--ink);border:2px solid #bbb6ee;text-align:left}
+.opt:hover:not(:disabled){background:#efeaff;border-color:var(--ink)}
+.res{font-weight:800;font-size:1.1rem;margin:0 0 6px}
+.res.ok{color:#128a4a} .res.bad{color:#c9203a}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin:14px 0 22px}
+.card{aspect-ratio:3/4;padding:0;border:3px solid #fff;border-radius:12px;font:400 1.5rem "Lilita One",sans-serif;color:var(--gold);
+  background:repeating-linear-gradient(45deg,#4a41b8 0 8px,#3b33a0 8px 16px)}
+.card:hover:not(:disabled){transform:translateY(-4px);border-color:var(--gold)}
+.card:disabled{opacity:1;cursor:default}
+.card.ok{background:#1f7a4a;color:#fff} .card.bad{background:#8a2a44;color:#fff}
+.card.open{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+
+@media (prefers-reduced-motion:no-preference){
+  .card{transition:transform .12s}
+  #tbar{transition:transform .1s linear}
+  .face.in{animation:flip .35s ease-out}
+  @keyframes flip{from{transform:rotateY(90deg)}to{transform:none}}
+}
+@media (max-width:420px){body{font-size:16px}.panel{padding:14px}.face{padding:16px}}

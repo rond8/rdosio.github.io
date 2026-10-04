@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card Arena – make a question set and play with friends</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="card.css">
+</head>
+<body>
+<header class="top"><button id="logo" class="logo">Card Arena</button></header>
+<main>
+<div class="ad-container" style="text-align: center; margin: 20px 0;">
+    <script>(function(s){s.dataset.zone='11952184',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</div>
+  <!-- HOME -->
+  <section id="home">
+    <h1>Write the questions. Flip a card. Beat your friends.</h1>
+    <p class="lead">Build a set, then play solo, 1v1, or team fight. Invite players with a link.</p>
+    <div class="row wrap">
+      <button id="newSet" class="primary">Create a set</button>
+      <button id="browse">Browse shared sets</button>
+    </div>
+    <div class="inline"><input id="joinCode" placeholder="Room code" aria-label="Room code"><button id="joinBtn">Join a game</button></div>
+    <div class="inline"><input id="setCode" placeholder="Set code" aria-label="Set code"><button id="loadSet">Load set from database</button></div>
+    <p id="homeMsg" class="msg" role="status"></p>
+    <h2>My sets</h2>
+    <div id="mySets" class="grid"></div>
+    <div id="sharedBox" hidden><h2>Shared sets</h2><div id="shared" class="grid"></div></div>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="edit" hidden>
+    <h1>Your set</h1>
+    <div class="panel">
+      <label for="title">Set title</label>
+      <input id="title" maxlength="60" placeholder="e.g. Data Structures midterm">
+      <label for="amode">How players answer</label>
+      <select id="amode">
+        <option value="type">Type the answer</option>
+        <option value="mc">Multiple choice (built from your other answers)</option>
+      </select>
+      <h2>Cards</h2>
+      <div id="rows"></div>
+      <div class="row wrap"><button id="addRow">Add card</button></div>
+      <details>
+        <summary>Paste many cards at once</summary>
+        <p class="muted">One per line: <b>question | answer</b>. A tab works too, so you can paste two columns from a spreadsheet. For several accepted answers, separate them with ;</p>
+        <textarea id="bulk" rows="5"></textarea>
+        <button id="bulkBtn">Add these cards</button>
+      </details>
+      <label class="check"><input type="checkbox" id="pub"> Show this set in Browse (otherwise only people with its set code can open it)</label>
+      <div class="row wrap">
+        <button id="saveLocal">Save on this device</button>
+        <button id="saveSheet">Save to database</button>
+        <button id="playSet" class="primary">Save and play</button>
+      </div>
+      <p id="editMsg" class="msg" role="status"></p>
+    </div>
+  </section>
+
+  <!-- JOIN (guest) -->
+  <section id="join" hidden>
+    <h1>Join a game</h1>
+    <div class="panel">
+      <label for="gname">Your name</label>
+      <input id="gname" maxlength="20" autocomplete="nickname">
+      <label for="gcode">Room code</label>
+      <input id="gcode">
+      <button id="gjoin" class="primary">Join</button>
+      <p id="joinMsg" class="msg" role="status"></p>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="lobby" hidden>
+    <h1 id="lobTitle"></h1>
+    <p id="lobSub" class="lead"></p>
+    <div class="panel">
+      <div class="hostonly">
+        <fieldset>
+          <legend>Game mode</legend>
+          <label class="pick"><input type="radio" name="gm" value="solo" checked><span>Solo<small>Play the whole deck yourself</small></span></label>
+          <label class="pick"><input type="radio" name="gm" value="duel"><span>1v1<small>Two players take turns</small></span></label>
+          <label class="pick"><input type="radio" name="gm" value="team"><span>Team fight<small>Red vs Blue, players rotate</small></span></label>
+        </fieldset>
+        <label for="secs">Seconds per question</label>
+        <select id="secs"><option>15</option><option selected>20</option><option>30</option><option>45</option></select>
+        <label for="hname">Your name</label>
+        <input id="hname" maxlength="20">
+        <button id="createLobby" class="primary">Create lobby</button>
+      </div>
+      <h2>Players</h2>
+      <ul id="plist"></ul>
+      <div class="inline hostonly"><input id="lname" maxlength="20" placeholder="Add a player on this device" aria-label="Add a player on this device"><button id="addLocal">Add</button></div>
+      <div id="invite" class="invite hostonly" hidden>
+        <p id="inviteMsg"></p>
+        <div class="inline"><input id="link" readonly aria-label="Invite link"><button id="copy">Copy link</button></div>
+      </div>
+      <button id="start" class="primary hostonly">Start game</button>
+      <p id="lobMsg" class="msg" role="status"></p>
+      <p id="wait" class="muted" hidden>Waiting for the host to start…</p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" hidden>
+    <div id="score" class="score"></div>
+    <p id="turn" class="turn" aria-live="polite"></p>
+    <div id="timer" class="timer" hidden><i id="tbar"></i><b id="tsec"></b></div>
+    <div id="items" class="items" hidden aria-label="Power-up items"></div>
+    <div id="panel" class="face" hidden></div>
+    <div class="row wrap">
+      <button id="rand" class="primary" hidden>Random card</button>
+      <button id="skip" class="ghost" hidden>Skip turn</button>
+    </div>
+    <div id="cards" class="cards"></div>
+    <button id="leave" class="ghost">Leave game</button>
+  </section>
+
+  <!-- END -->
+  <section id="end" hidden>
+    <h1 id="endTitle"></h1>
+    <div id="final" class="score"></div>
+    <div class="row wrap">
+      <button id="again" class="primary">Play again</button>
+      <button id="leave2" class="ghost">Leave</button>
+    </div>
+    <p id="endWait" class="muted" hidden>Waiting for the host…</p>
+  </section>
+
+</main>
+<script src="card.js"></script>
+</body>
+</html>
