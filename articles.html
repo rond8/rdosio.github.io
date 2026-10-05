@@ -95,6 +95,45 @@
       color: var(--ink-soft);
     }
 
+    .page-views {
+      margin: 1rem 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .most-read {
+      margin-bottom: 1.5rem;
+      padding: 1.1rem 1.25rem;
+      border-left: 4px solid var(--brass);
+      background: var(--panel);
+    }
+
+    .most-read-label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-family: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass-deep);
+    }
+
+    .most-read a {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      line-height: 1.15;
+      font-weight: 500;
+    }
+
+    .most-read-count {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
     .article-list {
       display: grid;
       gap: 1rem;
@@ -154,6 +193,14 @@
       font-size: 1.2rem;
     }
 
+    .article-views {
+      display: block;
+      margin-top: 0.8rem;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+
     @media (max-width: 640px) {
       .top-bar,
       .page-header,
@@ -175,31 +222,103 @@
     <span class="eyebrow">Writing</span>
     <h1>Articles</h1>
     <p class="intro">Essays, interviews, and cultural commentary on films, visual art, and the creative process.</p>
+    <p class="page-views" id="page-views" aria-live="polite">Loading page views...</p>
   </header>
 
   <main class="page-shell">
+    <aside class="most-read" id="most-read" aria-live="polite" hidden>
+      <span class="most-read-label">Most read</span>
+      <a id="most-read-link" href="#">Loading article...</a>
+      <span class="most-read-count" id="most-read-count"></span>
+    </aside>
     <section class="article-list" aria-label="Article list">
-      <a class="article-card" href="articles/forgotten-island-article.html">
+      <a class="article-card" href="articles/forgotten-island-article.html" data-slug="forgotten-island">
         <span class="article-tag">Essay</span>
         <h2>Forgotten Island: What’s Actually Filipino and What’s Hollywood Fantasy</h2>
         <p>A fact-checking look at DreamWorks’ most Filipino-feeling film and what parts are real, remixable myth, and pure cinematic invention.</p>
         <span class="article-link">Read article</span>
+        <span class="article-views">Loading views...</span>
       </a>
 
-      <a class="article-card" href="Balancing%20Precision%20and%20Passion_%20An%20Interview%20with%20Ton%20Ave%20_%20RD%20Osio.html">
+      <a class="article-card" href="Balancing%20Precision%20and%20Passion_%20An%20Interview%20with%20Ton%20Ave%20_%20RD%20Osio.html" data-slug="main">
         <span class="article-tag">Interview</span>
         <h2>Balancing Precision and Passion: An Interview with Ton Ave</h2>
         <p>A conversation with a corporate auditor by day and a realism artist by night—on craft, critique, and the value of patience.</p>
         <span class="article-link">Read interview</span>
+        <span class="article-views">Loading views...</span>
       </a>
 
-      <a class="article-card" href="ton-ave-interview.html">
+      <a class="article-card" href="ton-ave-interview.html" data-slug="main">
         <span class="article-tag">Profile</span>
         <h2>Ton Ave Interview</h2>
         <p>A more direct portrait of Ton Ave, their creative process, and what it means to keep making art in the middle of a structured life.</p>
         <span class="article-link">Read profile</span>
+        <span class="article-views">Loading views...</span>
       </a>
     </section>
   </main>
+
+  <script>
+    (function () {
+      var api = 'https://byzdfbsgpycavidwidzr.supabase.co/rest/v1';
+      var key = 'sb_publishable_dW6K3Pd1VKhzgEaph7wdSw_LZn9t9-Q';
+      var headers = { apikey: key, 'Content-Type': 'application/json' };
+      var cards = Array.from(document.querySelectorAll('.article-card[data-slug]'));
+      var pageViews = document.getElementById('page-views');
+      var mostRead = document.getElementById('most-read');
+
+      fetch(api + '/rpc/increment_page_view', {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({ p_slug: 'articles' })
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error(response.status);
+          return response.json();
+        })
+        .then(function (views) {
+          pageViews.textContent = Number(views).toLocaleString() + ' page views';
+        })
+        .catch(function () {
+          pageViews.textContent = 'Page views unavailable';
+        });
+
+      var slugs = Array.from(new Set(cards.map(function (card) { return card.dataset.slug; })));
+      var filter = 'in.(' + slugs.join(',') + ')';
+      fetch(api + '/page_views?slug=' + encodeURIComponent(filter) + '&select=slug,views', {
+        headers: headers
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error(response.status);
+          return response.json();
+        })
+        .then(function (rows) {
+          var viewsBySlug = {};
+          rows.forEach(function (row) { viewsBySlug[row.slug] = Number(row.views) || 0; });
+
+          cards.forEach(function (card) {
+            var views = viewsBySlug[card.dataset.slug] || 0;
+            card.querySelector('.article-views').textContent = views.toLocaleString() + (views === 1 ? ' view' : ' views');
+          });
+
+          var popular = cards.reduce(function (current, card) {
+            return !current || (viewsBySlug[card.dataset.slug] || 0) > (viewsBySlug[current.dataset.slug] || 0) ? card : current;
+          }, null);
+
+          if (popular) {
+            document.getElementById('most-read-link').href = popular.href;
+            document.getElementById('most-read-link').textContent = popular.querySelector('h2').textContent;
+            var count = viewsBySlug[popular.dataset.slug] || 0;
+            document.getElementById('most-read-count').textContent = count.toLocaleString() + (count === 1 ? ' view' : ' views');
+            mostRead.hidden = false;
+          }
+        })
+        .catch(function () {
+          cards.forEach(function (card) {
+            card.querySelector('.article-views').textContent = 'Views unavailable';
+          });
+        });
+    })();
+  </script>
 </body>
 </html>
