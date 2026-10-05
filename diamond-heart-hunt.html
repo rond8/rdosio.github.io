@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catch the Glow: The Diamond Heart Hunt Event Lands on Crush Counter!</title>
+  <meta name="description" content="Catch floating Diamond Hearts in the Crush Counter App and win MLBB Diamonds or Roblox Robux. Daily hunts until October 14, 2026.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Catch the Glow: The Diamond Heart Hunt Event Lands on Crush Counter!">
+  <meta property="og:description" content="Catch floating Diamond Hearts in the Crush Counter App and win MLBB Diamonds or Roblox Robux. Daily hunts until October 14, 2026.">
+  <meta property="og:image" content="../images/diamond-heart.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --paper: #fbf9ff;
+      --violet: #7c3aed;
+      --pink: #ec4899;
+      --cyan: #22d3ee;
+      --line: rgba(0,0,0,.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .bar { height: 5px; background: linear-gradient(90deg, var(--pink), var(--violet), var(--cyan)); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 768px) { .wrap { padding: 0 40px; } }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0;
+      font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(0,0,0,.6); }
+    nav a { color: inherit; text-decoration: none; }
+    nav a:hover { color: var(--violet); }
+
+    /* Hero */
+    .hero { display: grid; gap: 32px; padding: 24px 0 56px; align-items: center; }
+    @media (min-width: 860px) { .hero { grid-template-columns: 1.15fr .85fr; gap: 56px; } }
+    .kicker { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--violet); margin-bottom: 18px; }
+    h1 { font-family: 'Fraunces', serif; font-weight: 700; letter-spacing: -.03em; line-height: .95;
+      font-size: clamp(38px, 7vw, 66px); margin: 0 0 22px; }
+    h1 em { font-weight: 300; font-style: italic; background: linear-gradient(90deg, var(--violet), var(--pink));
+      -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { font-size: 17px; line-height: 1.75; color: rgba(26,26,26,.8); margin: 0; max-width: 560px; }
+    .hero figure { margin: 0; }
+    .hero img { width: 100%; height: auto; display: block; border-radius: 24px;
+      box-shadow: 0 24px 60px -20px rgba(124,58,237,.55); }
+
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .chip { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+    .chip.live { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .chip.live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: #34d399; margin-right: 8px; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 50% { opacity: .3; } }
+
+    /* Article body */
+    article { max-width: 720px; margin: 0 auto; padding-bottom: 40px; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -.02em;
+      font-size: clamp(26px, 4vw, 34px); margin: 56px 0 14px; line-height: 1.1; }
+    article p { font-size: 16px; line-height: 1.85; color: rgba(26,26,26,.82); margin: 0 0 16px; }
+
+    /* Schedule cards */
+    .sessions { display: grid; gap: 16px; margin-top: 22px; }
+    @media (min-width: 600px) { .sessions { grid-template-columns: 1fr 1fr; } }
+    .card { border: 1px solid var(--line); background: #fff; border-radius: 20px; padding: 22px; }
+    .card .label { font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--violet); }
+    .card .time { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; margin: 8px 0 4px; letter-spacing: -.02em; }
+    .card .hearts { font-size: 14px; color: rgba(0,0,0,.6); }
+    .card .hearts b { color: var(--ink); font-size: 22px; font-family: 'Fraunces', serif; }
+
+    /* Prizes */
+    .prizes { display: grid; gap: 16px; margin-top: 22px; }
+    @media (min-width: 600px) { .prizes { grid-template-columns: 1fr 1fr; } }
+    .prize { border-radius: 20px; padding: 24px; color: #fff; }
+    .prize.mlbb { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+    .prize.roblox { background: linear-gradient(135deg, #ec4899, #f97316); }
+    .prize .game { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+    .prize .amt { font-family: 'Fraunces', serif; font-size: 40px; font-weight: 700; letter-spacing: -.03em; margin-top: 8px; line-height: 1; }
+    .prize .amt small { font-size: 16px; font-weight: 400; opacity: .9; letter-spacing: 0; }
+
+    /* Steps */
+    ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
+    ol.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start;
+      font-size: 16px; line-height: 1.7; color: rgba(26,26,26,.85); }
+    ol.steps li::before { content: counter(s); width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center; font-family: 'Fraunces', serif; font-weight: 700; font-size: 18px;
+      background: var(--ink); color: #fff; }
+
+    /* CTA */
+    .cta { margin: 56px 0 0; border-radius: 28px; padding: 28px; color: #fff; display: grid; gap: 24px; align-items: center;
+      background: linear-gradient(160deg, #ff69b4, #a855f7 55%, #7c3aed); }
+    @media (min-width: 700px) { .cta { grid-template-columns: 1fr 240px; padding: 36px; } }
+    .cta h2 { color: #fff; margin: 0 0 10px; }
+    .cta p { color: rgba(255,255,255,.92); }
+    .btn { display: inline-block; margin-top: 8px; padding: 14px 22px; border-radius: 999px; background: #fff; color: var(--ink);
+      font-weight: 600; font-size: 14px; text-decoration: none; }
+    .btn:hover { transform: translateY(-1px); }
+    .cta img { width: 100%; max-width: 240px; height: auto; border-radius: 16px; justify-self: center; display: block; }
+
+    footer { border-top: 1px solid var(--line); background: #fff; margin-top: 64px; }
+    footer .grid { display: grid; gap: 24px; padding: 36px 0; font-size: 12px; line-height: 1.7; color: rgba(0,0,0,.6); }
+    @media (min-width: 768px) { footer .grid { grid-template-columns: 1.2fr .8fr; } footer .grid > div:last-child { text-align: right; } }
+    footer strong { font-family: 'Fraunces', serif; font-size: 14px; color: #000; }
+  </style>
+</head>
+<body>
+  <div class="bar"></div>
+
+  <div class="wrap">
+    <nav>
+      <a href="../index.html">&larr; Home</a>
+      <span>Crush Counter / Events</span>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <span class="kicker">Limited-time event</span>
+        <h1>Catch the Glow: <em>The Diamond Heart Hunt</em> Lands on Crush Counter!</h1>
+        <p class="lede">Calling all Mobile Legends: Bang Bang (MLBB) and Roblox enthusiasts! A brand-new event has officially gone live inside the Crush Counter App. If you love snagging free in-game currency without breaking a sweat, this is your chance to score rewards before time runs out.</p>
+        <div class="meta">
+          <span class="chip live">Live now</span>
+          <span class="chip">Until Oct 14, 2026</span>
+          <span class="chip" id="daysLeft" hidden></span>
+        </div>
+      </div>
+      <figure>
+        <img src="../images/diamond-heart.jpg" alt="A glowing blue Diamond Heart on a purple background" width="1200" height="1200">
+      </figure>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <article>
+      <h2>What is the Diamond Heart Hunt?</h2>
+      <p>Running until <strong>October 14, 2026</strong>, this limited-time event invites players to hunt down and catch floating Diamond Hearts directly on their screens within the Crush Counter App.</p>
+      <p>Because supplies are strictly limited each day, it runs on a first-come, first-served basis: first to catch, first to win!</p>
+
+      <h2>Event schedule</h2>
+      <p>To maximize your chances of winning, log into the app during the official daily hunt windows.</p>
+      <div class="sessions">
+        <div class="card">
+          <div class="label">Morning session</div>
+          <div class="time">7:00 &ndash; 9:00 AM</div>
+          <div class="hearts"><b>3</b> Diamond Hearts available per morning</div>
+        </div>
+        <div class="card">
+          <div class="label">Evening session</div>
+          <div class="time">7:00 &ndash; 9:00 PM</div>
+          <div class="hearts"><b>4</b> Diamond Hearts available per night</div>
+        </div>
+      </div>
+
+      <h2>What can you win?</h2>
+      <p>Every Diamond Heart you successfully catch yields instant rewards tailored for your favorite games.</p>
+      <div class="prizes">
+        <div class="prize mlbb">
+          <div class="game">MLBB</div>
+          <div class="amt">3 to 7 <small>Diamonds</small></div>
+        </div>
+        <div class="prize roblox">
+          <div class="game">Roblox</div>
+          <div class="amt">10 <small>Robux</small></div>
+        </div>
+      </div>
+
+      <h2>How to join the hunt</h2>
+      <p>Participating is quick and easy:</p>
+      <ol class="steps">
+        <li>Open the Crush Counter App during the designated morning or evening hunt hours.</li>
+        <li>Keep your eyes peeled and watch out for the floating Diamond Heart to appear on your screen.</li>
+        <li>Tap it instantly to claim your reward!</li>
+      </ol>
+
+      <section class="cta">
+        <div>
+          <h2>Join the hunt</h2>
+          <p>Don't miss your daily chance to boost your in-game wallet. Download the Crush Counter App on Google Play before the event concludes on October 14, 2026!</p>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter">Get it on Google Play</a>
+        </div>
+        <img src="../images/crush-counter-qr.jpg" alt="Crush Counter QR code. Scan to download on Google Play." width="720" height="960">
+      </section>
+    </article>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <strong>Crush Counter</strong><br>
+          Connect &bull; Boost Fame &bull; Care for Pets. Event schedule and rewards are as announced inside the app, and daily Diamond Hearts are limited.
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Days-left badge (event ends end of day Oct 14, 2026, Philippine time)
+    (function () {
+      var end = new Date("2026-10-14T23:59:59+08:00").getTime();
+      var d = Math.ceil((end - Date.now()) / 86400000);
+      var el = document.getElementById("daysLeft");
+      if (d > 0) { el.textContent = d + (d === 1 ? " day left" : " days left"); el.hidden = false; }
+      else { var live = document.querySelector(".chip.live"); live.textContent = "Event ended"; live.classList.remove("live"); }
+    })();
+  </script>
+  <script src="../js/pageviews.js" data-slug="diamond-heart-hunt"></script>
+</body>
+</html>
