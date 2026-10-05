@@ -32,7 +32,7 @@ function pageview(n) {
       el = document.createElement("div");
       el.id = "pv-counter";
       el.style.cssText = "margin-top:12px;display:inline-block;padding:4px 10px;border:1px solid rgba(0,0,0,.15);" +
-        "border-radius:999px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.6);" +
+        "border-radius:999px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(224, 209, 209, 0.6);" +
         "font-variant-numeric:tabular-nums;";
       host.appendChild(el);
     }
