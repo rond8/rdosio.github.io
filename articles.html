@@ -231,6 +231,7 @@
       <a id="most-read-link" href="#">Loading article...</a>
       <span class="most-read-count" id="most-read-count"></span>
     </aside>
+
     <section class="article-list" aria-label="Article list">
       <a class="article-card" href="articles/forgotten-island-article.html" data-slug="forgotten-island">
         <span class="article-tag">Essay</span>
@@ -240,7 +241,7 @@
         <span class="article-views">Loading views...</span>
       </a>
 
-      <a class="article-card" href="Balancing%20Precision%20and%20Passion_%20An%20Interview%20with%20Ton%20Ave%20_%20RD%20Osio.html" data-slug="main">
+      <a class="article-card" href="Balancing%20Precision%20and%20Passion_%20An%20Interview%20with%20Ton%20Ave%20_%20RD%20Osio.html" data-slug="ton-ave-balancing">
         <span class="article-tag">Interview</span>
         <h2>Balancing Precision and Passion: An Interview with Ton Ave</h2>
         <p>A conversation with a corporate auditor by day and a realism artist by night—on craft, critique, and the value of patience.</p>
@@ -248,21 +249,19 @@
         <span class="article-views">Loading views...</span>
       </a>
 
-      <a class="article-card" href="ton-ave-interview.html" data-slug="main">
+      <a class="article-card" href="ton-ave-interview.html" data-slug="ton-ave-interview">
         <span class="article-tag">Profile</span>
         <h2>Ton Ave Interview</h2>
         <p>A more direct portrait of Ton Ave, their creative process, and what it means to keep making art in the middle of a structured life.</p>
         <span class="article-link">Read profile</span>
         <span class="article-views">Loading views...</span>
       </a>
-    </section>
-  </main>
 
-       <a class="article-card" href="https://rdosio.vercel.app/articles/diamond-heart-hunt.html" data-slug="main">
-        <span class="article-tag">APP UPDATE</span>
-        <h2>CRUSH COUNTER DIAMOND HEART</h2>
-        <p>A brand-new event has officially gone live inside the Crush Counter App</p>
-        <span class="article-link">Read </span>
+      <a class="article-card" href="articles/diamond-heart-hunt.html" data-slug="diamond_hunt-crushcounter">
+        <span class="article-tag">App Update</span>
+        <h2>Crush Counter Diamond Heart Hunt</h2>
+        <p>A brand-new event has officially gone live inside the Crush Counter App.</p>
+        <span class="article-link">Read article</span>
         <span class="article-views">Loading views...</span>
       </a>
     </section>
@@ -277,6 +276,7 @@
       var pageViews = document.getElementById('page-views');
       var mostRead = document.getElementById('most-read');
 
+      // Count this page (articles list) on every load
       fetch(api + '/rpc/increment_page_view', {
         method: 'POST',
         headers: headers,
@@ -293,6 +293,7 @@
           pageViews.textContent = 'Page views unavailable';
         });
 
+      // Read each article's views (read-only) and find the most read
       var slugs = Array.from(new Set(cards.map(function (card) { return card.dataset.slug; })));
       var filter = 'in.(' + slugs.join(',') + ')';
       fetch(api + '/page_views?slug=' + encodeURIComponent(filter) + '&select=slug,views', {
