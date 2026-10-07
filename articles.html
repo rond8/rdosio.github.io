@@ -122,6 +122,41 @@
       color: var(--ink);
     }
 
+    .article-search {
+      display: block;
+      width: 100%;
+      max-width: 32rem;
+      margin: 0 0 1.25rem;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--rule);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .article-search:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .no-results {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
     .most-read {
       margin-bottom: 1.5rem;
       padding: 1.1rem 1.25rem;
@@ -175,7 +210,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .article-card > img {
+    .article-card-link > img {
       display: block;
       width: 100%;
       max-height: 260px;
@@ -199,10 +234,21 @@
       transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .article-card:hover {
+    .article-card:hover,
+    .article-card:focus-within {
       transform: translateY(-2px);
       border-color: var(--brass);
       box-shadow: 0 12px 28px rgba(28, 26, 23, 0.06);
+    }
+
+    .article-card-link { display: block; }
+
+    .article-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.8rem;
     }
 
     .article-tag {
@@ -246,11 +292,31 @@
 
     .article-views {
       display: block;
-      margin-top: 0.8rem;
+      margin: 0;
       color: var(--ink-soft);
       font-size: 0.82rem;
       font-variant-numeric: tabular-nums;
     }
+
+    .article-like {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.55rem;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .article-like[aria-pressed="true"] {
+      border-color: var(--brass);
+      color: var(--brass-deep);
+    }
+
+    .article-like:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 
     @media (max-width: 640px) {
       .top-bar,
@@ -304,54 +370,69 @@
       <div class="most-read-list" id="most-read-list"></div>
     </aside>
 
+    <label class="visually-hidden" for="article-search">Search articles</label>
+    <input class="article-search" id="article-search" type="search" placeholder="Search articles">
+    <p class="no-results" id="no-results" hidden>No articles match your search.</p>
+
     <section class="article-list" aria-label="Article list">
-      <a class="article-card" href="articles/forgotten-island-article.html" data-slug="forgotten-island" data-image="images/articles_photo/fi.webp">
+      <article class="article-card" data-slug="forgotten-island" data-image="images/articles_photo/fi.webp" data-like-key="forgotten-island">
+        <a class="article-card-link" href="articles/forgotten-island-article.html">
         <img src="images/articles_photo/fi.webp" alt="Jo and Raissa in Forgotten Island" loading="lazy">
         <span class="article-tag">Essay</span>
         <h2>Forgotten Island: What’s Actually Filipino and What’s Hollywood Fantasy</h2>
         <p>A fact-checking look at DreamWorks’ most Filipino-feeling film and what parts are real, remixable myth, and pure cinematic invention.</p>
         <span class="article-link">Read article</span>
-        <span class="article-views">Loading views...</span>
-      </a>
+        </a>
+        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+      </article>
 
-      <a class="article-card" href="Balancing%20Precision%20and%20Passion_%20An%20Interview%20with%20Ton%20Ave%20_%20RD%20Osio.html" data-slug="ton interview" data-image="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg">
+      <article class="article-card" data-slug="ton interview" data-image="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" data-like-key="ton-ave-interview">
+        <a class="article-card-link" href="Balancing%20Precision%20and%20Passion_%20An%20Interview%20with%20Ton%20Ave%20_%20RD%20Osio.html">
         <img src="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" alt="A graphite portrait by Ton Ave" loading="lazy">
         <span class="article-tag">Interview</span>
         <h2>Balancing Precision and Passion: An Interview with Ton Ave</h2>
         <p>A conversation with a corporate auditor by day and a realism artist by night—on craft, critique, and the value of patience.</p>
         <span class="article-link">Read interview</span>
-        <span class="article-views">Loading views...</span>
-      </a>
+        </a>
+        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+      </article>
 
-      <a class="article-card" href="ton-ave-interview.html" data-slug="ton interview" data-image="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg">
+      <article class="article-card" data-slug="ton interview" data-image="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" data-like-key="ton-ave-profile">
+        <a class="article-card-link" href="ton-ave-interview.html">
         <img src="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" alt="A graphite portrait by Ton Ave" loading="lazy">
         <span class="article-tag">Profile</span>
         <h2>Ton Ave Interview</h2>
         <p>A more direct portrait of Ton Ave, their creative process, and what it means to keep making art in the middle of a structured life.</p>
         <span class="article-link">Read profile</span>
-        <span class="article-views">Loading views...</span>
-      </a>
+        </a>
+        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+      </article>
 
-      <a class="article-card" href="articles/diamond-heart-hunt.html" data-slug="diamond-heart-hunt" data-image="images/cc/diamond-heart.jpg">
+      <article class="article-card" data-slug="diamond-heart-hunt" data-image="images/cc/diamond-heart.jpg" data-like-key="diamond-heart-hunt">
+        <a class="article-card-link" href="articles/diamond-heart-hunt.html">
         <img src="images/cc/diamond-heart.jpg" alt="A glowing blue diamond heart" loading="lazy">
         <span class="article-tag">App Update</span>
         <h2>Crush Counter Diamond Heart Hunt</h2>
         <p>A brand-new event has officially gone live inside the Crush Counter App.</p>
         <span class="article-link">Read article</span>
-        <span class="article-views">Loading views...</span>
-      </a>
+        </a>
+        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+      </article>
 
-      <a class="article-card" href="articles/interview-with-lomongo.html" data-slug="interview-with-lomongo" data-image="images/articles_photo/001.jpg">
+      <article class="article-card" data-slug="interview-with-lomongo" data-image="images/articles_photo/001.jpg" data-like-key="interview-with-lomongo">
+        <a class="article-card-link" href="articles/interview-with-lomongo.html">
         <img src="images/articles_photo/001.jpg" alt="A hyperrealistic pencil portrait by Aia Lomongo" loading="lazy">
         <span class="article-tag">Interview</span>
         <h2>Charcoal, Character, and a Clear Stance on AI: Nepthali Aia Lomongo</h2>
         <p>An interview with the hyperrealistic portrait artist about drawing by hand, finding character, and using AI as a tool.</p>
         <span class="article-link">Read interview</span>
-        <span class="article-views">Loading views...</span>
-      </a>
+        </a>
+        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+      </article>
     </section>
   </main>
 
+  <script src="js/article-listing.js"></script>
   <script>
     (function () {
       var api = 'https://byzdfbsgpycavidwidzr.supabase.co/rest/v1';
@@ -415,7 +496,7 @@
               var views = document.createElement('span');
 
               link.className = 'most-read-item';
-              link.href = card.href;
+              link.href = card.querySelector('.article-card-link').href;
               image.src = card.dataset.image;
               image.alt = '';
               title.textContent = (index + 1) + '. ' + card.querySelector('h2').textContent;

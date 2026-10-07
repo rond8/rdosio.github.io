@@ -24,15 +24,26 @@
     </nav>
   </header>
   <main class="page-shell">
+    <label class="visually-hidden" for="article-search">Search profiles</label>
+    <input class="article-search" id="article-search" type="search" placeholder="Search profiles">
+    <p class="no-results" id="no-results" hidden>No profiles match your search.</p>
+    <aside class="most-viewed" id="most-viewed" aria-live="polite" hidden>
+      <span class="most-viewed-label">Top 3 most viewed profiles</span>
+      <div class="most-viewed-list"></div>
+    </aside>
     <section class="article-list" aria-label="Profile articles">
-      <a class="article-card" href="../ton-ave-interview.html">
+      <article class="article-card" data-slug="ton interview" data-image="../4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" data-like-key="ton-ave-profile">
+      <a class="article-card-link" href="../ton-ave-interview.html">
         <img src="../4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" alt="A graphite portrait by Ton Ave" loading="lazy">
         <span class="article-tag">Profile</span>
         <h2>Ton Ave Interview</h2>
         <p>A portrait of Ton Ave, their creative process, and what it means to keep making art in the middle of a structured life.</p>
         <span class="article-link">Read profile</span>
       </a>
+      <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+      </article>
     </section>
   </main>
+  <script src="../js/article-listing.js"></script>
 </body>
 </html>

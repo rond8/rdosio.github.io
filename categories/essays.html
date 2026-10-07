@@ -24,15 +24,26 @@
     </nav>
   </header>
   <main class="page-shell">
+    <label class="visually-hidden" for="article-search">Search essays</label>
+    <input class="article-search" id="article-search" type="search" placeholder="Search essays">
+    <p class="no-results" id="no-results" hidden>No essays match your search.</p>
+    <aside class="most-viewed" id="most-viewed" aria-live="polite" hidden>
+      <span class="most-viewed-label">Top 3 most viewed essays</span>
+      <div class="most-viewed-list"></div>
+    </aside>
     <section class="article-list" aria-label="Essay articles">
-      <a class="article-card" href="../articles/forgotten-island-article.html">
+      <article class="article-card" data-slug="forgotten-island" data-image="../images/articles_photo/fi.webp" data-like-key="forgotten-island">
+      <a class="article-card-link" href="../articles/forgotten-island-article.html">
         <img src="../images/articles_photo/fi.webp" alt="Jo and Raissa in Forgotten Island" loading="lazy">
         <span class="article-tag">Essay</span>
         <h2>Forgotten Island: What’s Actually Filipino and What’s Hollywood Fantasy</h2>
         <p>A fact-checking look at DreamWorks’ most Filipino-feeling film and what parts are real, remixable myth, and pure cinematic invention.</p>
         <span class="article-link">Read essay</span>
       </a>
+      <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+      </article>
     </section>
   </main>
+  <script src="../js/article-listing.js"></script>
 </body>
 </html>

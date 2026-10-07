@@ -24,22 +24,36 @@
     </nav>
   </header>
   <main class="page-shell">
+    <label class="visually-hidden" for="article-search">Search interviews</label>
+    <input class="article-search" id="article-search" type="search" placeholder="Search interviews">
+    <p class="no-results" id="no-results" hidden>No interviews match your search.</p>
+    <aside class="most-viewed" id="most-viewed" aria-live="polite" hidden>
+      <span class="most-viewed-label">Top 3 most viewed interviews</span>
+      <div class="most-viewed-list"></div>
+    </aside>
     <section class="article-list" aria-label="Interview articles">
-      <a class="article-card" href="../Balancing%20Precision%20and%20Passion_%20An%20Interview%20with%20Ton%20Ave%20_%20RD%20Osio.html">
+      <article class="article-card" data-slug="ton interview" data-image="../4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" data-like-key="ton-ave-interview">
+      <a class="article-card-link" href="../Balancing%20Precision%20and%20Passion_%20An%20Interview%20with%20Ton%20Ave%20_%20RD%20Osio.html">
         <img src="../4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" alt="A graphite portrait by Ton Ave" loading="lazy">
         <span class="article-tag">Interview</span>
         <h2>Balancing Precision and Passion: An Interview with Ton Ave</h2>
         <p>A conversation with a corporate auditor by day and a realism artist by night, on craft, critique, and patience.</p>
         <span class="article-link">Read interview</span>
       </a>
-      <a class="article-card" href="../articles/interview-with-lomongo.html">
+      <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+      </article>
+      <article class="article-card" data-slug="interview-with-lomongo" data-image="../images/articles_photo/001.jpg" data-like-key="interview-with-lomongo">
+      <a class="article-card-link" href="../articles/interview-with-lomongo.html">
         <img src="../images/articles_photo/001.jpg" alt="A hyperrealistic pencil portrait by Aia Lomongo" loading="lazy">
         <span class="article-tag">Interview</span>
         <h2>Charcoal, Character, and a Clear Stance on AI: Nepthali Aia Lomongo</h2>
         <p>An interview with the hyperrealistic portrait artist about drawing by hand, finding character, and using AI as a tool.</p>
         <span class="article-link">Read interview</span>
       </a>
+      <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+      </article>
     </section>
   </main>
+  <script src="../js/article-listing.js"></script>
 </body>
 </html>
