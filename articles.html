@@ -105,13 +105,13 @@
     .most-read {
       margin-bottom: 1.5rem;
       padding: 1.1rem 1.25rem;
-      border-left: 4px solid var(--brass);
-      background: var(--panel);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
 
     .most-read-label {
       display: block;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.8rem;
       font-family: 'IBM Plex Mono', 'SFMono-Regular', monospace;
       font-size: 0.72rem;
       letter-spacing: 0.12em;
@@ -119,19 +119,50 @@
       color: var(--brass-deep);
     }
 
-    .most-read a {
+    .most-read-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .most-read-item {
+      min-width: 0;
+      color: var(--ink);
+    }
+
+    .most-read-item img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      margin-bottom: 0.55rem;
+      background: var(--rule);
+    }
+
+    .most-read-item strong {
+      display: block;
       font-family: 'Fraunces', serif;
-      font-size: 1.5rem;
+      font-size: 1.15rem;
       line-height: 1.15;
       font-weight: 500;
     }
 
-    .most-read-count {
+    .most-read-item .most-read-count {
       display: block;
       margin-top: 0.25rem;
       color: var(--ink-soft);
       font-size: 0.88rem;
       font-variant-numeric: tabular-nums;
+    }
+
+    .article-card > img {
+      display: block;
+      width: 100%;
+      max-height: 260px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      background: var(--rule);
     }
 
     .article-list {
@@ -212,6 +243,22 @@
       .article-card {
         padding: 1rem;
       }
+
+      .most-read-list {
+        grid-template-columns: 1fr;
+      }
+
+      .most-read-item {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        column-gap: 0.75rem;
+        align-items: center;
+      }
+
+      .most-read-item img {
+        grid-row: span 2;
+        margin: 0;
+      }
     }
   </style>
 </head>
@@ -227,13 +274,13 @@
 
   <main class="page-shell">
     <aside class="most-read" id="most-read" aria-live="polite" hidden>
-      <span class="most-read-label">Most read</span>
-      <a id="most-read-link" href="#">Loading article...</a>
-      <span class="most-read-count" id="most-read-count"></span>
+      <span class="most-read-label">Top 3 most read</span>
+      <div class="most-read-list" id="most-read-list"></div>
     </aside>
 
     <section class="article-list" aria-label="Article list">
-      <a class="article-card" href="articles/forgotten-island-article.html" data-slug="forgotten-island">
+      <a class="article-card" href="articles/forgotten-island-article.html" data-slug="forgotten-island" data-image="images/articles_photo/fi.webp">
+        <img src="images/articles_photo/fi.webp" alt="Jo and Raissa in Forgotten Island" loading="lazy">
         <span class="article-tag">Essay</span>
         <h2>Forgotten Island: What’s Actually Filipino and What’s Hollywood Fantasy</h2>
         <p>A fact-checking look at DreamWorks’ most Filipino-feeling film and what parts are real, remixable myth, and pure cinematic invention.</p>
@@ -241,7 +288,8 @@
         <span class="article-views">Loading views...</span>
       </a>
 
-      <a class="article-card" href="Balancing%20Precision%20and%20Passion_%20An%20Interview%20with%20Ton%20Ave%20_%20RD%20Osio.html" data-slug="ton interview">
+      <a class="article-card" href="Balancing%20Precision%20and%20Passion_%20An%20Interview%20with%20Ton%20Ave%20_%20RD%20Osio.html" data-slug="ton interview" data-image="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg">
+        <img src="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" alt="A graphite portrait by Ton Ave" loading="lazy">
         <span class="article-tag">Interview</span>
         <h2>Balancing Precision and Passion: An Interview with Ton Ave</h2>
         <p>A conversation with a corporate auditor by day and a realism artist by night—on craft, critique, and the value of patience.</p>
@@ -249,7 +297,8 @@
         <span class="article-views">Loading views...</span>
       </a>
 
-      <a class="article-card" href="ton-ave-interview.html" data-slug="ton interview">
+      <a class="article-card" href="ton-ave-interview.html" data-slug="ton interview" data-image="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg">
+        <img src="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" alt="A graphite portrait by Ton Ave" loading="lazy">
         <span class="article-tag">Profile</span>
         <h2>Ton Ave Interview</h2>
         <p>A more direct portrait of Ton Ave, their creative process, and what it means to keep making art in the middle of a structured life.</p>
@@ -257,11 +306,21 @@
         <span class="article-views">Loading views...</span>
       </a>
 
-      <a class="article-card" href="articles/diamond-heart-hunt.html" data-slug="diamond_hunt-crushcounter">
+      <a class="article-card" href="articles/diamond-heart-hunt.html" data-slug="diamond-heart-hunt" data-image="images/cc/diamond-heart.jpg">
+        <img src="images/cc/diamond-heart.jpg" alt="A glowing blue diamond heart" loading="lazy">
         <span class="article-tag">App Update</span>
         <h2>Crush Counter Diamond Heart Hunt</h2>
         <p>A brand-new event has officially gone live inside the Crush Counter App.</p>
         <span class="article-link">Read article</span>
+        <span class="article-views">Loading views...</span>
+      </a>
+
+      <a class="article-card" href="articles/interview-with-lomongo.html" data-slug="interview-with-lomongo" data-image="images/articles_photo/001.jpg">
+        <img src="images/articles_photo/001.jpg" alt="A hyperrealistic pencil portrait by Aia Lomongo" loading="lazy">
+        <span class="article-tag">Interview</span>
+        <h2>Charcoal, Character, and a Clear Stance on AI: Nepthali Aia Lomongo</h2>
+        <p>An interview with the hyperrealistic portrait artist about drawing by hand, finding character, and using AI as a tool.</p>
+        <span class="article-link">Read interview</span>
         <span class="article-views">Loading views...</span>
       </a>
     </section>
@@ -275,6 +334,7 @@
       var cards = Array.from(document.querySelectorAll('.article-card[data-slug]'));
       var pageViews = document.getElementById('page-views');
       var mostRead = document.getElementById('most-read');
+      var mostReadList = document.getElementById('most-read-list');
 
       // Count this page (articles list) on every load
       fetch(api + '/rpc/increment_page_view', {
@@ -312,15 +372,34 @@
             card.querySelector('.article-views').textContent = views.toLocaleString() + (views === 1 ? ' view' : ' views');
           });
 
-          var popular = cards.reduce(function (current, card) {
-            return !current || (viewsBySlug[card.dataset.slug] || 0) > (viewsBySlug[current.dataset.slug] || 0) ? card : current;
-          }, null);
+          var ranked = cards.filter(function (card, index) {
+            return cards.findIndex(function (candidate) {
+              return candidate.dataset.slug === card.dataset.slug;
+            }) === index;
+          }).sort(function (first, second) {
+            return (viewsBySlug[second.dataset.slug] || 0) - (viewsBySlug[first.dataset.slug] || 0);
+          }).slice(0, 3);
 
-          if (popular) {
-            document.getElementById('most-read-link').href = popular.href;
-            document.getElementById('most-read-link').textContent = popular.querySelector('h2').textContent;
-            var count = viewsBySlug[popular.dataset.slug] || 0;
-            document.getElementById('most-read-count').textContent = count.toLocaleString() + (count === 1 ? ' view' : ' views');
+          if (ranked.length) {
+            ranked.forEach(function (card, index) {
+              var count = viewsBySlug[card.dataset.slug] || 0;
+              var link = document.createElement('a');
+              var image = document.createElement('img');
+              var title = document.createElement('strong');
+              var views = document.createElement('span');
+
+              link.className = 'most-read-item';
+              link.href = card.href;
+              image.src = card.dataset.image;
+              image.alt = '';
+              title.textContent = (index + 1) + '. ' + card.querySelector('h2').textContent;
+              views.className = 'most-read-count';
+              views.textContent = count.toLocaleString() + (count === 1 ? ' view' : ' views');
+              link.appendChild(image);
+              link.appendChild(title);
+              link.appendChild(views);
+              mostReadList.appendChild(link);
+            });
             mostRead.hidden = false;
           }
         })
