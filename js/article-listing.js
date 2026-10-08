@@ -165,11 +165,13 @@
 
           item.className = 'most-viewed-item';
           item.href = card.querySelector('.article-card-link').href;
-          image.src = card.dataset.image;
-          image.alt = '';
           title.textContent = (index + 1) + '. ' + card.querySelector('h2').textContent;
           count.textContent = views.toLocaleString() + (views === 1 ? ' view' : ' views');
-          item.appendChild(image);
+          if (card.dataset.image) {
+            image.src = card.dataset.image;
+            image.alt = '';
+            item.appendChild(image);
+          }
           item.appendChild(title);
           item.appendChild(count);
           list.appendChild(item);
