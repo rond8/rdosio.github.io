@@ -102,6 +102,13 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .total-article-reads {
+      margin: 0.35rem 0 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
     .category-nav {
       display: flex;
       flex-wrap: wrap;
@@ -356,6 +363,7 @@
     <h1>Articles</h1>
     <p class="intro">Essays, interviews, and cultural commentary on films, visual art, and the creative process.</p>
     <p class="page-views" id="page-views" aria-live="polite">Loading page views...</p>
+    <p class="total-article-reads" id="total-article-reads" aria-live="polite">Loading total article reads...</p>
     <nav class="category-nav" aria-label="Browse article categories">
       <a href="categories/interviews.html">Interviews</a>
       <a href="categories/essays.html">Essays</a>
@@ -383,7 +391,7 @@
         <p>A fact-checking look at DreamWorks’ most Filipino-feeling film and what parts are real, remixable myth, and pure cinematic invention.</p>
         <span class="article-link">Read article</span>
         </a>
-        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span class="article-like-label">Like</span><span class="article-like-count">...</span></button></div>
       </article>
 
       <article class="article-card" data-slug="ton interview" data-image="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" data-like-key="ton-ave-interview">
@@ -394,7 +402,7 @@
         <p>A conversation with a corporate auditor by day and a realism artist by night—on craft, critique, and the value of patience.</p>
         <span class="article-link">Read interview</span>
         </a>
-        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span class="article-like-label">Like</span><span class="article-like-count">...</span></button></div>
       </article>
 
       <article class="article-card" data-slug="ton interview" data-image="4271ed10-39a5-490c-bdd7-a04d1428a1b1.jpg" data-like-key="ton-ave-profile">
@@ -405,7 +413,7 @@
         <p>A more direct portrait of Ton Ave, their creative process, and what it means to keep making art in the middle of a structured life.</p>
         <span class="article-link">Read profile</span>
         </a>
-        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span class="article-like-label">Like</span><span class="article-like-count">...</span></button></div>
       </article>
 
       <article class="article-card" data-slug="diamond-heart-hunt" data-image="images/cc/diamond-heart.jpg" data-like-key="diamond-heart-hunt">
@@ -416,7 +424,7 @@
         <p>A brand-new event has officially gone live inside the Crush Counter App.</p>
         <span class="article-link">Read article</span>
         </a>
-        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span class="article-like-label">Like</span><span class="article-like-count">...</span></button></div>
       </article>
 
       <article class="article-card" data-slug="interview-with-lomongo" data-image="images/articles_photo/001.jpg" data-like-key="interview-with-lomongo">
@@ -427,7 +435,7 @@
         <p>An interview with the hyperrealistic portrait artist about drawing by hand, finding character, and using AI as a tool.</p>
         <span class="article-link">Read interview</span>
         </a>
-        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span>Like</span></button></div>
+        <div class="article-actions"><span class="article-views">Loading views...</span><button class="article-like" type="button" aria-pressed="false"><span aria-hidden="true">&#9829;</span><span class="article-like-label">Like</span><span class="article-like-count">...</span></button></div>
       </article>
     </section>
   </main>
@@ -440,6 +448,7 @@
       var headers = { apikey: key, 'Content-Type': 'application/json' };
       var cards = Array.from(document.querySelectorAll('.article-card[data-slug]'));
       var pageViews = document.getElementById('page-views');
+      var totalArticleReads = document.getElementById('total-article-reads');
       var mostRead = document.getElementById('most-read');
       var mostReadList = document.getElementById('most-read-list');
 
@@ -473,6 +482,11 @@
         .then(function (rows) {
           var viewsBySlug = {};
           rows.forEach(function (row) { viewsBySlug[row.slug] = Number(row.views) || 0; });
+
+          var totalReads = slugs.reduce(function (total, slug) {
+            return total + (viewsBySlug[slug] || 0);
+          }, 0);
+          totalArticleReads.textContent = totalReads.toLocaleString() + ' total article reads';
 
           cards.forEach(function (card) {
             var views = viewsBySlug[card.dataset.slug] || 0;
@@ -511,6 +525,7 @@
           }
         })
         .catch(function () {
+          totalArticleReads.textContent = 'Total article reads unavailable';
           cards.forEach(function (card) {
             card.querySelector('.article-views').textContent = 'Views unavailable';
           });

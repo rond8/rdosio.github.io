@@ -2,42 +2,117 @@
   var api = 'https://byzdfbsgpycavidwidzr.supabase.co/rest/v1';
   var key = 'sb_publishable_dW6K3Pd1VKhzgEaph7wdSw_LZn9t9-Q';
   var headers = { apikey: key, 'Content-Type': 'application/json' };
-  var storageKey = 'rdosio-article-likes';
+  var likesStorageKey = 'rdosio-article-likes';
+  var voterStorageKey = 'rdosio-like-voter-id';
   var cards = Array.from(document.querySelectorAll('.article-card[data-slug]'));
   var search = document.getElementById('article-search');
   var noResults = document.getElementById('no-results');
+  var memoryLikes = {};
 
   function readLikes() {
     try {
-      return JSON.parse(localStorage.getItem(storageKey) || '{}');
+      return JSON.parse(localStorage.getItem(likesStorageKey) || '{}');
     } catch (error) {
-      return {};
+      return memoryLikes;
     }
   }
 
-  function updateLikeButtons() {
-    var likes = readLikes();
+  function saveLikes(likes) {
+    memoryLikes = likes;
+    try {
+      localStorage.setItem(likesStorageKey, JSON.stringify(likes));
+    } catch (error) {}
+  }
+
+  function getVoterId() {
+    try {
+      var savedId = localStorage.getItem(voterStorageKey);
+      if (savedId) return savedId;
+      var newId = window.crypto && window.crypto.randomUUID
+        ? window.crypto.randomUUID()
+        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (character) {
+          var random = Math.random() * 16 | 0;
+          return (character === 'x' ? random : (random & 3 | 8)).toString(16);
+        });
+      localStorage.setItem(voterStorageKey, newId);
+      return newId;
+    } catch (error) {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (character) {
+        var random = Math.random() * 16 | 0;
+        return (character === 'x' ? random : (random & 3 | 8)).toString(16);
+      });
+    }
+  }
+
+  var voterId = getVoterId();
+
+  function updateLikeButton(button, liked) {
+    button.setAttribute('aria-pressed', String(liked));
+    button.querySelector('.article-like-label').textContent = liked ? 'Liked' : 'Like';
+  }
+
+  function updateLikeCount(likeKey, count) {
     document.querySelectorAll('.article-like').forEach(function (button) {
-      var likeKey = button.closest('.article-card').dataset.likeKey;
-      var liked = Boolean(likes[likeKey]);
-      button.setAttribute('aria-pressed', String(liked));
-      button.querySelector('span:not([aria-hidden])').textContent = liked ? 'Liked' : 'Like';
+      if (button.closest('.article-card').dataset.likeKey === likeKey) {
+        button.querySelector('.article-like-count').textContent = Number(count).toLocaleString();
+      }
     });
   }
 
   document.querySelectorAll('.article-like').forEach(function (button) {
+    var likeKey = button.closest('.article-card').dataset.likeKey;
+    updateLikeButton(button, Boolean(readLikes()[likeKey]));
     button.addEventListener('click', function () {
       var likes = readLikes();
-      var likeKey = button.closest('.article-card').dataset.likeKey;
-      if (likes[likeKey]) delete likes[likeKey];
-      else likes[likeKey] = true;
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(likes));
-      } catch (error) {}
-      updateLikeButtons();
+      var wasLiked = Boolean(likes[likeKey]);
+      var isLiked = !wasLiked;
+      likes[likeKey] = isLiked;
+      saveLikes(likes);
+      updateLikeButton(button, isLiked);
+      button.disabled = true;
+
+      fetch(api + '/rpc/toggle_article_like', {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({ p_article_slug: likeKey, p_voter_id: voterId, p_like: isLiked })
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error(response.status);
+          return response.json();
+        })
+        .then(function (count) { updateLikeCount(likeKey, count); })
+        .catch(function () {
+          var currentLikes = readLikes();
+          if (wasLiked) currentLikes[likeKey] = true;
+          else delete currentLikes[likeKey];
+          saveLikes(currentLikes);
+          updateLikeButton(button, wasLiked);
+          button.querySelector('.article-like-count').textContent = 'Unavailable';
+        })
+        .then(function () { button.disabled = false; });
     });
   });
-  updateLikeButtons();
+
+  var likeKeys = Array.from(new Set(cards.map(function (card) { return card.dataset.likeKey; })));
+  if (likeKeys.length) {
+    fetch(api + '/rpc/get_article_like_counts', {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify({ p_article_slugs: likeKeys })
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      })
+      .then(function (rows) {
+        rows.forEach(function (row) { updateLikeCount(row.article_slug, row.likes); });
+      })
+      .catch(function () {
+        document.querySelectorAll('.article-like-count').forEach(function (count) {
+          count.textContent = 'Unavailable';
+        });
+      });
+  }
 
   if (search) {
     search.addEventListener('input', function () {
