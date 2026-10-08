@@ -3,9 +3,16 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const articlesDirectory = path.join(root, 'articles');
-const listingPath = path.join(root, 'articles.html');
+const categoryDirectory = path.join(root, 'categories');
 const startMarker = '<!-- AUTO-ARTICLES:START -->';
 const endMarker = '<!-- AUTO-ARTICLES:END -->';
+const categoryPages = {
+  interview: 'interviews.html',
+  essay: 'essays.html',
+  profile: 'profiles.html',
+  'app update': 'app-updates.html',
+  'app updates': 'app-updates.html'
+};
 
 function decodeEntities(value) {
   return value
@@ -74,13 +81,21 @@ function getCardImage(html, filePath, title) {
 }
 
 function makeCard(article) {
-  const href = article.href.split('/').map(encodeURIComponent).join('/');
+  const listingDirectory = path.dirname(path.join(root, article.listingPage));
+  const href = path.relative(listingDirectory, path.join(root, article.href))
+    .split(path.sep).map(encodeURIComponent).join('/');
+  const imageSrc = article.image && /^https?:\/\//i.test(article.image.src)
+    ? article.image.src
+    : article.image
+      ? path.relative(listingDirectory, path.resolve(root, decodeURIComponent(article.image.src)))
+        .split(path.sep).map(encodeURIComponent).join('/')
+      : '';
   const image = article.image
-    ? '<img src="' + escapeHtml(article.image.src) + '" alt="' + escapeHtml(article.image.alt) + '" loading="lazy">\n        '
+    ? '<img src="' + escapeHtml(imageSrc) + '" alt="' + escapeHtml(article.image.alt) + '" loading="lazy">\n        '
     : '';
 
   return [
-    '      <article class="article-card" data-slug="' + escapeHtml(article.slug) + '" data-image="' + escapeHtml(article.image ? article.image.src : '') + '" data-like-key="' + escapeHtml(article.slug) + '">',
+    '      <article class="article-card" data-slug="' + escapeHtml(article.slug) + '" data-image="' + escapeHtml(imageSrc) + '" data-like-key="' + escapeHtml(article.slug) + '">',
     '        <a class="article-card-link" href="' + escapeHtml(href) + '">',
     '        ' + image + '<span class="article-tag">' + escapeHtml(article.category) + '</span>',
     '        <h2>' + escapeHtml(article.title) + '</h2>',
@@ -117,23 +132,45 @@ function collectArticles() {
     .filter(Boolean);
 }
 
-const listing = fs.readFileSync(listingPath, 'utf8');
-if (listing.split(startMarker).length !== 2 || listing.split(endMarker).length !== 2) {
-  throw new Error('Expected exactly one auto-articles marker pair in articles.html.');
+function updateGeneratedSection(filePath, articles) {
+  const listing = fs.readFileSync(filePath, 'utf8');
+  const startIndex = listing.indexOf(startMarker);
+  const endIndex = listing.indexOf(endMarker, startIndex + startMarker.length);
+  if (startIndex < 0 || endIndex < 0 || listing.indexOf(startMarker, startIndex + startMarker.length) >= 0) {
+    throw new Error('Expected exactly one auto-articles marker pair in ' + path.relative(root, filePath) + '.');
+  }
+
+  const beforeGenerated = listing.slice(0, startIndex);
+  const existingHrefs = new Set(Array.from(beforeGenerated.matchAll(/class="article-card-link"\s+href="([^"]+)"/g), function (match) {
+    return decodeURIComponent(match[1].split(/[?#]/)[0]);
+  }));
+  const pageName = path.relative(root, filePath).split(path.sep).join('/');
+  const newArticles = articles.filter(function (article) {
+    return !existingHrefs.has(path.posix.relative(path.posix.dirname(pageName), article.href));
+  }).map(function (article) {
+    return Object.assign({}, article, { listingPage: pageName });
+  });
+  const generatedCards = newArticles.map(makeCard).join('\n\n');
+  const generatedSection = generatedCards ? '\n' + generatedCards + '\n      ' : '\n      ';
+  const updatedListing = listing.slice(0, startIndex + startMarker.length) + generatedSection + listing.slice(endIndex);
+  if (updatedListing !== listing) fs.writeFileSync(filePath, updatedListing);
+  return newArticles.length;
 }
 
-const beforeGenerated = listing.split(startMarker)[0];
-const existingHrefs = new Set(Array.from(beforeGenerated.matchAll(/class="article-card-link"\s+href="([^"]+)"/g), function (match) {
-  return decodeURIComponent(match[1].split(/[?#]/)[0]);
-}));
-const newArticles = collectArticles().filter(function (article) {
-  return !existingHrefs.has(article.href);
+const articles = collectArticles();
+const mainCount = updateGeneratedSection(path.join(root, 'articles.html'), articles);
+const categoryCounts = Object.create(null);
+articles.forEach(function (article) {
+  const page = categoryPages[article.category.toLowerCase().replace(/\s+/g, ' ').trim()];
+  if (!page) return;
+  const categoryPath = path.join(categoryDirectory, page);
+  categoryCounts[page] = categoryCounts[page] || [];
+  categoryCounts[page].push(article);
 });
-const generatedCards = newArticles.map(makeCard).join('\n\n');
-const startIndex = listing.indexOf(startMarker);
-const endIndex = listing.indexOf(endMarker, startIndex + startMarker.length);
-const generatedSection = generatedCards ? '\n' + generatedCards + '\n      ' : '\n      ';
-const updatedListing = listing.slice(0, startIndex + startMarker.length) + generatedSection + listing.slice(endIndex);
 
-if (updatedListing !== listing) fs.writeFileSync(listingPath, updatedListing);
-console.log('Generated ' + newArticles.length + ' article card(s).');
+const uniqueCategoryPages = Array.from(new Set(Object.values(categoryPages)));
+let categoryTotal = 0;
+uniqueCategoryPages.forEach(function (page) {
+  categoryTotal += updateGeneratedSection(path.join(categoryDirectory, page), categoryCounts[page] || []);
+});
+console.log('Generated ' + mainCount + ' main-list card(s) and ' + categoryTotal + ' category card(s).');
