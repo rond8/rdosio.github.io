@@ -68,9 +68,7 @@
         throw new Error("Supabase returned " + response.status + (detail ? ": " + detail : ""));
       }
 
-      form.reset();
-      updateBandMembersField();
-      setStatus("Thanks! Your artist request has been sent. We'll be in touch using the contact details you provided.", "success");
+      window.location.replace("thank-you.html");
     } catch (error) {
       console.error("[WOW L show request]", error);
       setStatus("We couldn't send your artist request right now. Please try again later. If the problem continues, the Supabase setup may need to be completed.", "error");
