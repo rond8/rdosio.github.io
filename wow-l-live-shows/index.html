@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Request WOW L for a live show in your community. Traveling across Luzon and Mindanao, with Visayas coming soon.">
+  <meta name="description" content="Apply to perform at W.O.W LIVE. Artist applications are open for upcoming shows in Luzon and Mindanao, with Visayas coming soon.">
   <meta name="theme-color" content="#11100e">
-  <title>WOW L Live Shows | Request a Show</title>
+  <title>W.O.W LIVE | Artist Performance Request</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -18,29 +18,39 @@
   <main>
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> LIVE SHOW REQUESTS</p>
-        <h1 id="page-title">Bring <span>WOW L</span><br>to your place.</h1>
-        <p class="intro">Want WOW L to perform in your town, at your school, or for your event? Tell us about it and send a show request.</p>
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> W.O.W LIVE · ARTIST PORTAL</p>
+        <h1 id="page-title">Take the stage<br>at <span>W.O.W LIVE.</span></h1>
+        <p class="intro">Are you an artist interested in performing at a W.O.W LIVE show? Send us your artist details and performance sample for consideration.</p>
         <div class="tour-note">
           <span class="tour-icon" aria-hidden="true">✦</span>
-          <p><strong>On the move</strong><br>Traveling to places in <b>Luzon</b> and <b>Mindanao</b>. <b>Visayas, you're next!</b></p>
+          <p><strong>Upcoming show regions</strong><br>Artist requests are welcome for shows traveling through <b>Luzon</b> and <b>Mindanao</b>. <b>Visayas, you're next!</b></p>
         </div>
       </div>
 
       <div class="form-card">
         <div class="form-heading">
-          <p class="eyebrow">LET'S MAKE IT HAPPEN</p>
-          <h2>Request a show</h2>
-          <p>Share a few details so we can learn about your event.</p>
+          <p class="eyebrow">ARTIST APPLICATION</p>
+          <h2>Request to perform</h2>
+          <p>Tell us about your act and where you're based.</p>
         </div>
         <form id="show-request-form">
           <div class="field">
-            <label for="full-name">Your name <span aria-hidden="true">*</span></label>
-            <input id="full-name" name="full_name" autocomplete="name" minlength="2" maxlength="120" required>
+            <label for="artist-name">Artist / act name <span aria-hidden="true">*</span></label>
+            <input id="artist-name" name="artist_name" minlength="1" maxlength="120" required>
           </div>
           <div class="field-row">
             <div class="field">
-              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <label for="performance-type">Performance type <span aria-hidden="true">*</span></label>
+              <input id="performance-type" name="performance_type" maxlength="100" placeholder="Singer, band, dance, spoken word..." required>
+            </div>
+            <div class="field">
+              <label for="full-name">Contact person's name <span aria-hidden="true">*</span></label>
+              <input id="full-name" name="full_name" autocomplete="name" minlength="2" maxlength="120" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Contact email <span aria-hidden="true">*</span></label>
               <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
             </div>
             <div class="field">
@@ -49,7 +59,7 @@
             </div>
           </div>
           <fieldset class="location-fields">
-            <legend>Where should WOW L go?</legend>
+            <legend>Where are you based?</legend>
             <div class="field-row">
               <div class="field">
                 <label for="region">Island group <span aria-hidden="true">*</span></label>
@@ -57,7 +67,7 @@
                   <option value="" selected disabled>Choose a region</option>
                   <option value="Luzon">Luzon</option>
                   <option value="Mindanao">Mindanao</option>
-                  <option value="Visayas">Visayas — coming soon</option>
+                  <option value="Visayas">Visayas</option>
                 </select>
               </div>
               <div class="field">
@@ -70,40 +80,26 @@
                 <label for="city">City / Municipality <span aria-hidden="true">*</span></label>
                 <input id="city" name="city" autocomplete="address-level2" maxlength="100" required>
               </div>
-              <div class="field">
-                <label for="venue">Venue (if known)</label>
-                <input id="venue" name="venue" maxlength="180" placeholder="School, hall, or event space">
-              </div>
             </div>
           </fieldset>
-          <div class="field-row">
-            <div class="field">
-              <label for="preferred-date">Preferred date</label>
-              <input id="preferred-date" name="preferred_date" type="date">
-            </div>
-            <div class="field">
-              <label for="audience">Estimated audience</label>
-              <input id="audience" name="expected_audience" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="e.g. 150">
-            </div>
-          </div>
           <div class="field">
-            <label for="message">Tell us about the event <span aria-hidden="true">*</span></label>
-            <textarea id="message" name="message" rows="4" minlength="10" maxlength="2000" placeholder="What are you planning, and why would you like WOW L to join?" required></textarea>
+            <label for="message">About your act and performance request <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="4" minlength="10" maxlength="2000" placeholder="Introduce your act, describe your performance, and share anything else we should know." required></textarea>
           </div>
           <div class="field">
             <label for="sample-performance">Sample performance link</label>
             <input id="sample-performance" name="sample_performance_url" type="url" inputmode="url" maxlength="2048" placeholder="https://..." pattern="https://.+" title="Enter a link that starts with https://">
-            <small class="field-hint">Optional — share a video or recording that shows your performance.</small>
+            <small class="field-hint">Optional — share a public video or recording that shows your performance.</small>
           </div>
           <label class="account-confirmation">
             <input type="checkbox" name="has_missing_sound_account" required>
-            <span>I have an account on the Missing Sound app. <b aria-hidden="true">*</b></span>
+            <span>I have an account on the Missing Sound app and understand this is an artist request to perform at W.O.W LIVE. <b aria-hidden="true">*</b></span>
           </label>
           <button class="submit-button" type="submit">
-            <span class="button-label">Send show request</span><span aria-hidden="true">&rarr;</span>
+            <span class="button-label">Send artist request</span><span aria-hidden="true">&rarr;</span>
           </button>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-          <p class="privacy-note">Your contact details will only be used to follow up about this show request.</p>
+          <p class="privacy-note">Your details will only be used to review your artist request and contact you about performing at W.O.W LIVE.</p>
         </form>
       </div>
     </section>

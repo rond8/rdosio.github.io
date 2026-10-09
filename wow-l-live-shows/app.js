@@ -7,10 +7,6 @@
   var status = document.getElementById("form-status");
   var submitButton = form.querySelector('button[type="submit"]');
   var buttonLabel = submitButton.querySelector(".button-label");
-  var preferredDate = document.getElementById("preferred-date");
-
-  var today = new Date();
-  preferredDate.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
   function setStatus(message, state) {
     status.textContent = message;
@@ -22,17 +18,15 @@
     if (!form.reportValidity()) return;
 
     var values = new FormData(form);
-    var audienceValue = values.get("expected_audience");
     var request = {
+      artist_name: values.get("artist_name").trim(),
+      performance_type: values.get("performance_type").trim(),
       full_name: values.get("full_name").trim(),
       email: values.get("email").trim(),
       phone: values.get("phone").trim() || null,
       region: values.get("region"),
       province: values.get("province").trim(),
       city: values.get("city").trim(),
-      venue: values.get("venue").trim() || null,
-      preferred_date: values.get("preferred_date") || null,
-      expected_audience: audienceValue ? Number(audienceValue) : null,
       message: values.get("message").trim(),
       sample_performance_url: values.get("sample_performance_url").trim() || null,
       has_missing_sound_account: values.get("has_missing_sound_account") === "on"
@@ -59,14 +53,13 @@
       }
 
       form.reset();
-      preferredDate.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-      setStatus("Thanks! Your show request has been sent. We'll be in touch using the contact details you provided.", "success");
+      setStatus("Thanks! Your artist request has been sent. We'll be in touch using the contact details you provided.", "success");
     } catch (error) {
       console.error("[WOW L show request]", error);
-      setStatus("We couldn't send your request right now. Please try again later. If the problem continues, the Supabase setup may need to be completed.", "error");
+      setStatus("We couldn't send your artist request right now. Please try again later. If the problem continues, the Supabase setup may need to be completed.", "error");
     } finally {
       submitButton.disabled = false;
-      buttonLabel.textContent = "Send show request";
+      buttonLabel.textContent = "Send artist request";
     }
   });
 })();

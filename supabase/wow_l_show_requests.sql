@@ -1,6 +1,8 @@
--- Run once in the Supabase SQL Editor to enable WOW L live-show requests.
+-- Run in the Supabase SQL Editor to enable W.O.W LIVE artist requests.
 create table if not exists public.wow_l_show_requests (
   id bigint generated always as identity primary key,
+  artist_name text not null check (char_length(btrim(artist_name)) between 1 and 120),
+  performance_type text not null check (char_length(btrim(performance_type)) between 1 and 100),
   full_name text not null check (char_length(btrim(full_name)) between 2 and 120),
   email text not null check (
     email = btrim(email) and
@@ -25,20 +27,37 @@ create table if not exists public.wow_l_show_requests (
 );
 
 alter table public.wow_l_show_requests
+  add column if not exists artist_name text check (artist_name is not null and char_length(btrim(artist_name)) between 1 and 120),
+  add column if not exists performance_type text check (performance_type is not null and char_length(btrim(performance_type)) between 1 and 100),
   add column if not exists sample_performance_url text,
   add column if not exists has_missing_sound_account boolean not null default false;
 
+alter table public.wow_l_show_requests
+  drop constraint if exists wow_l_show_requests_sample_performance_url_https_check;
+alter table public.wow_l_show_requests
+  add constraint wow_l_show_requests_sample_performance_url_https_check
+  check (
+    sample_performance_url is null or
+    (char_length(sample_performance_url) <= 2048 and sample_performance_url like 'https://%')
+  );
+
 alter table public.wow_l_show_requests enable row level security;
 revoke all on public.wow_l_show_requests from anon, authenticated;
+revoke insert (venue, preferred_date, expected_audience)
+  on public.wow_l_show_requests from anon, authenticated;
 grant insert (
-  full_name, email, phone, region, province, city, venue,
-  preferred_date, expected_audience, message, sample_performance_url,
-  has_missing_sound_account
+  artist_name, performance_type, full_name, email, phone, region, province,
+  city, message, sample_performance_url, has_missing_sound_account
 ) on public.wow_l_show_requests to anon, authenticated;
 
 drop policy if exists "Anyone can submit a WOW L show request" on public.wow_l_show_requests;
-create policy "Anyone can submit a WOW L show request"
+drop policy if exists "Artists can submit a W.O.W LIVE request" on public.wow_l_show_requests;
+create policy "Artists can submit a W.O.W LIVE request"
   on public.wow_l_show_requests
   for insert
   to anon, authenticated
-  with check (has_missing_sound_account is true);
+  with check (
+    has_missing_sound_account is true and
+    artist_name is not null and char_length(btrim(artist_name)) between 1 and 120 and
+    performance_type is not null and char_length(btrim(performance_type)) between 1 and 100
+  );
