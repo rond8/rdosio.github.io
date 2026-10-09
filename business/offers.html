@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post an offer | SupplierLink</title><meta name="description" content="Publish a product offer with price, unit and minimum order."><link rel="stylesheet" href="styles.css"></head>
+<body data-page="offers"><div id="site-header"></div>
+<main class="container"><div class="page-head"><h1>Post an offer</h1><p>Publish a product with its price and terms. Offers appear on your supplier profile immediately.</p></div>
+<div class="empty" id="gate" hidden><h3>Create a supplier profile first</h3><p>You need a supplier profile on this device before you can post offers.</p><a class="btn" href="register.html">Become a supplier</a></div>
+<form class="form card" id="form" style="padding:28px">
+  <div class="field" style="margin-top:0"><label for="sup">Supplier profile</label><select id="sup" name="supplier_id" required></select></div>
+  <div class="field"><label for="title">Product or offer title</label><input id="title" name="title" required maxlength="100" placeholder="e.g. Premium jasmine rice, 25 kg sack"></div>
+  <div class="two"><div class="field"><label for="price">Price (PHP)</label><input id="price" name="price" type="number" min="0" step="0.01" required></div>
+  <div class="field"><label for="unit">Unit</label><input id="unit" name="unit" maxlength="30" placeholder="per kg, per box, per piece"></div></div>
+  <div class="two"><div class="field"><label for="min_order">Minimum order</label><input id="min_order" name="min_order" maxlength="40" placeholder="e.g. 10 sacks"></div>
+  <div class="field"><label for="valid_until">Valid until</label><input id="valid_until" name="valid_until" type="date"></div></div>
+  <div class="field"><label for="details">Details</label><textarea id="details" name="details" rows="3" maxlength="400"></textarea></div>
+  <div class="alert" id="msg" role="alert"></div>
+  <div class="actions"><button class="btn" id="go">Publish offer</button></div>
+</form></main>
+<aside class="ad-slot" aria-label="Advertisement"><span class="lbl">Sponsored</span>
+<script async="async" data-cfasync="false" src="https://bicea.org/21/9059eeec3f9de69da8dfbb238f1c8509"></script>
+<div id="container-9059eeec3f9de69da8dfbb238f1c8509"></div>
+</aside>
+<div id="site-footer"></div><script src="app.js"></script></body></html>
