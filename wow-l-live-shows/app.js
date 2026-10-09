@@ -7,6 +7,20 @@
   var status = document.getElementById("form-status");
   var submitButton = form.querySelector('button[type="submit"]');
   var buttonLabel = submitButton.querySelector(".button-label");
+  var performanceType = document.getElementById("performance-type");
+  var bandMembersField = document.getElementById("band-members-field");
+  var bandMembers = document.getElementById("band-members");
+
+  function updateBandMembersField() {
+    var isBand = /\bband\b/i.test(performanceType.value);
+    bandMembersField.hidden = !isBand;
+    bandMembers.disabled = !isBand;
+    bandMembers.required = isBand;
+    if (!isBand) bandMembers.value = "";
+  }
+
+  performanceType.addEventListener("input", updateBandMembersField);
+  updateBandMembersField();
 
   function setStatus(message, state) {
     status.textContent = message;
@@ -21,8 +35,10 @@
     var request = {
       artist_name: values.get("artist_name").trim(),
       performance_type: values.get("performance_type").trim(),
+      band_member_count: values.get("band_member_count") ? Number(values.get("band_member_count")) : null,
       full_name: values.get("full_name").trim(),
       email: values.get("email").trim(),
+      missing_sound_username: values.get("missing_sound_username").trim(),
       phone: values.get("phone").trim() || null,
       region: values.get("region"),
       province: values.get("province").trim(),
@@ -53,6 +69,7 @@
       }
 
       form.reset();
+      updateBandMembersField();
       setStatus("Thanks! Your artist request has been sent. We'll be in touch using the contact details you provided.", "success");
     } catch (error) {
       console.error("[WOW L show request]", error);

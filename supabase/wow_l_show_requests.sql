@@ -3,6 +3,8 @@ create table if not exists public.wow_l_show_requests (
   id bigint generated always as identity primary key,
   artist_name text not null check (char_length(btrim(artist_name)) between 1 and 120),
   performance_type text not null check (char_length(btrim(performance_type)) between 1 and 100),
+  missing_sound_username text,
+  band_member_count integer check (band_member_count is null or band_member_count between 1 and 100),
   full_name text not null check (char_length(btrim(full_name)) between 2 and 120),
   email text not null check (
     email = btrim(email) and
@@ -29,6 +31,8 @@ create table if not exists public.wow_l_show_requests (
 alter table public.wow_l_show_requests
   add column if not exists artist_name text check (artist_name is not null and char_length(btrim(artist_name)) between 1 and 120),
   add column if not exists performance_type text check (performance_type is not null and char_length(btrim(performance_type)) between 1 and 100),
+  add column if not exists missing_sound_username text,
+  add column if not exists band_member_count integer check (band_member_count is null or band_member_count between 1 and 100),
   add column if not exists sample_performance_url text,
   add column if not exists has_missing_sound_account boolean not null default false;
 
@@ -46,8 +50,9 @@ revoke all on public.wow_l_show_requests from anon, authenticated;
 revoke insert (venue, preferred_date, expected_audience)
   on public.wow_l_show_requests from anon, authenticated;
 grant insert (
-  artist_name, performance_type, full_name, email, phone, region, province,
-  city, message, sample_performance_url, has_missing_sound_account
+  artist_name, performance_type, missing_sound_username, band_member_count,
+  full_name, email, phone, region, province, city, message,
+  sample_performance_url, has_missing_sound_account
 ) on public.wow_l_show_requests to anon, authenticated;
 
 drop policy if exists "Anyone can submit a WOW L show request" on public.wow_l_show_requests;
@@ -59,5 +64,11 @@ create policy "Artists can submit a W.O.W LIVE request"
   with check (
     has_missing_sound_account is true and
     artist_name is not null and char_length(btrim(artist_name)) between 1 and 120 and
-    performance_type is not null and char_length(btrim(performance_type)) between 1 and 100
+    performance_type is not null and char_length(btrim(performance_type)) between 1 and 100 and
+    missing_sound_username is not null and
+      char_length(btrim(missing_sound_username)) between 1 and 80 and
+    (
+      performance_type !~* '\yband\y' or
+      band_member_count between 1 and 100
+    )
   );
