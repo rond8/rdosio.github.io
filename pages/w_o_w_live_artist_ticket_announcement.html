@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W.O.W LIVE - Artist Ticket Tiers & Terms</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            glow: 'rgba(234, 179, 8, 0.25)'
+                        },
+                        blueTicket: {
+                            400: '#38bdf8',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            glow: 'rgba(56, 189, 248, 0.25)'
+                        },
+                        redTicket: {
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            glow: 'rgba(239, 68, 68, 0.25)'
+                        },
+                        yellowTicket: {
+                            400: '#fde047',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            glow: 'rgba(253, 224, 71, 0.25)'
+                        },
+                        greenTicket: {
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            glow: 'rgba(34, 197, 94, 0.25)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B0F17;
+            color: #F3F4F6;
+        }
+        .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+        /* Custom Glowing Background Effects */
+        .bg-mesh {
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(147, 51, 234, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 10%, rgba(234, 179, 8, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 80%, rgba(34, 197, 94, 0.1) 0px, transparent 50%);
+        }
+        .card-glass {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .card-glass:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        /* Glass glow accents */
+        .glow-gold:hover { box-shadow: 0 0 30px -5px rgba(234, 179, 8, 0.3); }
+        .glow-blue:hover { box-shadow: 0 0 30px -5px rgba(56, 189, 248, 0.3); }
+        .glow-red:hover { box-shadow: 0 0 30px -5px rgba(239, 68, 68, 0.3); }
+        .glow-yellow:hover { box-shadow: 0 0 30px -5px rgba(253, 224, 71, 0.3); }
+        .glow-green:hover { box-shadow: 0 0 30px -5px rgba(34, 197, 94, 0.3); }
+    </style>
+</head>
+<body class="min-h-screen bg-mesh flex flex-col justify-between text-gray-100 antialiased selection:bg-purple-500 selection:text-white">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-40 card-glass border-b border-gray-800/80 px-4 lg:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-purple-600 to-pink-500 flex items-center justify-center font-display text-white font-black text-xl shadow-lg shadow-purple-900/40">
+                    W
+                </div>
+                <div>
+                    <h1 class="font-display font-black text-xl tracking-wider text-white leading-none">
+                        W.O.W <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">LIVE</span>
+                    </h1>
+                    <p class="text-xs text-gray-400 font-medium">Official Artist Portal</p>
+                </div>
+            </div>
+
+            <!-- Quick Action Links -->
+            <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                <a href="#tiers" class="text-gray-300 hover:text-white transition-colors">Ticket Tiers</a>
+                <a href="#faq" class="text-gray-300 hover:text-white transition-colors">FAQ & Policy</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition-colors">Artist Support</a>
+                <a href="#green-ticket" class="px-4 py-2 rounded-lg bg-green-500/20 text-green-400 border border-green-500/40 hover:bg-green-500 hover:text-gray-950 transition-all font-semibold flex items-center gap-2">
+                    <i class="fa-solid font-bold fa-paper-plane"></i> Apply for Green Ticket
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-12 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-900/40 border border-purple-500/30 text-purple-300 text-xs font-semibold uppercase tracking-wider mb-6 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+            Artist Participation Notice • Season 2026
+        </div>
+        <h2 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-tight">
+            Perform at <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-pink-500 to-purple-500">W.O.W LIVE</span>
+        </h2>
+        <p class="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-gray-400 font-normal">
+            Understand your artist ticket classification, performance compensation structure, and expense coverage terms before confirming your roster placement.
+        </p>
+
+        <!-- Quick Stats Banner -->
+        <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+            <div class="card-glass p-4 rounded-2xl border border-gray-800">
+                <p class="text-2xl font-bold text-amber-400">5 Tiers</p>
+                <p class="text-xs text-gray-400 mt-1">Clear Engagement Models</p>
+            </div>
+            <div class="card-glass p-4 rounded-2xl border border-gray-800">
+                <p class="text-2xl font-bold text-sky-400">100%</p>
+                <p class="text-xs text-gray-400 mt-1">Transparent Terms</p>
+            </div>
+            <div class="card-glass p-4 rounded-2xl border border-gray-800">
+                <p class="text-2xl font-bold text-emerald-400">Pay-to-Play</p>
+                <p class="text-xs text-gray-400 mt-1">Dedicated Entry Portal</p>
+            </div>
+            <div class="card-glass p-4 rounded-2xl border border-gray-800">
+                <p class="text-2xl font-bold text-purple-400">Full Tech</p>
+                <p class="text-xs text-gray-400 mt-1">Stage & Sound Support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8" id="tiers">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 p-4 rounded-2xl card-glass border border-gray-800">
+            <div class="flex items-center gap-2 text-sm text-gray-400">
+                <i class="fa-solid fa-filter text-purple-400"></i>
+                <span class="font-medium">Filter Tiers:</span>
+            </div>
+            <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                <button onclick="filterTiers('all')" class="tier-btn active bg-gray-800 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold hover:bg-gray-700 transition-all border border-gray-700">
+                    All Tiers (5)
+                </button>
+                <button onclick="filterTiers('paid')" class="tier-btn bg-gray-900/60 text-amber-400 px-3.5 py-1.5 rounded-lg text-xs font-semibold hover:bg-amber-500/10 transition-all border border-amber-500/20">
+                    <i class="fa-solid fa-coins mr-1"></i> Paid / Revenue
+                </button>
+                <button onclick="filterTiers('expenses')" class="tier-btn bg-gray-900/60 text-sky-400 px-3.5 py-1.5 rounded-lg text-xs font-semibold hover:bg-sky-500/10 transition-all border border-sky-500/20">
+                    <i class="fa-solid fa-plane mr-1"></i> Covered Expenses
+                </button>
+                <button onclick="filterTiers('voluntary')" class="tier-btn bg-gray-900/60 text-yellow-400 px-3.5 py-1.5 rounded-lg text-xs font-semibold hover:bg-yellow-500/10 transition-all border border-yellow-500/20">
+                    <i class="fa-solid fa-heart mr-1"></i> Voluntary
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TICKET TIERS GRID -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- 1. GOLD TICKET CARD -->
+            <div class="tier-card paid expenses card-glass rounded-3xl p-6 relative flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 glow-gold border-t-4 border-t-amber-400">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1.5">
+                            <i class="fa-solid fa-crown text-amber-400"></i> Premium Tier
+                        </span>
+                        <span class="text-xs font-semibold text-gray-400">Tier 01</span>
+                    </div>
+
+                    <h3 class="font-display text-2xl font-black text-amber-400 flex items-center gap-2">
+                        GOLD TICKET
+                    </h3>
+                    <p class="text-sm font-semibold text-gray-200 mt-1">Paid Performance + Full Expenses</p>
+
+                    <div class="mt-4 pt-4 border-t border-gray-800/80 space-y-3">
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            Artist receives a guaranteed performance fee alongside full coverage for all logistical and travel expenses.
+                        </p>
+
+                        <div class="space-y-2 text-xs text-gray-300 pt-2">
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-amber-400 mt-0.5"></i>
+                                <span><strong>Performance Fee:</strong> Guaranteed payment</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-amber-400 mt-0.5"></i>
+                                <span><strong>Logistics:</strong> Flights, ground transport & hotel covered</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-amber-400 mt-0.5"></i>
+                                <span><strong>Hospitality:</strong> Full artist catering & VIP access</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-800/80 flex items-center justify-between">
+                    <button onclick="openModal('Gold Ticket', 'Full Compensation Package', 'Gold ticket artists are directly contracted with a fixed appearance fee. All travel arrangements are managed by the W.O.W LIVE hospitality team.')" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                        View Terms <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                    <span class="px-2.5 py-1 rounded bg-amber-500/10 text-amber-300 text-[11px] font-medium">Invited Roster</span>
+                </div>
+            </div>
+
+            <!-- 2. BLUE TICKET CARD -->
+            <div class="tier-card paid card-glass rounded-3xl p-6 relative flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 glow-blue border-t-4 border-t-sky-400">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-500/10 text-sky-400 border border-sky-500/30 flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-line text-sky-400"></i> Performance Share
+                        </span>
+                        <span class="text-xs font-semibold text-gray-400">Tier 02</span>
+                    </div>
+
+                    <h3 class="font-display text-2xl font-black text-sky-400 flex items-center gap-2">
+                        BLUE TICKET
+                    </h3>
+                    <p class="text-sm font-semibold text-gray-200 mt-1">Audience / Door-Split Revenue</p>
+
+                    <div class="mt-4 pt-4 border-t border-gray-800/80 space-y-3">
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            Artist is compensated dynamically based on ticket sales, audience headcount, or dedicated promo link conversions.
+                        </p>
+
+                        <div class="space-y-2 text-xs text-gray-300 pt-2">
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-sky-400 mt-0.5"></i>
+                                <span><strong>Commission Split:</strong> High percentage per ticket sold</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-sky-400 mt-0.5"></i>
+                                <span><strong>Tracking:</strong> Unique affiliate link & QR code</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-xmark text-gray-500 mt-0.5"></i>
+                                <span class="text-gray-400"><strong>Travel Expenses:</strong> Self-funded</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-800/80 flex items-center justify-between">
+                    <button onclick="openModal('Blue Ticket', 'Audience Revenue Share Terms', 'Blue ticket artists earn revenue directly tied to their fan turnout. Revenue payouts are issued within 3 business days post-event.')" class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1">
+                        View Terms <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                    <span class="px-2.5 py-1 rounded bg-sky-500/10 text-sky-300 text-[11px] font-medium">Revenue Split</span>
+                </div>
+            </div>
+
+            <!-- 3. RED TICKET CARD -->
+            <div class="tier-card voluntary expenses card-glass rounded-3xl p-6 relative flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 glow-red border-t-4 border-t-red-500">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-500/10 text-red-400 border border-red-500/30 flex items-center gap-1.5">
+                            <i class="fa-solid fa-hand-holding-heart text-red-400"></i> Supported Invite
+                        </span>
+                        <span class="text-xs font-semibold text-gray-400">Tier 03</span>
+                    </div>
+
+                    <h3 class="font-display text-2xl font-black text-red-400 flex items-center gap-2">
+                        RED TICKET
+                    </h3>
+                    <p class="text-sm font-semibold text-gray-200 mt-1">Volunteer + Covered Expenses</p>
+
+                    <div class="mt-4 pt-4 border-t border-gray-800/80 space-y-3">
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            Artist is invited to perform voluntarily without a direct appearance fee, but all essential travel and hotel costs are fully covered.
+                        </p>
+
+                        <div class="space-y-2 text-xs text-gray-300 pt-2">
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-red-400 mt-0.5"></i>
+                                <span><strong>Logistics:</strong> Transportation & accommodation covered</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-red-400 mt-0.5"></i>
+                                <span><strong>Stage Privileges:</strong> Full soundcheck & media kit</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-xmark text-gray-500 mt-0.5"></i>
+                                <span class="text-gray-400"><strong>Performance Fee:</strong> None (Voluntary)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-800/80 flex items-center justify-between">
+                    <button onclick="openModal('Red Ticket', 'Volunteer with Expense Reimbursement', 'Ideal for showcase acts and guest features. All travel receipts are either pre-booked or reimbursed upon verification.')" class="text-xs font-semibold text-red-400 hover:text-red-300 flex items-center gap-1">
+                        View Terms <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                    <span class="px-2.5 py-1 rounded bg-red-500/10 text-red-300 text-[11px] font-medium">Expenses Paid</span>
+                </div>
+            </div>
+
+            <!-- 4. YELLOW TICKET CARD -->
+            <div class="tier-card voluntary card-glass rounded-3xl p-6 relative flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 glow-yellow border-t-4 border-t-yellow-400">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 flex items-center gap-1.5">
+                            <i class="fa-solid fa-star text-yellow-400"></i> Showcase Slot
+                        </span>
+                        <span class="text-xs font-semibold text-gray-400">Tier 04</span>
+                    </div>
+
+                    <h3 class="font-display text-2xl font-black text-yellow-400 flex items-center gap-2">
+                        YELLOW TICKET
+                    </h3>
+                    <p class="text-sm font-semibold text-gray-200 mt-1">Volunteer Performance (Unpaid)</p>
+
+                    <div class="mt-4 pt-4 border-t border-gray-800/80 space-y-3">
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            Artist is invited to perform on a strictly voluntary showcase basis. No performance fee or travel expenses are provided.
+                        </p>
+
+                        <div class="space-y-2 text-xs text-gray-300 pt-2">
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-yellow-400 mt-0.5"></i>
+                                <span><strong>Showcase Stage:</strong> Live audience exposure & recording</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-xmark text-gray-500 mt-0.5"></i>
+                                <span class="text-gray-400"><strong>Performance Fee:</strong> Unpaid</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-xmark text-gray-500 mt-0.5"></i>
+                                <span class="text-gray-400"><strong>Travel & Hotel:</strong> Self-covered</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-800/80 flex items-center justify-between">
+                    <button onclick="openModal('Yellow Ticket', 'Voluntary Performance Terms', 'Yellow ticket slots are by invitation for upcoming artists seeking festival exposure, official media assets, and networking opportunities.')" class="text-xs font-semibold text-yellow-400 hover:text-yellow-300 flex items-center gap-1">
+                        View Terms <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                    <span class="px-2.5 py-1 rounded bg-yellow-500/10 text-yellow-300 text-[11px] font-medium">Voluntary</span>
+                </div>
+            </div>
+
+            <!-- 5. GREEN TICKET CARD (SPECIAL CALLOUT) -->
+            <div id="green-ticket" class="tier-card card-glass rounded-3xl p-6 relative flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 glow-green border-2 border-emerald-500/80 bg-gradient-to-b from-emerald-950/40 via-gray-900/80 to-gray-900 md:col-span-2 lg:col-span-1 shadow-2xl shadow-emerald-950/50">
+                
+                <div class="absolute -top-3 right-6 bg-gradient-to-r from-emerald-500 to-teal-400 text-gray-950 text-[11px] font-black px-3 py-0.5 rounded-full uppercase tracking-wider shadow-md">
+                    Separate Link
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5">
+                            <i class="fa-solid fa-ticket text-emerald-400"></i> Open Application
+                        </span>
+                        <span class="text-xs font-semibold text-emerald-400">Tier 05</span>
+                    </div>
+
+                    <h3 class="font-display text-2xl font-black text-emerald-400 flex items-center gap-2">
+                        GREEN TICKET
+                    </h3>
+                    <p class="text-sm font-semibold text-gray-200 mt-1">Pay-to-Play Performance Entry</p>
+
+                    <div class="mt-4 pt-4 border-t border-gray-800/80 space-y-3">
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            Artist pays an event entry or slot fee to secure a guaranteed stage time performance at <strong>W.O.W LIVE</strong>.
+                        </p>
+
+                        <div class="space-y-2 text-xs text-gray-300 pt-2">
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                                <span><strong>Guaranteed Stage Slot:</strong> Audio & lighting tech provided</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                                <span><strong>Promotional Pass:</strong> Media passes + guest list access</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-link text-emerald-400 mt-0.5"></i>
+                                <span class="text-emerald-300 font-medium">Requires submission via separate portal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action Button -->
+                <div class="mt-6 pt-4 border-t border-gray-800/80">
+                    <button onclick="triggerGreenTicketAction()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-gray-950 font-black text-sm transition-all shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-2">
+                        <span>Access Green Ticket Link</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FAQ & POLICY SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20" id="faq">
+        <div class="card-glass rounded-3xl p-6 sm:p-10 border border-gray-800">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h3 class="font-display text-3xl font-black text-white">Artist Policy & FAQ</h3>
+                <p class="text-gray-400 text-sm mt-2">Everything you need to know about stage requirements, sound checks, and payout schedules.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <div class="p-4 rounded-2xl bg-gray-900/60 border border-gray-800/80">
+                    <h4 class="font-bold text-amber-400 flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-file-contract"></i> Contract Verification
+                    </h4>
+                    <p class="text-gray-300 text-xs leading-relaxed">
+                        All Gold, Blue, and Red ticket performers will receive an official digital agreement via email prior to soundcheck.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gray-900/60 border border-gray-800/80">
+                    <h4 class="font-bold text-sky-400 flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-sliders"></i> Stage Equipment & Tech
+                    </h4>
+                    <p class="text-gray-300 text-xs leading-relaxed">
+                        W.O.W LIVE provides full backline, front-of-house engineer, and professional lighting for all 5 ticket tier performers.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gray-900/60 border border-gray-800/80">
+                    <h4 class="font-bold text-emerald-400 flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-receipt"></i> Expense Reimbursements
+                    </h4>
+                    <p class="text-gray-300 text-xs leading-relaxed">
+                        For Gold and Red tickets, all travel claims must be submitted with valid digital receipts within 7 days post-show.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gray-900/60 border border-gray-800/80">
+                    <h4 class="font-bold text-purple-400 flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-clock"></i> Arrival & Soundcheck
+                    </h4>
+                    <p class="text-gray-300 text-xs leading-relaxed">
+                        All performing artists must report to the stage call area at least 90 minutes prior to their scheduled slot.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL -->
+    <div id="infoModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="card-glass rounded-3xl max-w-lg w-full p-6 border border-gray-700 shadow-2xl transform scale-95 transition-transform duration-300" id="modalContainer">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-800">
+                <h3 id="modalTitle" class="font-display text-xl font-bold text-white">Tier Details</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="py-4">
+                <h4 id="modalSubtitle" class="text-sm font-semibold text-purple-400 mb-2">Subtitle</h4>
+                <p id="modalBody" class="text-sm text-gray-300 leading-relaxed">Details content goes here...</p>
+            </div>
+            <div class="pt-4 border-t border-gray-800 flex justify-end">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition-colors">
+                    I Understand
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 card-glass border border-emerald-500/50 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 translate-y-20 opacity-0 transition-all duration-300">
+        <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </div>
+        <div>
+            <p id="toastTitle" class="text-xs font-bold text-emerald-400">Redirecting...</p>
+            <p id="toastMsg" class="text-xs text-gray-300">Opening Green Ticket Portal link.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="card-glass border-t border-gray-800/80 py-8 px-4 sm:px-6 lg:px-8 text-center text-xs text-gray-500" id="contact">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2">
+                <span class="font-display font-bold text-white">W.O.W LIVE</span>
+                <span>• Artist Relations Management</span>
+            </div>
+            <p>&copy; 2026 W.O.W LIVE Entertainment. All rights reserved.</p>
+            <div class="flex gap-4 text-gray-400">
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Modal Logic
+        function openModal(title, subtitle, body) {
+            const modal = document.getElementById('infoModal');
+            const container = document.getElementById('modalContainer');
+            
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalSubtitle').innerText = subtitle;
+            document.getElementById('modalBody').innerText = body;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                container.classList.remove('scale-95');
+                container.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('infoModal');
+            const container = document.getElementById('modalContainer');
+
+            modal.classList.add('opacity-0');
+            container.classList.remove('scale-100');
+            container.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Green Ticket External Redirect Simulation
+        function triggerGreenTicketAction() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                // Simulating opening the separate link
+                window.open('https://example.com/wow-live-green-ticket-apply', '_blank');
+            }, 2000);
+        }
+
+        // Tier Filter Functionality
+        function filterTiers(type) {
+            const cards = document.querySelectorAll('.tier-card');
+            const buttons = document.querySelectorAll('.tier-btn');
+
+            // Update button styles
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-gray-800', 'text-white');
+                btn.classList.add('bg-gray-900/60');
+            });
+            event.currentTarget.classList.add('bg-gray-800', 'text-white');
+
+            // Filter logic
+            cards.forEach(card => {
+                if (type === 'all') {
+                    card.style.display = 'flex';
+                } else if (card.classList.contains(type)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
