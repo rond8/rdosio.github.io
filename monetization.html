@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing Sound – Ads in Post</title>
+<style>
+  :root{--bg:#120709;--card:#1c0b0f;--line:#3a1a21;--text:#fbeff0;--muted:#b08a90;--accent:#e11d2e;--accent2:#ff4d5e;--bad:#ff6b78}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(900px 400px at 50% -100px,#3a0b12,var(--bg));background-color:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh}
+  .wrap{max-width:440px;margin:0 auto;padding:24px 16px 64px}
+  header{text-align:center;padding:24px 0 8px}
+  .logo{font-size:28px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);margin:6px 0 0}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px;box-shadow:0 10px 40px rgba(225,29,46,.08)}
+  .panel h2{margin:0 0 4px;font-size:22px}
+  .desc{color:var(--muted);margin:0 0 14px;font-size:14px}
+  .req{background:#14080b;border:1px dashed #5a2630;border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  .req b{display:block;margin-bottom:4px;color:var(--accent2)}
+  .req ul{margin:0;padding-left:18px;color:var(--muted)}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px}
+  input{width:100%;background:#12070a;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit}
+  input:focus{outline:2px solid var(--accent);border-color:transparent}
+  .pw{position:relative}
+  .pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);cursor:pointer;font-size:12px;font-weight:600}
+  .err{color:var(--bad);font-size:13px;margin-top:12px;display:none}
+  button.submit{margin-top:18px;width:100%;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .hint{font-size:12px;color:var(--muted)}
+  .done{text-align:center;padding:30px 10px}
+  .done h2{color:var(--accent2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Missing Sound</div>
+    <p>Creator program application</p>
+  </header>
+
+  <div class="panel" id="panel">
+    <h2>Ads in Post</h2>
+    <p class="desc">Place ads inside your posts and earn from them.</p>
+    <div class="req"><b>Requirements</b>
+      <ul>
+        <li>At least 250 followers</li>
+        <li>At least 1,000 total likes</li>
+        <li>At least 5 posts</li>
+      </ul>
+    </div>
+
+    <form id="form" novalidate autocomplete="on">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required placeholder="@username">
+
+      <label for="gmail">Gmail</label>
+      <input id="gmail" name="gmail" type="email" autocomplete="email" required placeholder="you@gmail.com">
+
+      <label for="password">Password</label>
+      <div class="pw">
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your Missing Sound password">
+        <button type="button" id="toggle">Show</button>
+      </div>
+
+      <div class="err" id="err"></div>
+      <button class="submit" type="submit">Apply</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById("form");
+const err = document.getElementById("err");
+const panel = document.getElementById("panel");
+const pw = document.getElementById("password");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("toggle").onclick = e => {
+  const show = pw.type === "password";
+  pw.type = show ? "text" : "password";
+  e.target.textContent = show ? "Hide" : "Show";
+};
+
+function fail(msg){err.textContent = msg; err.style.display = "block"}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  err.style.display = "none";
+  const username = form.username.value.trim();
+  const gmail = form.gmail.value.trim().toLowerCase();
+  const password = pw.value;
+
+  if(!username) return fail("Enter your username.");
+  if(!/^[^\s@]+@gmail\.com$/.test(gmail)) return fail("Enter a valid Gmail address (ending in @gmail.com).");
+  if(!password) return fail("Enter your password.");
+
+  // Send over HTTPS to your server, which should verify the account and
+  // check the requirements (250 followers, 1k likes, 5 posts) server-side.
+  // Never store the password in the browser or log it.
+  try{
+    // const res = await fetch("/api/apply/ads-in-post", {
+    //   method: "POST",
+    //   headers: {"Content-Type": "application/json"},
+    //   body: JSON.stringify({username, gmail, password})
+    // });
+    // if(!res.ok) return fail((await res.json()).message || "Application failed.");
+  }catch(x){ return fail("Network error. Try again."); }
+
+  pw.value = "";
+  panel.innerHTML = `<div class="done"><h2>Application received ✓</h2>
+    <p>Thanks, <b>${esc(username)}</b>! We'll check your account against the requirements and email you at ${esc(gmail)}.</p></div>`;
+});
+</script>
+</body>
+</html>
