@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helptudyante — Student Help Board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap">
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#12212b;--mute:#566673;--line:#d9e1e7;--brand:#0f5257;--brandink:#fff;--hi:#f4b942;
+--c-respondent:#2a6fdb;--c-volunteer:#2e9e6b;--c-tutor:#7a5af8;--c-rrl:#c98a00;--c-scholarship:#d6336c;--c-other:#6b7a86;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d161c;--card:#16232b;--ink:#e8eef2;--mute:#9db0bc;--line:#26363f;--brand:#5cc4c9;--brandink:#06262a}}
+:root[data-theme="dark"]{--bg:#0d161c;--card:#16232b;--ink:#e8eef2;--mute:#9db0bc;--line:#26363f;--brand:#5cc4c9;--brandink:#06262a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{padding:44px 0 22px}
+.brand{font-weight:800;font-size:1rem;color:var(--brand);margin:0 0 14px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:0 0 12px;font-weight:800;max-width:16ch}
+.sub{color:var(--mute);max-width:56ch;margin:0 0 22px}
+.bar{display:flex;gap:10px;flex-wrap:wrap}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+.bar input{flex:1 1 260px;width:auto}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font-weight:600}
+.primary{background:var(--brand);color:var(--brandink)}
+.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}
+.tab{background:var(--card);border:1.5px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.92rem}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab span{opacity:.6;margin-left:4px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;padding-bottom:60px}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cc,var(--c-other));border-radius:6px 14px 14px 6px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.card.done{opacity:.55}
+.kind{font-size:.82rem;font-weight:700;color:var(--cc)}
+.card h3{margin:0;font-size:1.12rem;line-height:1.25}
+.card p{margin:0;color:var(--mute);font-size:.95rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{font-size:.85rem;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+.row{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.row button{padding:7px 12px;font-size:.88rem}
+.contact{background:var(--hi);color:#2a2000}
+.empty{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--mute);border:1.5px dashed var(--line);border-radius:14px}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,15,20,.55)}
+form{padding:22px;display:grid;gap:12px}
+form h2{margin:0 0 4px}
+label{font-size:.88rem;font-weight:600;display:grid;gap:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.err{color:#c92a2a;font-size:.88rem;min-height:1.2em;margin:0}
+footer{padding:0 0 40px;color:var(--mute);font-size:.85rem}
+[hidden]{display:none!important}
+.nav{display:flex;gap:8px;margin:0 0 18px}
+.plink{font-size:.88rem;font-weight:600;color:var(--brand);overflow-wrap:anywhere}
+.like.on{background:var(--c-scholarship);border-color:var(--c-scholarship);color:#fff}
+.cbox{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;display:grid;gap:6px}
+.cm{margin:0;font-size:.9rem;color:var(--ink)}
+.cm b{font-weight:600}
+.cin{display:grid;grid-template-columns:90px 1fr auto;gap:6px;margin-top:4px}
+.cin input{padding:8px 10px;font-size:.9rem}
+.cin button{padding:8px 12px;font-size:.88rem}
+.site h3 a{color:inherit}
+.site .go{align-self:flex-start;text-decoration:none;display:inline-block;padding:7px 12px;border-radius:10px;font-weight:600;font-size:.88rem;background:var(--brand);color:var(--brandink)}
+.bar select{flex:0 1 190px;width:auto}
+.note{color:var(--mute);font-size:.9rem;margin:0 0 6px}
+
+/* paper theme */
+:root{--bg:#f6f1e3;--card:#fffdf7;--ink:#1d2a4d;--mute:#5d6578;--line:#d8d2bf;--brand:#1f3a8a;--brandink:#fff;--hi:#ffe066;--rule:#cfe0ee;--margin:#e8767a;--sw:0px}
+:root[data-theme="dark"]{--bg:#1a1f2b;--card:#232a38;--ink:#e9ecf5;--mute:#a3acc2;--line:#33405a;--brand:#9db4ff;--brandink:#10183a;--hi:#d9bb3a;--rule:#2a3446;--margin:#a8484c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1f2b;--card:#232a38;--ink:#e9ecf5;--mute:#a3acc2;--line:#33405a;--brand:#9db4ff;--brandink:#10183a;--hi:#d9bb3a;--rule:#2a3446;--margin:#a8484c}}
+body{font-family:"Patrick Hand","Segoe Print","Comic Sans MS",system-ui,sans-serif;font-size:18px;background-color:var(--bg);background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}
+body::before{content:"";position:fixed;top:0;bottom:0;left:calc(var(--sw) + 30px);width:2px;background:var(--margin);opacity:.55;pointer-events:none;z-index:0}
+.wrap{padding:0 18px 0 52px;position:relative}
+h1,.brand,.sbrand,.card h3{font-family:"Caveat","Segoe Script",cursive;font-weight:700}
+h1{font-size:clamp(2.6rem,7vw,4.2rem);line-height:1;max-width:14ch}
+.brand{display:none;font-size:2rem;margin:0 0 6px}
+button,.tab,.slink,.kind,.go{font-weight:400}
+.card h3{font-size:1.65rem;line-height:1.1}
+.kind{font-size:1rem}
+.meta b{font-weight:400;background:linear-gradient(transparent 60%,var(--hi) 60%)}
+.grid{gap:26px 20px}
+.card{position:relative;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:3px;padding-top:22px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 18px -12px rgba(0,0,0,.4)}
+.card:nth-child(odd){transform:rotate(-.4deg)}
+.card:nth-child(even){transform:rotate(.35deg)}
+.card::before{content:"";position:absolute;top:-9px;left:50%;width:72px;height:18px;margin-left:-36px;background:var(--cc);opacity:.75;transform:rotate(-2deg)}
+input,select,textarea,dialog,.empty{border-radius:4px}
+.tab,.slink{border-radius:4px}
+.tab[aria-pressed="true"]{background:var(--hi);border-color:var(--hi);color:#231c00}
+.primary{background:var(--brand);color:var(--brandink)}
+.contact{background:var(--hi);color:#231c00}
+.side{position:fixed;inset:0 auto 0 0;width:250px;z-index:30;display:flex;flex-direction:column;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 22px) 14px calc(env(safe-area-inset-bottom,0px) + 18px) 46px;background:radial-gradient(circle,var(--bg) 0 7px,var(--line) 8px,transparent 9px) 0 0/28px 84px repeat-y,var(--card);border-right:2px solid var(--margin);overflow-y:auto}
+.sbrand{font-size:2.1rem;line-height:1;color:var(--brand);margin:0 0 14px}
+#snav{display:flex;flex-direction:column;gap:3px}
+#snav hr{border:0;border-top:1.5px dashed var(--line);margin:8px 0;width:100%}
+.slink{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:transparent;color:var(--ink);padding:7px 10px;font-size:1.08rem}
+.slink span{opacity:.6;font-size:.9rem}
+.slink[aria-pressed="true"]{background:var(--hi);color:#231c00}
+.spost{margin-top:auto}
+.burger{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;z-index:40;width:42px;height:42px;padding:0;font-size:1.3rem;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:4px}
+.scrim{position:fixed;inset:0;background:rgba(5,15,20,.5);z-index:25}
+@media (min-width:860px){:root{--sw:250px}body{padding-left:250px}.burger,.scrim{display:none!important}}
+@media (max-width:859px){.side{transform:translateX(-100%);transition:transform .2s}.side.open{transform:none}.brand{display:block}header.top{padding-top:64px}.wrap{padding-left:46px}}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+
+/* v3: richer paper + accounts */
+header.top{margin:26px 0 10px;padding:26px 24px 22px;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 12px 20px -14px rgba(0,0,0,.45);position:relative}
+header.top::before{content:"";position:absolute;top:-10px;left:28px;width:84px;height:20px;background:var(--hi);opacity:.8;transform:rotate(-2deg)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.stats span{background:var(--hi);color:#231c00;padding:2px 10px;border-radius:2px;transform:rotate(-1deg);font-size:.98rem}
+.stats span:nth-child(2){transform:rotate(.8deg)}
+.card{transition:transform .15s,box-shadow .15s}
+.card::after{content:"";position:absolute;right:0;bottom:0;width:20px;height:20px;background:linear-gradient(135deg,transparent 50%,var(--rule) 50%)}
+.card:hover{transform:translateY(-3px) rotate(0);box-shadow:0 1px 0 rgba(0,0,0,.06),0 16px 24px -12px rgba(0,0,0,.5)}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:1rem;background:var(--brand);flex:none;line-height:1}
+.by{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:.95rem}
+.who{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:1.5px dashed var(--line);border-radius:4px;color:var(--ink);padding:8px 10px;margin:0 0 10px;font-size:1.05rem}
+.who b{display:block;font-weight:400;line-height:1.1}.who small{color:var(--mute);font-size:.85rem}
+.login{margin:0 0 10px;width:100%}
+.cin{grid-template-columns:1fr auto}
+.ems{display:flex;flex-wrap:wrap;gap:6px}
+.ems button{padding:5px 8px;font-size:1.25rem;background:var(--card);border:1.5px solid var(--line);border-radius:4px}
+.ems button[aria-pressed="true"]{background:var(--hi);border-color:var(--ink)}
+.ems .sw{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid transparent}
+.ems .sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+.acts{flex-wrap:wrap}
+dialog form{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}
+dialog h2{font-family:"Caveat","Segoe Script",cursive;font-size:2rem;line-height:1}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:4px;z-index:60;max-width:90vw}
+@media (max-width:859px){header.top{margin-top:62px;padding-top:24px}}
+</style>
+</head>
+<body>
+<button class="burger" id="burger" aria-label="Open menu">☰</button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="side" id="side">
+  <div class="sbrand">Helptudyante</div>
+  <div id="acct"></div>
+  <nav id="snav" aria-label="Main"></nav>
+  <button class="primary spost" id="sPost">Post a request</button>
+</aside>
+<div class="wrap">
+  <header class="top">
+    <p class="brand">Helptudyante</p>
+    <h1>Find the help your study needs.</h1>
+    <p class="sub">Post or browse requests for survey respondents, volunteers, tutors, RRL sources, scholarships, and more. Made by students, for students.</p>
+    <div class="stats" id="stats"></div>
+    <div class="bar" id="bar">
+      <input id="q" type="search" placeholder="Search: “survey BSN”, “math tutor”, “DOST”…" aria-label="Search posts">
+      <select id="loc" aria-label="Filter by location"></select>
+      <button class="primary" id="newBtn">Post a request</button>
+    </div>
+  </header>
+
+  <p class="note" id="status" hidden></p>
+  <section id="board">
+    <main class="grid" id="list" aria-live="polite"></main>
+  </section>
+  <section id="res" hidden>
+    <p class="note">Free or widely used sites, grouped by course. Pick your course to see where to study, research, and apply for support. Your school library may give you access to more.</p>
+    <div class="tabs" id="ctabs" role="group" aria-label="Filter by course"></div>
+    <div class="grid" id="sites"></div>
+  </section>
+  <footer>Create a free account to post, like, and comment. Never share passwords or ID numbers in a post, and meet new people in public places.</footer>
+</div>
+
+<dialog id="dlg">
+  <form id="f" method="dialog" novalidate>
+    <h2>Post a request</h2>
+    <label>What do you need?
+      <select id="cat" required></select></label>
+    <label>Title
+      <input id="title" maxlength="90" placeholder="e.g. 50 respondents for thesis on online learning"></label>
+    <label>Details
+      <textarea id="desc" rows="4" maxlength="600" placeholder="Who you need, what they will do, how long it takes."></textarea></label>
+    <div class="two">
+      <label>School / course<input id="school" maxlength="60" placeholder="e.g. PUP · BS Psychology"></label>
+      <label>Deadline (optional)<input id="due" type="date"></label>
+    </div>
+    <label>Location
+      <input id="location" list="locs" maxlength="60" placeholder="City, province, or Online"></label>
+    <datalist id="locs"><option value="Online"><option value="Anywhere in the Philippines"><option value="Metro Manila"><option value="Quezon City"><option value="Manila"><option value="Baguio"><option value="Angeles"><option value="Cebu City"><option value="Iloilo City"><option value="Davao City"><option value="Cagayan de Oro"><option value="Zamboanga City"></datalist>
+    <label>How to reach you
+      <input id="contact" maxlength="80" placeholder="Email, Messenger link, or Facebook name"></label>
+    <label>Link (optional)
+      <input id="plink" type="url" maxlength="300" placeholder="Survey form, scholarship page, or document: https://…"></label>
+    <p class="err" id="err"></p>
+    <div class="acts">
+      <button type="button" class="ghost" id="cancel">Cancel</button>
+      <button type="submit" class="primary">Publish</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="adlg"><form id="af" method="dialog" novalidate>
+  <h2 id="atitle">Welcome back</h2>
+  <label id="aname" hidden>Display name<input id="anm" maxlength="30" autocomplete="nickname"></label>
+  <label>Email<input id="aemail" type="email" autocomplete="email"></label>
+  <label>Password<input id="apass" type="password" minlength="6" autocomplete="current-password"></label>
+  <p class="err" id="aerr"></p>
+  <div class="acts"><button type="button" class="ghost" id="aswitch"><span id="asub">New here? Sign up</span></button><button type="button" class="ghost" id="acancel">Cancel</button><button type="submit" class="primary" id="abtn">Log in</button></div>
+</form></dialog>
+<dialog id="pdlg"><form id="pf" method="dialog" novalidate>
+  <h2>Your profile</h2>
+  <div class="two"><label>Display name<input id="pname" maxlength="30"></label><label>Theme<select id="ptheme"><option value="auto">Match my device</option><option value="light">Paper</option><option value="dark">Night paper</option></select></label></div>
+  <label>Avatar<div class="ems" id="pav"></div></label>
+  <label>Accent color<div class="ems" id="pcol"></div></label>
+  <div class="two"><label>School<input id="pschool" maxlength="60"></label><label>Course<input id="pcourse" maxlength="60"></label></div>
+  <label>Home location<input id="ploc" list="locs" maxlength="60"></label>
+  <label>About you<textarea id="pbio" rows="2" maxlength="160" placeholder="One or two lines about you"></textarea></label>
+  <p class="err" id="perr"></p>
+  <div class="acts"><button type="button" class="ghost" id="logout">Log out</button><button type="button" class="ghost" id="pcancel">Cancel</button><button type="submit" class="primary">Save profile</button></div>
+</form></dialog>
+<div id="toast" hidden role="status"></div>
+<script>
+const SU="https://byzdfbsgpycavidwidzr.supabase.co",SB=SU+"/rest/v1",AU=SU+"/auth/v1";
+const KEY="sb_publishable_dW6K3Pd1VKhzgEaph7wdSw_LZn9t9-Q";
+const CATS={respondent:["Respondents","var(--c-respondent)"],volunteer:["Volunteers","var(--c-volunteer)"],tutor:["Tutors","var(--c-tutor)"],rrl:["RRL & sources","var(--c-rrl)"],scholarship:["Scholarships","var(--c-scholarship)"],other:["Other","var(--c-other)"]};
+const COLS="id,user_id,cat,title,descr,school,due,contact,link,location,done,created_at,profiles(name,avatar,color),likes(count),comments(id,user_id,body,created_at,profiles(name,avatar))";
+const AVS=["📚","✏️","🎓","🧪","💻","🩺","⚖️","🎨","🌱","🚀","🦉","☕"];
+const COLORS=["#1f3a8a","#0f766e","#7c3aed","#be185d","#b45309","#166534"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric"});
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
+const ago=d=>{const m=(Date.now()-new Date(d))/6e4;return m<60?Math.max(1,Math.round(m))+"m ago":m<1440?Math.round(m/60)+"h ago":Math.round(m/1440)+"d ago"};
+function link(c){const m=c.match(/https?:\/\/\S+/);if(m)return m[0];const e=c.match(/[\w.+-]+@[\w-]+\.[\w.]+/);return e?"mailto:"+e[0]:null}
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=ls("hlp.session",null),me=null,liked=new Set(),posts=[],cat="all",q="",loc="all",view="board",mode="in",pname="",pav,pcol;
+const openC=new Set();
+const toast=m=>{const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3200)};
+const setS=r=>{S=r&&r.access_token?{access_token:r.access_token,refresh_token:r.refresh_token,expires_at:r.expires_at||Math.floor(Date.now()/1000)+(r.expires_in||3600),uid:r.user.id,email:r.user.email}:null;put("hlp.session",S)};
+async function token(){
+ if(S&&S.expires_at*1000-Date.now()<6e4){
+  try{setS(await call(AU+"/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:S.refresh_token})},false))}catch(e){setS(null);me=null}
+ }
+ return S&&S.access_token;
+}
+async function call(url,opt={},auth=true){
+ const h={apikey:KEY,"Content-Type":"application/json",...(opt.headers||{})};
+ const t=auth&&await token();if(t)h.Authorization="Bearer "+t;
+ const r=await fetch(url,{...opt,headers:h}),x=await r.text();
+ if(!r.ok){let m;try{m=JSON.parse(x)}catch(e){}throw new Error((m&&(m.msg||m.message||m.error_description))||x||r.status)}
+ return x?JSON.parse(x):null;
+}
+const api=(p,o)=>call(SB+p,o);
+const MIN={headers:{Prefer:"return=minimal"}};
+function status(t){$("status").textContent=t;$("status").hidden=!t}
+
+function skin(){
+ const r=document.documentElement;
+ if(me&&me.theme!=="auto")r.dataset.theme=me.theme;else r.removeAttribute("data-theme");
+ if(me&&me.color){r.style.setProperty("--brand",me.color);r.style.setProperty("--brandink","#fff")}
+ else{r.style.removeProperty("--brand");r.style.removeProperty("--brandink")}
+}
+async function loadMe(){
+ if(!S){me=null;liked=new Set();skin();return}
+ try{
+  const get=()=>api("/profiles?select=*&id=eq."+S.uid);
+  let r=await get();
+  if(!r.length){await api("/profiles?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:S.uid,name:pname||S.email.split("@")[0].slice(0,30)})});r=await get()}
+  me=r[0];
+  liked=new Set((await api("/likes?select=post_id&user_id=eq."+S.uid)).map(x=>x.post_id));
+ }catch(e){console.error(e)}
+ skin();
+}
+function acct(){
+ $("acct").innerHTML=me?`<button class="who" data-a="profile"><span class="av" style="background:${esc(me.color)}">${esc(me.avatar)}</span><span><b>${esc(me.name)}</b><small>Edit profile</small></span></button>`:`<button class="ghost login" data-a="login">Log in or sign up</button>`;
+}
+async function load(){
+ status("Loading posts…");
+ try{posts=await api("/posts?select="+COLS+"&order=created_at.desc&limit=200&comments.order=created_at.asc");status("")}
+ catch(e){console.error(e);status("Could not load posts. Run supabase-setup-v2.sql in your Supabase SQL Editor, then refresh.")}
+ render();
+}
+
+const lk=p=>p.likes&&p.likes[0]?p.likes[0].count:0;
+const cbox=p=>`<div class="cbox">${(p.comments||[]).map(c=>`<p class="cm"><b>${esc((c.profiles||{}).avatar||"📚")} ${esc((c.profiles||{}).name||"Student")}:</b> ${esc(c.body)}</p>`).join("")||`<p class="cm">No comments yet.</p>`}<div class="cin"><input data-i="${p.id}" maxlength="200" placeholder="${S?"Write a comment":"Log in to comment"}" aria-label="Comment"><button class="primary" data-a="send" data-id="${p.id}">Send</button></div></div>`;
+const card=p=>{
+ const l=link(p.contact),own=S&&p.user_id===S.uid,pr=p.profiles||{},n=(p.comments||[]).length,on=liked.has(p.id);
+ return `<article class="card ${p.done?"done":""}" style="--cc:${CATS[p.cat][1]}">
+  <div class="kind">${CATS[p.cat][0]}${p.done?" · Filled":""}</div>
+  <h3>${esc(p.title)}</h3>
+  <div class="by"><span class="av" style="background:${esc(pr.color||"#1f3a8a")}">${esc(pr.avatar||"📚")}</span><span>${esc(pr.name||"Student")} · ${ago(p.created_at)}</span></div>
+  <p>${esc(p.descr)}</p>
+  <div class="meta"><b>${esc(p.school||"Student")}</b> · ${esc(p.location||"Online")}${p.due?` · Deadline ${fmt(p.due)}`:""}</div>
+  <div class="meta">Contact: ${esc(p.contact)}</div>
+  ${p.link?`<a class="plink" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Open link: ${esc(host(p.link))}</a>`:""}
+  <div class="row">
+   ${l?`<button class="contact" data-a="open" data-u="${esc(l)}">Contact</button>`:""}
+   <button class="ghost like ${on?"on":""}" data-a="like" data-id="${p.id}" aria-pressed="${on}" aria-label="Like">♥ ${lk(p)}</button>
+   <button class="ghost" data-a="cm" data-id="${p.id}">Comments (${n})</button>
+   ${own?`<button class="ghost" data-a="done" data-id="${p.id}">${p.done?"Reopen":"Mark as filled"}</button><button class="ghost" data-a="del" data-id="${p.id}">Delete</button>`:""}
+  </div>
+  ${openC.has(p.id)?cbox(p):""}</article>`;
+};
+function tabs(){
+ const mineN=S?posts.filter(p=>p.user_id===S.uid).length:0,n=k=>posts.filter(p=>k==="all"||p.cat===k).length,b=view==="board";
+ const L=(k,t,c)=>`<button class="slink" data-k="${k}" aria-pressed="${b&&cat===k}">${t}<span>${c}</span></button>`;
+ $("snav").innerHTML=L("all","Help board",n("all"))+(S?L("mine","My posts",mineN):"")+Object.entries(CATS).map(([k,v])=>L(k,v[0],n(k))).join("")+`<hr><button class="slink" data-v="res" aria-pressed="${!b}">Sites by course</button>`;
+}
+function render(){
+ tabs();
+ const Ls=[...new Set(posts.map(p=>p.location).filter(Boolean))].sort();
+ $("loc").innerHTML='<option value="all">All locations</option>'+Ls.map(x=>`<option${x===loc?" selected":""}>${esc(x)}</option>`).join("");
+ $("stats").innerHTML=`<span>${posts.length} requests</span><span>${posts.filter(p=>!p.done).length} still open</span><span>${Ls.length} places</span>`;
+ const t=q.toLowerCase();
+ const rows=posts.filter(p=>(cat==="all"||(cat==="mine"?S&&p.user_id===S.uid:p.cat===cat))&&(loc==="all"||p.location===loc)&&(!t||(p.title+p.descr+(p.school||"")+(p.location||"")).toLowerCase().includes(t)));
+ $("list").innerHTML=rows.length?rows.map(card).join(""):`<div class="empty"><b>Nothing pinned here yet.</b><br>Post a request and it will show up on this board.</div>`;
+}
+
+const need=()=>{if(S)return true;openAuth("in");toast("Log in to do that.");return false};
+const closeSide=()=>{$("side").classList.remove("open");$("scrim").hidden=true};
+function setView(v){view=v;$("board").hidden=v!=="board";$("res").hidden=v!=="res";$("bar").hidden=v!=="board";$("stats").hidden=v!=="board";if(v==="res"){renderRes();tabs()}else render();closeSide();scrollTo(0,0)}
+function openPost(){if(!need())return;closeSide();$("err").textContent="";if(me){if(!$("school").value)$("school").value=me.school||"";if(!$("location").value)$("location").value=me.location||""}$("dlg").showModal()}
+function openAuth(m){mode=m;authUI();$("aerr").textContent="";$("adlg").showModal()}
+function authUI(){const up=mode==="up";$("aname").hidden=!up;$("atitle").textContent=up?"Create your account":"Welcome back";$("asub").textContent=up?"Have an account? Log in":"New here? Sign up";$("abtn").textContent=up?"Sign up":"Log in"}
+function pick(){
+ $("pav").innerHTML=AVS.map(x=>`<button type="button" data-av="${x}" aria-pressed="${x===pav}">${x}</button>`).join("");
+ $("pcol").innerHTML=COLORS.map(x=>`<button type="button" class="sw" data-col="${x}" style="background:${x}" aria-label="Color ${x}" aria-pressed="${x===pcol}"></button>`).join("");
+}
+function openProfile(){
+ if(!me)return;
+ const v=(i,x)=>$(i).value=x||"";
+ v("pname",me.name);v("pschool",me.school);v("pcourse",me.course);v("ploc",me.location);v("pbio",me.bio);v("ptheme",me.theme);
+ pav=me.avatar;pcol=me.color;pick();$("perr").textContent="";$("pdlg").showModal();
+}
+
+$("cat").innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
+$("snav").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.k){cat=b.dataset.k;setView("board")}else if(b.dataset.v)setView(b.dataset.v)};
+$("acct").onclick=e=>{const b=e.target.closest("button");if(!b)return;closeSide();b.dataset.a==="login"?openAuth("in"):openProfile()};
+$("burger").onclick=()=>{$("side").classList.add("open");$("scrim").hidden=false};
+$("scrim").onclick=closeSide;
+$("newBtn").onclick=openPost;$("sPost").onclick=openPost;
+$("q").oninput=e=>{q=e.target.value;render()};
+$("loc").onchange=e=>{loc=e.target.value;render()};
+$("cancel").onclick=()=>$("dlg").close();
+$("acancel").onclick=()=>$("adlg").close();
+$("pcancel").onclick=()=>$("pdlg").close();
+$("aswitch").onclick=()=>{mode=mode==="up"?"in":"up";authUI()};
+$("pav").onclick=e=>{const b=e.target.closest("[data-av]");if(b){pav=b.dataset.av;pick()}};
+$("pcol").onclick=e=>{const b=e.target.closest("[data-col]");if(b){pcol=b.dataset.col;pick()}};
+$("list").onkeydown=e=>{if(e.key==="Enter"&&e.target.dataset.i){e.preventDefault();e.target.closest(".cbox").querySelector('[data-a="send"]').click()}};
+$("list").onclick=async e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const a=b.dataset.a,id=b.dataset.id,p=posts.find(x=>x.id===id);
+ try{
+  if(a==="open")window.open(b.dataset.u,"_blank","noopener");
+  else if(a==="cm"){openC.has(id)?openC.delete(id):openC.add(id);render()}
+  else if(a==="like"){
+   if(!need())return;
+   const on=liked.has(id),c=lk(p);
+   on?liked.delete(id):liked.add(id);p.likes=[{count:Math.max(0,c+(on?-1:1))}];render();
+   if(on)await api("/likes?post_id=eq."+id+"&user_id=eq."+S.uid,{method:"DELETE"});
+   else await api("/likes",{method:"POST",...MIN,body:JSON.stringify({post_id:id})});
+  }
+  else if(a==="done"){await api("/posts?id=eq."+id,{method:"PATCH",...MIN,body:JSON.stringify({done:!p.done})});p.done=!p.done;render()}
+  else if(a==="del"&&confirm("Delete this post?")){await api("/posts?id=eq."+id,{method:"DELETE"});posts=posts.filter(x=>x.id!==id);render();toast("Post deleted.")}
+  else if(a==="send"){
+   if(!need())return;
+   const body=b.closest(".cbox").querySelector("[data-i]").value.trim();if(!body)return;
+   b.disabled=true;
+   await api("/comments",{method:"POST",...MIN,body:JSON.stringify({post_id:id,body})});
+   (p.comments=p.comments||[]).push({body,user_id:S.uid,profiles:{name:me?me.name:"Student",avatar:me?me.avatar:"📚"}});render();
+  }
+ }catch(err){console.error(err);toast(err.message||"Something went wrong.");load()}
+};
+
+$("f").onsubmit=async e=>{
+ e.preventDefault();
+ const v=i=>$(i).value.trim();
+ if(!v("title")||!v("desc")||!v("contact")){$("err").textContent="Add a title, details, and a way to reach you.";return}
+ if(v("plink")&&!/^https?:\/\//i.test(v("plink"))){$("err").textContent="The link must start with http:// or https://";return}
+ const btn=$("f").querySelector("[type=submit]");btn.disabled=true;
+ try{
+  await api("/posts",{method:"POST",...MIN,body:JSON.stringify({cat:v("cat"),title:v("title"),descr:v("desc"),school:v("school")||null,due:v("due")||null,contact:v("contact"),link:v("plink")||null,location:v("location")||"Online"})});
+  $("f").reset();$("dlg").close();cat="all";await load();toast("Posted to the board.");
+ }catch(err){console.error(err);$("err").textContent=err.message||"Could not publish."}
+ btn.disabled=false;
+};
+$("af").onsubmit=async e=>{
+ e.preventDefault();
+ const em=$("aemail").value.trim(),pw=$("apass").value,up=mode==="up";
+ if(!em||pw.length<6){$("aerr").textContent="Enter your email and a password of at least 6 characters.";return}
+ $("abtn").disabled=true;
+ try{
+  let r;
+  if(up){
+   pname=$("anm").value.trim().slice(0,30);
+   r=await call(AU+"/signup",{method:"POST",body:JSON.stringify({email:em,password:pw})},false);
+   if(!r.access_token){$("aerr").textContent="Check your email to confirm your account, then log in.";return}
+  }else r=await call(AU+"/token?grant_type=password",{method:"POST",body:JSON.stringify({email:em,password:pw})},false);
+  setS(r);await loadMe();acct();$("adlg").close();$("af").reset();toast("Welcome, "+(me?me.name:"student")+"!");await load();
+ }catch(err){$("aerr").textContent=err.message}
+ finally{$("abtn").disabled=false}
+};
+$("pf").onsubmit=async e=>{
+ e.preventDefault();
+ const v=i=>$(i).value.trim();
+ if(!v("pname")){$("perr").textContent="Add a display name.";return}
+ const row={name:v("pname"),avatar:pav,color:pcol,school:v("pschool")||null,course:v("pcourse")||null,location:v("ploc")||null,bio:v("pbio")||null,theme:$("ptheme").value};
+ try{
+  await api("/profiles?id=eq."+S.uid,{method:"PATCH",...MIN,body:JSON.stringify({...row,updated_at:new Date().toISOString()})});
+  Object.assign(me,row);skin();acct();$("pdlg").close();toast("Profile saved.");await load();
+ }catch(err){$("perr").textContent=err.message}
+};
+$("logout").onclick=async()=>{
+ try{await call(AU+"/logout",{method:"POST"})}catch(e){}
+ setS(null);me=null;liked=new Set();skin();acct();$("pdlg").close();if(cat==="mine")cat="all";toast("Logged out.");await load();
+};
+
+const RES=[
+{c:"Any",n:"Google Scholar",u:"https://scholar.google.com",d:"Search journals, theses, and citations for any RRL."},
+{c:"Any",n:"Philippine E-Journals",u:"https://ejournals.ph",d:"Free full-text journals published in the Philippines."},
+{c:"Any",n:"DOAJ",u:"https://doaj.org",d:"Open-access journals you can read and cite for free."},
+{c:"Any",n:"CORE",u:"https://core.ac.uk",d:"Millions of open-access papers from repositories worldwide."},
+{c:"Any",n:"Purdue OWL",u:"https://owl.purdue.edu",d:"APA and MLA citation guides and writing help."},
+{c:"Any",n:"Zotero",u:"https://www.zotero.org",d:"Free tool to save sources and build your reference list."},
+{c:"Any",n:"Khan Academy",u:"https://www.khanacademy.org",d:"Free lessons and practice in math, science, and economics."},
+{c:"Scholarships",n:"DOST-SEI",u:"https://sei.dost.gov.ph",d:"Science and technology scholarships and requirements."},
+{c:"Scholarships",n:"CHED scholarships",u:"https://ched.gov.ph",d:"Government scholarship and financial aid programs for college."},
+{c:"Scholarships",n:"UniFAST",u:"https://unifast.gov.ph",d:"Tertiary education subsidy and student loan information."},
+{c:"Nursing & Health",n:"HERDIN Plus",u:"https://herdin.ph",d:"Philippine health research database for local studies."},
+{c:"Nursing & Health",n:"PubMed",u:"https://pubmed.ncbi.nlm.nih.gov",d:"Biomedical and nursing research abstracts and papers."},
+{c:"Nursing & Health",n:"MedlinePlus",u:"https://medlineplus.gov",d:"Plain-language health topics, drugs, and lab tests."},
+{c:"Education",n:"ERIC",u:"https://eric.ed.gov",d:"Education research database with many free full texts."},
+{c:"Education",n:"DepEd",u:"https://www.deped.gov.ph",d:"Curriculum guides, orders, and learning materials."},
+{c:"IT & Engineering",n:"MDN Web Docs",u:"https://developer.mozilla.org",d:"Reference and tutorials for HTML, CSS, and JavaScript."},
+{c:"IT & Engineering",n:"freeCodeCamp",u:"https://www.freecodecamp.org",d:"Free coding courses with projects and certificates."},
+{c:"IT & Engineering",n:"MIT OpenCourseWare",u:"https://ocw.mit.edu",d:"Free lecture notes and problem sets from MIT courses."},
+{c:"IT & Engineering",n:"arXiv",u:"https://arxiv.org",d:"Preprints in computer science, math, and physics."},
+{c:"Business & Accountancy",n:"SSRN",u:"https://www.ssrn.com",d:"Working papers in business, finance, and economics."},
+{c:"Business & Accountancy",n:"Philippine Statistics Authority",u:"https://psa.gov.ph",d:"Official data on population, prices, and the economy."},
+{c:"Business & Accountancy",n:"Bangko Sentral ng Pilipinas",u:"https://www.bsp.gov.ph",d:"Interest rates, inflation, and financial reports."},
+{c:"Psychology",n:"OpenStax Psychology",u:"https://openstax.org",d:"Free peer-reviewed psychology textbooks."},
+{c:"Psychology",n:"APA",u:"https://www.apa.org",d:"Research summaries, ethics guidelines, and APA style."}
+];
+const COURSES=["All",...new Set(RES.map(r=>r.c).filter(c=>c!=="Any"))];
+let rc="All";
+function renderRes(){
+ $("ctabs").innerHTML=COURSES.map(c=>`<button class="tab" data-c="${esc(c)}" aria-pressed="${rc===c}">${esc(c)}</button>`).join("");
+ $("sites").innerHTML=RES.filter(r=>rc==="All"||r.c===rc||r.c==="Any").map(r=>`<article class="card site" style="--cc:${r.c==="Any"?"var(--c-other)":"var(--brand)"}"><div class="kind">${r.c==="Any"?"All courses":esc(r.c)}</div><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p><a class="go" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">Visit ${esc(host(r.u))}</a></article>`).join("");
+}
+$("ctabs").onclick=e=>{const b=e.target.closest("[data-c]");if(b){rc=b.dataset.c;renderRes()}};
+
+(async()=>{await loadMe();acct();await load()})();
+</script>
+</body>
+</html>
