@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ULTIMATE MUSIC SURVIVAL SHOW | 2027</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#ff003c',
+                            darkred: '#990024',
+                            glow: '#ff1a53',
+                            bg: '#050508',
+                            card: '#0d0d14',
+                            border: '#260a12'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow-pulse': 'glow 2s infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 15px rgba(255, 0, 60, 0.4), inset 0 0 15px rgba(255, 0, 60, 0.2)' },
+                            '100%': { boxShadow: '0 0 35px rgba(255, 0, 60, 0.8), inset 0 0 25px rgba(255, 0, 60, 0.4)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;0,700;0,900;1,900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #050508;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 0, 60, 0.7), 0 0 40px rgba(255, 0, 60, 0.3);
+        }
+        .box-glow {
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.25);
+        }
+        .crimson-gradient {
+            background: linear-gradient(135deg, #ff003c 0%, #80001e 100%);
+        }
+        .dark-card-gradient {
+            background: linear-gradient(180deg, rgba(20, 10, 15, 0.8) 0%, rgba(8, 5, 8, 0.95) 100%);
+        }
+        /* Custom Equalizer Animation */
+        .eq-bar {
+            animation: eq 1.2s ease-in-out infinite alternate;
+        }
+        .eq-1 { animation-delay: 0.1s; }
+        .eq-2 { animation-delay: 0.4s; }
+        .eq-3 { animation-delay: 0.2s; }
+        .eq-4 { animation-delay: 0.5s; }
+        .eq-5 { animation-delay: 0.3s; }
+        
+        @keyframes eq {
+            0% { height: 15%; }
+            100% { height: 100%; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-red selection:text-white">
+
+    <!-- Ad Network Script Integration -->
+    <script>(function(s){s.dataset.zone='11948136',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <!-- Background Atmospheric Lighting -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-brand-red/15 blur-[160px] pointer-events-none rounded-full z-0"></div>
+    <div class="fixed bottom-0 right-0 w-[500px] h-[500px] bg-brand-darkred/20 blur-[180px] pointer-events-none rounded-full z-0"></div>
+
+    <!-- Navigation Header -->
+    <header class="relative z-20 border-b border-brand-border/60 backdrop-blur-md bg-brand-bg/70 sticky top-0">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg crimson-gradient flex items-center justify-center font-black text-xl shadow-lg shadow-brand-red/30">
+                    <i class="fa-solid fa-bolt text-white"></i>
+                </div>
+                <span class="font-heading font-black tracking-widest text-xl uppercase italic">
+                    SURVIVAL<span class="text-brand-red">SHOW</span>
+                </span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <span class="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-red/10 border border-brand-red/30 text-brand-red uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-brand-red animate-ping mr-2"></span>
+                    Auditions Launch Feb 2027
+                </span>
+                <a href="#notify" class="crimson-gradient hover:brightness-125 transition duration-300 text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-md shadow-md shadow-brand-red/20">
+                    Get Ready
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 pt-16 pb-20 md:pt-24 md:pb-32 px-6 text-center overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            
+            <!-- Equalizer Decorative Icon -->
+            <div class="flex items-center justify-center space-x-1 h-8 mb-8">
+                <div class="w-1.5 bg-brand-red rounded-full eq-bar eq-1"></div>
+                <div class="w-1.5 bg-brand-red rounded-full eq-bar eq-2"></div>
+                <div class="w-1.5 bg-brand-red rounded-full eq-bar eq-3"></div>
+                <div class="w-1.5 bg-brand-red rounded-full eq-bar eq-4"></div>
+                <div class="w-1.5 bg-brand-red rounded-full eq-bar eq-5"></div>
+            </div>
+
+            <!-- Pre-Headline Badge -->
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full bg-black/60 border border-brand-red/40 text-brand-red text-sm font-semibold tracking-widest uppercase">
+                THE ULTIMATE MUSIC ARENA IS COMING
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight leading-none mb-6">
+                ONLY THE <span class="text-transparent bg-clip-text crimson-gradient text-glow">STRONGEST</span> SOUND SURVIVES
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-gray-300 text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed mb-10">
+                A high-stakes musical battleground where original craft faces ultimate scrutiny. No safety nets. No second chances. 
+            </p>
+
+            <!-- Countdown Timer Container -->
+            <div class="mb-14">
+                <p class="text-xs uppercase tracking-widest text-gray-400 mb-4 font-semibold">AUDITION & APPLICATION LAUNCH</p>
+                <div class="text-xl md:text-2xl font-bold text-brand-red mb-4 tracking-wider uppercase">FEBRUARY 2027</div>
+                <div class="grid grid-cols-4 gap-3 md:gap-6 max-w-2xl mx-auto">
+                    <div class="dark-card-gradient border border-brand-border rounded-xl p-3 md:p-5 box-glow">
+                        <span id="days" class="font-heading text-3xl md:text-5xl font-black text-brand-red block">00</span>
+                        <span class="text-[10px] md:text-xs text-gray-400 uppercase tracking-wider font-semibold">Days</span>
+                    </div>
+                    <div class="dark-card-gradient border border-brand-border rounded-xl p-3 md:p-5 box-glow">
+                        <span id="hours" class="font-heading text-3xl md:text-5xl font-black text-brand-red block">00</span>
+                        <span class="text-[10px] md:text-xs text-gray-400 uppercase tracking-wider font-semibold">Hours</span>
+                    </div>
+                    <div class="dark-card-gradient border border-brand-border rounded-xl p-3 md:p-5 box-glow">
+                        <span id="minutes" class="font-heading text-3xl md:text-5xl font-black text-brand-red block">00</span>
+                        <span class="text-[10px] md:text-xs text-gray-400 uppercase tracking-wider font-semibold">Mins</span>
+                    </div>
+                    <div class="dark-card-gradient border border-brand-border rounded-xl p-3 md:p-5 box-glow">
+                        <span id="seconds" class="font-heading text-3xl md:text-5xl font-black text-brand-red block">00</span>
+                        <span class="text-[10px] md:text-xs text-gray-400 uppercase tracking-wider font-semibold">Secs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Scroll Button -->
+            <div>
+                <a href="#paths" class="inline-flex items-center space-x-3 text-sm font-bold uppercase tracking-widest text-gray-400 hover:text-brand-red transition duration-300">
+                    <span>Explore Entry Paths</span>
+                    <i class="fa-solid fa-arrow-down animate-bounce text-brand-red"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Entry Paths Section -->
+    <section id="paths" class="relative z-10 py-20 px-6 border-t border-brand-border/40 bg-black/40">
+        <div class="max-w-6xl mx-auto">
+            
+            <div class="text-center mb-16">
+                <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-2">CHOOSE YOUR ARENA</span>
+                <h2 class="font-heading text-3xl md:text-5xl font-black uppercase tracking-tight">
+                    TWO PATHS. ONE STAGE.
+                </h2>
+                <div class="w-16 h-1 crimson-gradient mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Paths Grid -->
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                
+                <!-- PATH 1: Songwriters -->
+                <div class="dark-card-gradient border border-brand-border hover:border-brand-red/60 rounded-2xl p-8 md:p-10 transition duration-500 hover:shadow-2xl hover:shadow-brand-red/20 group relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-brand-red/10 rounded-full blur-2xl group-hover:bg-brand-red/20 transition duration-500"></div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-black tracking-widest text-brand-red bg-brand-red/10 border border-brand-red/30 px-3 py-1 rounded-full uppercase">
+                                PATH 01
+                            </span>
+                            <div class="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red group-hover:scale-110 transition duration-300">
+                                <i class="fa-solid fa-pen-nib text-xl"></i>
+                            </div>
+                        </div>
+
+                        <h3 class="font-heading text-2xl md:text-3xl font-black uppercase mb-3 text-white group-hover:text-brand-red transition duration-300">
+                            Songwriters & Composers
+                        </h3>
+
+                        <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6 font-light">
+                            Enter as the mastermind behind the music. Bring original lyrics, raw compositions, and unproduced arrangements. Face live creative challenges under pressure.
+                        </p>
+                    </div>
+
+                    <div class="border-t border-white/5 pt-6 mt-6">
+                        <ul class="space-y-3 text-xs md:text-sm text-gray-300">
+                            <li class="flex items-center space-x-3">
+                                <i class="fa-solid fa-check text-brand-red text-xs"></i>
+                                <span>Original compositions & lyricism focus</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fa-solid fa-check text-brand-red text-xs"></i>
+                                <span>Collaborative & speed-writing pressure</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fa-solid fa-check text-brand-red text-xs"></i>
+                                <span>Open for solo writers & lyricist duos</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PATH 2: Bands & Solo Performers -->
+                <div class="dark-card-gradient border border-brand-border hover:border-brand-red/60 rounded-2xl p-8 md:p-10 transition duration-500 hover:shadow-2xl hover:shadow-brand-red/20 group relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-brand-red/10 rounded-full blur-2xl group-hover:bg-brand-red/20 transition duration-500"></div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-black tracking-widest text-brand-red bg-brand-red/10 border border-brand-red/30 px-3 py-1 rounded-full uppercase">
+                                PATH 02
+                            </span>
+                            <div class="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red group-hover:scale-110 transition duration-300">
+                                <i class="fa-solid fa-guitar text-xl"></i>
+                            </div>
+                        </div>
+
+                        <h3 class="font-heading text-2xl md:text-3xl font-black uppercase mb-3 text-white group-hover:text-brand-red transition duration-300">
+                            Bands & Solo Interpreters
+                        </h3>
+
+                        <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6 font-light">
+                            Enter as the voice and stage presence. Interpret original compositions, command live audiences, and deliver high-energy vocal and instrumental performances.
+                        </p>
+                    </div>
+
+                    <div class="border-t border-white/5 pt-6 mt-6">
+                        <ul class="space-y-3 text-xs md:text-sm text-gray-300">
+                            <li class="flex items-center space-x-3">
+                                <i class="fa-solid fa-check text-brand-red text-xs"></i>
+                                <span>Vocal power & instrumental mastery</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fa-solid fa-check text-brand-red text-xs"></i>
+                                <span>Stage presence & arrangement adaptability</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i class="fa-solid fa-check text-brand-red text-xs"></i>
+                                <span>Open for full bands & solo vocalists</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Teaser Features Grid -->
+    <section class="relative z-10 py-20 px-6 bg-brand-bg">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-brand-red text-xs font-bold uppercase tracking-widest block mb-2">WHAT AWAITS IN 2027</span>
+                <h2 class="font-heading text-3xl md:text-5xl font-black uppercase tracking-tight">
+                    PREPARE FOR THE SHOWDOWN
+                </h2>
+                <div class="w-16 h-1 crimson-gradient mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="dark-card-gradient border border-brand-border rounded-xl p-8 hover:border-brand-red/50 transition duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red mb-6">
+                        <i class="fa-solid fa-skull text-xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold uppercase mb-3">Multi-Round Survival</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-light">
+                        Single-elimination missions designed to test writing under pressure, live adaptabilities, and musical endurance.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="dark-card-gradient border border-brand-border rounded-xl p-8 hover:border-brand-red/50 transition duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red mb-6">
+                        <i class="fa-solid fa-sliders text-xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold uppercase mb-3">Genre Blind Auditions</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-light">
+                        Raw talents exposed. Strip away production polish—only pure songwriting and live mastery earn a place in the arena.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="dark-card-gradient border border-brand-border rounded-xl p-8 hover:border-brand-red/50 transition duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red mb-6">
+                        <i class="fa-solid fa-crown text-xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold uppercase mb-3">The Ultimate Crown</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-light">
+                        One act takes the title. A battle where legendary original tracks will be born live on stage.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Capture Section -->
+    <section id="notify" class="relative z-10 py-24 px-6 border-t border-brand-border/60 bg-black/60">
+        <div class="max-w-3xl mx-auto text-center">
+            
+            <div class="w-16 h-16 rounded-2xl crimson-gradient mx-auto flex items-center justify-center mb-6 shadow-xl shadow-brand-red/30 animate-float">
+                <i class="fa-solid fa-bell text-2xl text-white"></i>
+            </div>
+
+            <h2 class="font-heading text-3xl md:text-5xl font-black uppercase tracking-tight mb-4">
+                GET FIRST ACCESS TO AUDITIONS
+            </h2>
+            <p class="text-gray-400 text-base md:text-lg mb-8 font-light">
+                Auditions and applications open <strong class="text-brand-red">February 2027</strong>. Drop your email below to receive early entry guidelines and venue announcements before the public release.
+            </p>
+
+            <!-- Form -->
+            <form id="signup-form" onsubmit="handleSignup(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                <input 
+                    type="email" 
+                    id="email-input"
+                    required
+                    placeholder="Enter your email address"
+                    class="bg-brand-card border border-brand-border text-white placeholder-gray-500 text-sm rounded-lg px-5 py-4 focus:outline-none focus:border-brand-red flex-1 transition duration-300"
+                />
+                <button 
+                    type="submit"
+                    class="crimson-gradient hover:brightness-125 transition duration-300 text-white font-bold text-sm uppercase tracking-wider px-8 py-4 rounded-lg shadow-lg shadow-brand-red/30 flex items-center justify-center space-x-2"
+                >
+                    <span>Notify Me</span>
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+
+            <p id="form-feedback" class="hidden text-brand-red text-sm font-semibold mt-4 animate-fade-in">
+                <i class="fa-solid fa-circle-check mr-2"></i> You're on the list! Prepare your craft for February 2027.
+            </p>
+
+            <p class="text-gray-600 text-xs mt-6">
+                No spam. Strictly secret early access links and audition drop alerts.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-8 px-6 border-t border-brand-border/40 text-center text-gray-600 text-xs uppercase tracking-widest">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+                © 2027 MUSIC SURVIVAL SHOW. ALL RIGHTS RESERVED.
+            </div>
+            <div class="flex space-x-6 text-gray-500">
+                <a href="#" class="hover:text-brand-red transition"><i class="fa-brands fa-instagram text-base"></i></a>
+                <a href="#" class="hover:text-brand-red transition"><i class="fa-brands fa-youtube text-base"></i></a>
+                <a href="#" class="hover:text-brand-red transition"><i class="fa-brands fa-tiktok text-base"></i></a>
+                <a href="#" class="hover:text-brand-red transition"><i class="fa-brands fa-facebook text-base"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Countdown Timer Script -->
+    <script>
+        // Target Date: February 1, 2027 00:00:00
+        const targetDate = new Date("February 1, 2027 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const input = document.getElementById("email-input");
+            const feedback = document.getElementById("form-feedback");
+            if (input.value) {
+                feedback.classList.remove("hidden");
+                input.value = "";
+            }
+        }
+    </script>
+</body>
+</html>
