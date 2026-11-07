@@ -146,6 +146,37 @@ dialog h2{font-family:"Caveat","Segoe Script",cursive;font-size:2rem;line-height
 .helpers{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.92rem;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
 .chip{display:inline-flex;gap:6px;align-items:center;background:var(--rule);padding:2px 8px;border-radius:4px;color:var(--ink)}
 .chip button{padding:2px 8px;font-size:.8rem}
+a.slink{text-decoration:none}
+/* replies */
+.lnk{background:none;border:0;padding:0 4px;color:var(--brand);font-size:.85rem;text-decoration:underline;cursor:pointer}
+.replies{margin:2px 0 4px 16px;padding-left:10px;border-left:2px solid var(--line);display:grid;gap:4px}
+/* v4: leaderboard + polish */
+section{animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.slink em{font-style:normal;display:flex;align-items:center;gap:9px}
+.badge{margin-left:8px;background:var(--hi);color:#231c00;padding:0 7px;border-radius:3px;font-size:.8rem}
+.badge.warn{background:#ffb3a7}
+.stamp{position:absolute;top:16px;right:14px;z-index:2;border:3px solid var(--c-volunteer);color:var(--c-volunteer);font:700 1.4rem/1.1 "Caveat","Segoe Script",cursive;padding:0 10px;border-radius:4px;transform:rotate(12deg);pointer-events:none}
+.card.done{opacity:.75}
+.skel{min-height:190px;display:grid;gap:14px;align-content:start;transform:none!important}
+.skel i{display:block;height:14px;border-radius:3px;background:linear-gradient(90deg,var(--rule),var(--line),var(--rule));background-size:200% 100%;animation:sh 1.2s linear infinite}
+.skel i:nth-child(1){width:35%}.skel i:nth-child(3){width:70%}
+@keyframes sh{to{background-position:-200% 0}}
+.lb{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:10px}
+.lbrow{display:grid;grid-template-columns:44px 36px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 14px;box-shadow:0 8px 14px -12px rgba(0,0,0,.5)}
+.lbrow:nth-child(-n+3){padding:16px 14px;border-left:6px solid var(--hi)}
+.lbrow.me{outline:3px solid var(--hi)}
+.rank{font-size:1.5rem;text-align:center}
+.lbrow .av{width:36px;height:36px;font-size:1.2rem}
+.who2 b{font-weight:400;display:block;line-height:1.1;font-size:1.15rem;overflow-wrap:anywhere}
+.who2 small{color:var(--mute);font-size:.85rem}
+.pts{font:700 1.9rem/1 "Caveat","Segoe Script",cursive;color:var(--brand);text-align:right}
+.pts small{font:400 .8rem "Patrick Hand",sans-serif;color:var(--mute);margin-left:3px}
+.lbme{display:inline-block;margin:0 0 14px;padding:2px 10px;background:var(--hi);color:#231c00;border-radius:2px}
+.fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:35;padding:12px 22px;border-radius:999px;box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}
+@media (min-width:860px){.fab{display:none}}
+@media (prefers-reduced-motion:reduce){section,.skel i{animation:none}.card{transition:none}}
 </style>
 </head>
 <body>
@@ -166,6 +197,7 @@ dialog h2{font-family:"Caveat","Segoe Script",cursive;font-size:2rem;line-height
     <div class="bar" id="bar">
       <input id="q" type="search" placeholder="Search: “survey BSN”, “math tutor”, “DOST”…" aria-label="Search posts">
       <select id="loc" aria-label="Filter by location"></select>
+      <select id="sort" aria-label="Sort posts"><option value="new">Newest</option><option value="liked">Most liked</option><option value="viewed">Most viewed</option><option value="soon">Deadline soon</option></select>
       <button class="primary" id="newBtn">Post a request</button>
     </div>
   </header>
@@ -178,6 +210,12 @@ dialog h2{font-family:"Caveat","Segoe Script",cursive;font-size:2rem;line-height
     <p class="note">Free or widely used sites, grouped by course. Pick your course to see where to study, research, and apply for support. Your school library may give you access to more.</p>
     <div class="tabs" id="ctabs" role="group" aria-label="Filter by course"></div>
     <div class="grid" id="sites"></div>
+  </section>
+  <section id="lb" hidden>
+    <p class="note">Ranked by points earned from helping and being thanked. Spending points on posts never lowers your rank. The weekly board resets every Monday.</p>
+    <div class="tabs" id="lbTabs" role="group" aria-label="Period"><button class="tab" data-p="week" aria-pressed="true">This week</button><button class="tab" data-p="all" aria-pressed="false">All time</button></div>
+    <p class="lbme" id="lbMe"></p>
+    <div id="lbList"></div>
   </section>
   <section id="tools" hidden>
     <p class="note">Free tools for studying and research. The built-in ones run in your browser and save nothing.</p>
@@ -253,6 +291,7 @@ dialog h2{font-family:"Caveat","Segoe Script",cursive;font-size:2rem;line-height
   <div class="acts"><button type="button" class="ghost" id="rcancel">Cancel</button><button type="submit" class="primary">Send report</button></div>
 </form></dialog>
 <div id="toast" hidden role="status"></div>
+<button class="primary fab" id="fab" aria-label="Post a request">+ Post</button>
 <script src="app.js"></script>
 </body>
 </html>
