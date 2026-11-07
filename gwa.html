@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GWA Calculator — Helptudyante</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap">
+<style>
+:root{--bg:#f6f1e3;--card:#fffdf7;--ink:#1d2a4d;--mute:#5d6578;--line:#d8d2bf;--brand:#1f3a8a;--brandink:#fff;--hi:#ffe066;--rule:#cfe0ee;--margin:#e8767a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1f2b;--card:#232a38;--ink:#e9ecf5;--mute:#a3acc2;--line:#33405a;--brand:#9db4ff;--brandink:#10183a;--hi:#d9bb3a;--rule:#2a3446;--margin:#a8484c}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:18px/1.5 "Patrick Hand","Segoe Print","Comic Sans MS",system-ui,sans-serif;background-color:var(--bg);background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}
+body::before{content:"";position:fixed;top:0;bottom:0;left:30px;width:2px;background:var(--margin);opacity:.55;pointer-events:none}
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 50px 52px;position:relative}
+.back{color:var(--brand);text-decoration:none}
+.back:hover{text-decoration:underline}
+h1{font:700 clamp(2.6rem,8vw,4rem)/1 "Caveat","Segoe Script",cursive;margin:14px 0 8px}
+.note{color:var(--mute);margin:0 0 16px}
+.sheet{position:relative;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:26px 20px 18px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 12px 20px -14px rgba(0,0,0,.45)}
+.sheet::before{content:"";position:absolute;top:-10px;left:28px;width:84px;height:20px;background:var(--hi);opacity:.8;transform:rotate(-2deg)}
+label{display:grid;gap:5px;font-size:.92rem;margin-bottom:10px}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:4px;padding:9px 11px;width:100%}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+button{font:inherit;cursor:pointer;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:4px;padding:7px 14px}
+.grow{display:grid;grid-template-columns:1fr 78px 66px 46px 36px;gap:6px;align-items:center;margin-bottom:6px}
+.grow.head{font-size:.85rem;color:var(--mute);margin-bottom:2px}
+.grow input[type=checkbox]{width:auto;justify-self:center}
+.grow button{padding:5px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+details{margin:6px 0}
+summary{cursor:pointer;color:var(--brand)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.out{font:700 2.1rem/1.1 "Caveat","Segoe Script",cursive;color:var(--brand);white-space:pre-line;margin-top:10px}
+.hint{color:var(--mute);font-size:.9rem;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="helptudyante.html">← Back to Helptudyante</a>
+  <h1>GWA calculator</h1>
+  <p class="note">Your General Weighted Average is the sum of each grade times its units, divided by the total units. Your rows are saved in this browser.</p>
+  <div class="sheet">
+    <label>Grading scale
+      <select id="gScale"><option value="ph">1.0 to 5.0 (1.0 is the best)</option><option value="pct">Percent (0 to 100)</option></select></label>
+    <div class="grow head"><span>Subject</span><span>Grade</span><span>Units</span><span>Count</span><span></span></div>
+    <div id="gwaRows"></div>
+    <div class="row"><button id="gwaAdd" type="button">Add subject</button><button id="gwaClear" type="button">Clear all</button></div>
+    <details>
+      <summary>Add previous semesters for a cumulative GWA</summary>
+      <div class="two"><label>Previous GWA<input id="gPrevG" type="number" step="any"></label><label>Previous units<input id="gPrevU" type="number" step="any"></label></div>
+    </details>
+    <div class="out" id="gwaOut" aria-live="polite"></div>
+    <p class="hint" id="gwaNote"></p>
+  </div>
+</div>
+<script src="gwa.js"></script>
+</body>
+</html>
