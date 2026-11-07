@@ -1,7 +1,7 @@
 const SU="https://byzdfbsgpycavidwidzr.supabase.co",SB=SU+"/rest/v1",AU=SU+"/auth/v1";
 const KEY="sb_publishable_dW6K3Pd1VKhzgEaph7wdSw_LZn9t9-Q";
 const CATS={respondent:["Respondents","var(--c-respondent)"],volunteer:["Volunteers","var(--c-volunteer)"],tutor:["Tutors","var(--c-tutor)"],rrl:["RRL & sources","var(--c-rrl)"],scholarship:["Scholarships","var(--c-scholarship)"],other:["Other","var(--c-other)"]};
-const COLS="id,user_id,cat,title,descr,school,due,contact,link,location,done,views,created_at,profiles!posts_user_id_fkey(name,avatar,color),likes(count),helps(user_id,thanked,profiles!helps_user_id_fkey(name,avatar)),comments(id,user_id,body,created_at,profiles!comments_user_id_fkey(name,avatar))";
+const COLS="id,user_id,cat,title,descr,school,due,contact,link,location,done,views,created_at,profiles!posts_user_id_fkey(name,avatar,color),likes(count),helps(user_id,thanked,profiles!helps_user_id_fkey(name,avatar)),comments(id,user_id,parent_id,body,created_at,profiles!comments_user_id_fkey(name,avatar))";
 const POST_COST=10;
 const AVS=["📚","✏️","🎓","🧪","💻","🩺","⚖️","🎨","🌱","🚀","🦉","☕"];
 const COLORS=["#1f3a8a","#0f766e","#7c3aed","#be185d","#b45309","#166534"];
@@ -55,6 +55,7 @@ async function loadMe(){
 function acct(){
  $("acct").innerHTML=me?`<button class="who" data-a="profile"><span class="av" style="background:${esc(me.color)}">${esc(me.avatar)}</span><span><b>${esc(me.name)}</b><small>⭐ ${me.points||0} points · Edit profile</small></span></button>`:`<button class="ghost login" data-a="login">Log in or sign up</button>`;
 }
+const skel=n=>Array.from({length:n},()=>'<div class="card skel"><i></i><i></i><i></i></div>').join("");
 async function refreshPts(){
  if(!S||!me)return;
  try{const r=await api("/profiles?select=points&id=eq."+S.uid);if(r[0]){me.points=r[0].points;acct()}}catch(e){}
@@ -65,22 +66,31 @@ async function bonus(){
  await refreshPts();
 }
 async function load(){
- status("Loading posts…");
+ status("");if(!posts.length)$("list").innerHTML=skel(6);
  try{posts=await api("/posts?select="+COLS+"&order=created_at.desc&limit=200&comments.order=created_at.asc");status("")}
  catch(e){console.error(e);status("Could not load posts. Run supabase-setup-v2.sql in your Supabase SQL Editor, then refresh.")}
  render();
 }
 
 const lk=p=>p.likes&&p.likes[0]?p.likes[0].count:0;
-const cbox=p=>`<div class="cbox">${(p.comments||[]).map(c=>`<p class="cm"><b>${esc((c.profiles||{}).avatar||"📚")} ${esc((c.profiles||{}).name||"Student")}:</b> ${esc(c.body)}</p>`).join("")||`<p class="cm">No comments yet.</p>`}<div class="cin"><input data-i="${p.id}" maxlength="200" placeholder="${S?"Write a comment":"Log in to comment"}" aria-label="Comment"><button class="primary" data-a="send" data-id="${p.id}">Send</button></div></div>`;
+const due=d=>d?new Date(d).getTime():9e15;
+const SORTS={new:(a,b)=>new Date(b.created_at)-new Date(a.created_at),liked:(a,b)=>lk(b)-lk(a),viewed:(a,b)=>(b.views||0)-(a.views||0),soon:(a,b)=>due(a.due)-due(b.due)};
+const cbox=p=>{
+ const all=p.comments||[],tops=all.filter(c=>!c.parent_id),rt=replyTo&&replyTo.pid===p.id?replyTo:null;
+ const nm=c=>esc((c.profiles||{}).name||"Student");
+ const who=c=>esc((c.profiles||{}).avatar||"📚")+" "+nm(c);
+ const one=(c,top,tag)=>`<p class="cm"><b>${who(c)}:</b> ${esc(c.body)} <button class="lnk" data-a="reply" data-id="${p.id}" data-c="${top}" data-t="${tag}" data-n="${nm(c)}">Reply</button></p>`;
+ const list=tops.map(c=>{const ks=all.filter(k=>k.parent_id===c.id);return one(c,c.id,0)+(ks.length?`<div class="replies">${ks.map(k=>one(k,c.id,1)).join("")}</div>`:"")}).join("");
+ return `<div class="cbox">${list||`<p class="cm">No comments yet.</p>`}<div class="cin"><input data-i="${p.id}" maxlength="${rt&&rt.tag?160:200}" placeholder="${rt?"Reply to "+esc(rt.n):S?"Write a comment":"Log in to comment"}" aria-label="Comment"><button class="primary" data-a="send" data-id="${p.id}">${rt?"Reply":"Send"}</button></div>${rt?`<button class="lnk" data-a="creply" data-id="${p.id}">Cancel reply</button>`:""}</div>`;
+};
 const helpers=(p,own)=>{
  const hs=p.helps||[];if(!hs.length)return "";
  return `<div class="helpers"><span>${hs.length} helping</span>${own?hs.map(h=>`<span class="chip">${esc((h.profiles||{}).avatar||"📚")} ${esc((h.profiles||{}).name||"Student")} ${h.thanked?"· thanked":`<button class="ghost" data-a="thank" data-id="${p.id}" data-h="${h.user_id}">Thank (+5)</button>`}</span>`).join(""):""}</div>`;
 };
 const card=p=>{
- const l=link(p.contact),own=S&&p.user_id===S.uid,pr=p.profiles||{},n=(p.comments||[]).length,on=liked.has(p.id),hs=p.helps||[],helped=S&&hs.some(h=>h.user_id===S.uid);
+ const l=link(p.contact),own=S&&p.user_id===S.uid,pr=p.profiles||{},n=(p.comments||[]).length,on=liked.has(p.id),hs=p.helps||[],helped=S&&hs.some(h=>h.user_id===S.uid),dl=p.due?(new Date(p.due+"T23:59:59")-Date.now())/864e5:null,isNew=(Date.now()-new Date(p.created_at))/36e5<24,soon=!p.done&&dl!==null&&dl>=0&&dl<=3;
  return `<article class="card ${p.done?"done":""}" data-pid="${p.id}" style="--cc:${CATS[p.cat][1]}">
-  <div class="kind">${CATS[p.cat][0]}${p.done?" · Filled":""}</div>
+  ${p.done?'<div class="stamp">FILLED</div>':""}<div class="kind">${CATS[p.cat][0]}${isNew?'<span class="badge">New</span>':""}${soon?'<span class="badge warn">Due soon</span>':""}</div>
   <h3>${esc(p.title)}</h3>
   <div class="by"><span class="av" style="background:${esc(pr.color||"#1f3a8a")}">${esc(pr.avatar||"📚")}</span><span>${esc(pr.name||"Student")} · ${ago(p.created_at)}</span></div>
   <p>${esc(p.descr)}</p>
@@ -99,8 +109,8 @@ const card=p=>{
 };
 function tabs(){
  const mineN=S?posts.filter(p=>p.user_id===S.uid).length:0,n=k=>posts.filter(p=>k==="all"||p.cat===k).length,b=view==="board";
- const L=(k,t,c)=>`<button class="slink" data-k="${k}" aria-pressed="${b&&cat===k}">${t}<span>${c}</span></button>`;
- $("snav").innerHTML=L("all","Help board",n("all"))+(S?L("mine","My posts",mineN):"")+Object.entries(CATS).map(([k,v])=>L(k,v[0],n(k))).join("")+`<hr><button class="slink" data-v="res" aria-pressed="${view==="res"}">Sites by course</button><button class="slink" data-v="tools" aria-pressed="${view==="tools"}">Student tools</button>`;
+ const L=(k,t,c)=>`<button class="slink" data-k="${k}" aria-pressed="${b&&cat===k}"><em><i class="dot" style="background:${CATS[k]?CATS[k][1]:"var(--ink)"}"></i>${t}</em><span>${c}</span></button>`;
+ $("snav").innerHTML=L("all","Help board",n("all"))+(S?L("mine","My posts",mineN):"")+Object.entries(CATS).map(([k,v])=>L(k,v[0],n(k))).join("")+`<hr><button class="slink" data-v="lb" aria-pressed="${view==="lb"}"><em>🏆 Leaderboard</em></button><button class="slink" data-v="res" aria-pressed="${view==="res"}">Sites by course</button><button class="slink" data-v="tools" aria-pressed="${view==="tools"}">Student tools</button><a class="slink" href="gwa.html">GWA calculator</a>`;
 }
 function render(){
  tabs();setTimeout(watch);
@@ -108,13 +118,13 @@ function render(){
  $("loc").innerHTML='<option value="all">All locations</option>'+Ls.map(x=>`<option${x===loc?" selected":""}>${esc(x)}</option>`).join("");
  $("stats").innerHTML=`<span>${posts.length} requests</span><span>${posts.filter(p=>!p.done).length} still open</span><span>${Ls.length} places</span>${visits!=null?`<span>${visits} visits</span>`:""}`;
  const t=q.toLowerCase();
- const rows=posts.filter(p=>(cat==="all"||(cat==="mine"?S&&p.user_id===S.uid:p.cat===cat))&&(loc==="all"||p.location===loc)&&(!t||(p.title+p.descr+(p.school||"")+(p.location||"")).toLowerCase().includes(t)));
+ const rows=posts.filter(p=>(cat==="all"||(cat==="mine"?S&&p.user_id===S.uid:p.cat===cat))&&(loc==="all"||p.location===loc)&&(!t||(p.title+p.descr+(p.school||"")+(p.location||"")).toLowerCase().includes(t))).sort(SORTS[sort]);
  $("list").innerHTML=rows.length?rows.map(card).join(""):`<div class="empty"><b>Nothing pinned here yet.</b><br>Post a request and it will show up on this board.</div>`;
 }
 
 const need=()=>{if(S)return true;openAuth("in");toast("Log in to do that.");return false};
 const closeSide=()=>{$("side").classList.remove("open");$("scrim").hidden=true};
-function setView(v){view=v;$("board").hidden=v!=="board";$("res").hidden=v!=="res";$("tools").hidden=v!=="tools";$("bar").hidden=v!=="board";$("stats").hidden=v!=="board";if(v==="res"){renderRes();tabs()}else if(v==="tools")tabs();else render();closeSide();scrollTo(0,0)}
+function setView(v){view=v;$("board").hidden=v!=="board";$("res").hidden=v!=="res";$("tools").hidden=v!=="tools";$("lb").hidden=v!=="lb";$("fab").hidden=v!=="board";$("bar").hidden=v!=="board";$("stats").hidden=v!=="board";if(v==="res"){renderRes();tabs()}else if(v==="tools")tabs();else if(v==="lb"){tabs();loadLb()}else render();closeSide();scrollTo(0,0)}
 function openPost(){if(!need())return;closeSide();if(me&&me.points<POST_COST){toast("You need "+POST_COST+" points to post. Help other students to earn more.");return}$("postnote").textContent="Posting costs "+POST_COST+" points. You have "+(me?me.points:0)+".";$("err").textContent="";if(me){if(!$("school").value)$("school").value=me.school||"";if(!$("location").value)$("location").value=me.location||""}$("dlg").showModal()}
 function openAuth(m){mode=m;authUI();$("aerr").textContent="";$("adlg").showModal()}
 function authUI(){const up=mode==="up";$("aname").hidden=!up;$("atitle").textContent=up?"Create your account":"Welcome back";$("asub").textContent=up?"Have an account? Log in":"New here? Sign up";$("abtn").textContent=up?"Sign up":"Log in"}
@@ -134,9 +144,11 @@ $("snav").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.datas
 $("acct").onclick=e=>{const b=e.target.closest("button");if(!b)return;closeSide();b.dataset.a==="login"?openAuth("in"):openProfile()};
 $("burger").onclick=()=>{$("side").classList.add("open");$("scrim").hidden=false};
 $("scrim").onclick=closeSide;
-$("newBtn").onclick=openPost;$("sPost").onclick=openPost;
+$("newBtn").onclick=openPost;$("sPost").onclick=openPost;$("fab").onclick=openPost;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSide()});
 $("q").oninput=e=>{q=e.target.value;render()};
 $("loc").onchange=e=>{loc=e.target.value;render()};
+$("sort").onchange=e=>{sort=e.target.value;render()};
 $("cancel").onclick=()=>$("dlg").close();
 $("acancel").onclick=()=>$("adlg").close();
 $("pcancel").onclick=()=>$("pdlg").close();
@@ -171,12 +183,20 @@ $("list").onclick=async e=>{
    const h=(p.helps||[]).find(x=>x.user_id===b.dataset.h);if(h)h.thanked=true;
    render();toast("Thanks sent. They earned 5 points.");
   }
+  else if(a==="reply"){
+   if(!need())return;
+   replyTo={pid:id,top:b.dataset.c,n:b.dataset.n,tag:b.dataset.t==="1"};openC.add(id);render();
+   const i=document.querySelector('[data-i="'+id+'"]');if(i)i.focus();
+  }
+  else if(a==="creply"){replyTo=null;render()}
   else if(a==="send"){
    if(!need())return;
-   const body=b.closest(".cbox").querySelector("[data-i]").value.trim();if(!body)return;
+   const raw=b.closest(".cbox").querySelector("[data-i]").value.trim();if(!raw)return;
+   const rt=replyTo&&replyTo.pid===id?replyTo:null,body=((rt&&rt.tag?"@"+rt.n+" ":"")+raw).slice(0,200);
    b.disabled=true;
-   await api("/comments",{method:"POST",...MIN,body:JSON.stringify({post_id:id,body})});
-   (p.comments=p.comments||[]).push({body,user_id:S.uid,profiles:{name:me?me.name:"Student",avatar:me?me.avatar:"📚"}});render();
+   const cid=crypto.randomUUID(),par=rt?rt.top:null;
+   await api("/comments",{method:"POST",...MIN,body:JSON.stringify({id:cid,post_id:id,parent_id:par,body})});
+   replyTo=null;(p.comments=p.comments||[]).push({id:cid,parent_id:par,body,user_id:S.uid,profiles:{name:me?me.name:"Student",avatar:me?me.avatar:"📚"}});render();
   }
  }catch(err){console.error(err);toast(/duplicate/i.test(err.message)?"You already did that.":err.message||"Something went wrong.");load()}
 };
@@ -247,7 +267,21 @@ $("logout").onclick=async()=>{
  $("gAdd").onclick=addRow;for(let i=0;i<3;i++)addRow();gr();
  $("wTxt").oninput=e=>{const v=e.target.value,t=v.trim(),w=t?t.split(/\s+/).length:0,s=t?(t.match(/[.!?]+(\s|$)/g)||[]).length||1:0;$("wOut").textContent=w+" words · "+v.length+" characters · "+s+" sentences · "+(w?Math.max(1,Math.round(w/200)):0)+" min read"};
 })();
-let rpid=null;
+let lbPeriod="week";
+async function loadLb(){
+ const box=$("lbList");box.innerHTML=skel(4);
+ try{renderLb(await api("/rpc/get_leaderboard",{method:"POST",body:JSON.stringify({period:lbPeriod})})||[])}
+ catch(e){console.error(e);box.innerHTML='<div class="empty">Could not load the leaderboard. Run supabase-add-leaderboard.sql in Supabase, then refresh.</div>'}
+}
+function renderLb(rows){
+ const medal=["🥇","🥈","🥉"];
+ const row=(r,i)=>`<li class="lbrow${S&&r.uid===S.uid?" me":""}"><span class="rank">${medal[i]||i+1}</span><span class="av" style="background:${esc(r.col)}">${esc(r.av)}</span><span class="who2"><b>${esc(r.nm)}</b><small>${esc(r.sch||"Student")} · ${r.helped} helped</small></span><span class="pts">${r.earned}<small>pts</small></span></li>`;
+ $("lbList").innerHTML=rows.length?`<ol class="lb">${rows.map(row).join("")}</ol>`:`<div class="empty"><b>No one is on the board yet.</b><br>Tap "I can help" on a post to earn the first points.</div>`;
+ const i=S?rows.findIndex(r=>r.uid===S.uid):-1;
+ $("lbMe").textContent=!S?"Log in to join the leaderboard.":i>=0?"You are #"+(i+1)+" with "+rows[i].earned+" points.":"You are not in the top 20 yet. Help other students to climb.";
+}
+$("lbTabs").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;lbPeriod=b.dataset.p;document.querySelectorAll("#lbTabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));loadLb()};
+let sort="new",replyTo=null,rpid=null;
 function openReport(id){rpid=id;$("rerr").textContent="";$("rf").reset();$("rdlg").showModal()}
 $("rcancel").onclick=()=>$("rdlg").close();
 $("rf").onsubmit=async e=>{
@@ -316,4 +350,3 @@ function renderRes(){
 $("ctabs").onclick=e=>{const b=e.target.closest("[data-c]");if(b){rc=b.dataset.c;renderRes()}};
 
 (async()=>{loadVisits();await loadMe();acct();bonus();await load()})();
-
