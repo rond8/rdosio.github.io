@@ -1,8 +1,8 @@
 const SU="https://byzdfbsgpycavidwidzr.supabase.co",SB=SU+"/rest/v1",AU=SU+"/auth/v1";
 const KEY="sb_publishable_dW6K3Pd1VKhzgEaph7wdSw_LZn9t9-Q";
 const CATS={respondent:["Respondents","var(--c-respondent)"],volunteer:["Volunteers","var(--c-volunteer)"],tutor:["Tutors","var(--c-tutor)"],rrl:["RRL & sources","var(--c-rrl)"],scholarship:["Scholarships","var(--c-scholarship)"],other:["Other","var(--c-other)"]};
-const COLS="id,user_id,cat,title,descr,school,due,contact,link,location,done,views,created_at,profiles!user_id(name,avatar,color),likes(count),comments(id,user_id,body,created_at,profiles!user_id(name,avatar))";
-
+const COLS="id,user_id,cat,title,descr,school,due,contact,link,location,done,views,created_at,profiles(name,avatar,color),likes(count),helps(user_id,thanked,profiles(name,avatar)),comments(id,user_id,body,created_at,profiles(name,avatar))";
+const POST_COST=10;
 const AVS=["📚","✏️","🎓","🧪","💻","🩺","⚖️","🎨","🌱","🚀","🦉","☕"];
 const COLORS=["#1f3a8a","#0f766e","#7c3aed","#be185d","#b45309","#166534"];
 const $=id=>document.getElementById(id);
@@ -13,7 +13,7 @@ const ago=d=>{const m=(Date.now()-new Date(d))/6e4;return m<60?Math.max(1,Math.r
 function link(c){const m=c.match(/https?:\/\/\S+/);if(m)return m[0];const e=c.match(/[\w.+-]+@[\w-]+\.[\w.]+/);return e?"mailto:"+e[0]:null}
 const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let S=ls("hlp.session",null),me=null,liked=new Set(),posts=[],cat="all",q="",loc="all",view="board",mode="in",pname="",pav,pcol;
+let S=ls("hlp.session",null),me=null,liked=new Set(),reported=new Set(),posts=[],cat="all",q="",loc="all",view="board",mode="in",pname="",pav,pcol;
 const openC=new Set();
 const toast=m=>{const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3200)};
 const setS=r=>{S=r&&r.access_token?{access_token:r.access_token,refresh_token:r.refresh_token,expires_at:r.expires_at||Math.floor(Date.now()/1000)+(r.expires_in||3600),uid:r.user.id,email:r.user.email}:null;put("hlp.session",S)};
@@ -48,11 +48,21 @@ async function loadMe(){
   if(!r.length){await api("/profiles?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:S.uid,name:pname||S.email.split("@")[0].slice(0,30)})});r=await get()}
   me=r[0];
   liked=new Set((await api("/likes?select=post_id&user_id=eq."+S.uid)).map(x=>x.post_id));
+  try{reported=new Set((await api("/reports?select=post_id&user_id=eq."+S.uid)).map(x=>x.post_id))}catch(e){}
  }catch(e){console.error(e)}
  skin();
 }
 function acct(){
- $("acct").innerHTML=me?`<button class="who" data-a="profile"><span class="av" style="background:${esc(me.color)}">${esc(me.avatar)}</span><span><b>${esc(me.name)}</b><small>Edit profile</small></span></button>`:`<button class="ghost login" data-a="login">Log in or sign up</button>`;
+ $("acct").innerHTML=me?`<button class="who" data-a="profile"><span class="av" style="background:${esc(me.color)}">${esc(me.avatar)}</span><span><b>${esc(me.name)}</b><small>⭐ ${me.points||0} points · Edit profile</small></span></button>`:`<button class="ghost login" data-a="login">Log in or sign up</button>`;
+}
+async function refreshPts(){
+ if(!S||!me)return;
+ try{const r=await api("/profiles?select=points&id=eq."+S.uid);if(r[0]){me.points=r[0].points;acct()}}catch(e){}
+}
+async function bonus(){
+ if(!S||!me)return;
+ try{const n=await api("/rpc/claim_bonus",{method:"POST",body:"{}"});if(n>0)toast(n>=20?"Welcome! You earned "+n+" points.":"Daily bonus: +"+n+" points.")}catch(e){console.error(e)}
+ await refreshPts();
 }
 async function load(){
  status("Loading posts…");
@@ -63,8 +73,12 @@ async function load(){
 
 const lk=p=>p.likes&&p.likes[0]?p.likes[0].count:0;
 const cbox=p=>`<div class="cbox">${(p.comments||[]).map(c=>`<p class="cm"><b>${esc((c.profiles||{}).avatar||"📚")} ${esc((c.profiles||{}).name||"Student")}:</b> ${esc(c.body)}</p>`).join("")||`<p class="cm">No comments yet.</p>`}<div class="cin"><input data-i="${p.id}" maxlength="200" placeholder="${S?"Write a comment":"Log in to comment"}" aria-label="Comment"><button class="primary" data-a="send" data-id="${p.id}">Send</button></div></div>`;
+const helpers=(p,own)=>{
+ const hs=p.helps||[];if(!hs.length)return "";
+ return `<div class="helpers"><span>${hs.length} helping</span>${own?hs.map(h=>`<span class="chip">${esc((h.profiles||{}).avatar||"📚")} ${esc((h.profiles||{}).name||"Student")} ${h.thanked?"· thanked":`<button class="ghost" data-a="thank" data-id="${p.id}" data-h="${h.user_id}">Thank (+5)</button>`}</span>`).join(""):""}</div>`;
+};
 const card=p=>{
- const l=link(p.contact),own=S&&p.user_id===S.uid,pr=p.profiles||{},n=(p.comments||[]).length,on=liked.has(p.id);
+ const l=link(p.contact),own=S&&p.user_id===S.uid,pr=p.profiles||{},n=(p.comments||[]).length,on=liked.has(p.id),hs=p.helps||[],helped=S&&hs.some(h=>h.user_id===S.uid);
  return `<article class="card ${p.done?"done":""}" data-pid="${p.id}" style="--cc:${CATS[p.cat][1]}">
   <div class="kind">${CATS[p.cat][0]}${p.done?" · Filled":""}</div>
   <h3>${esc(p.title)}</h3>
@@ -75,11 +89,13 @@ const card=p=>{
   ${p.link?`<a class="plink" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Open link: ${esc(host(p.link))}</a>`:""}
   <div class="row">
    ${l?`<button class="contact" data-a="open" data-u="${esc(l)}">Contact</button>`:""}
+   ${own?"":`<button class="help" data-a="help" data-id="${p.id}"${helped?" disabled":""}>${helped?"Helping ✓":"I can help (+1)"}</button>`}
    <button class="ghost like ${on?"on":""}" data-a="like" data-id="${p.id}" aria-pressed="${on}" aria-label="Like">♥ ${lk(p)}</button>
    <button class="ghost" data-a="cm" data-id="${p.id}">Comments (${n})</button>
+   ${own?"":`<button class="ghost" data-a="report" data-id="${p.id}"${reported.has(p.id)?" disabled":""}>${reported.has(p.id)?"Reported":"Report"}</button>`}
    ${own?`<button class="ghost" data-a="done" data-id="${p.id}">${p.done?"Reopen":"Mark as filled"}</button><button class="ghost" data-a="del" data-id="${p.id}">Delete</button>`:""}
   </div>
-  ${openC.has(p.id)?cbox(p):""}</article>`;
+  ${helpers(p,own)}${openC.has(p.id)?cbox(p):""}</article>`;
 };
 function tabs(){
  const mineN=S?posts.filter(p=>p.user_id===S.uid).length:0,n=k=>posts.filter(p=>k==="all"||p.cat===k).length,b=view==="board";
@@ -99,7 +115,7 @@ function render(){
 const need=()=>{if(S)return true;openAuth("in");toast("Log in to do that.");return false};
 const closeSide=()=>{$("side").classList.remove("open");$("scrim").hidden=true};
 function setView(v){view=v;$("board").hidden=v!=="board";$("res").hidden=v!=="res";$("tools").hidden=v!=="tools";$("bar").hidden=v!=="board";$("stats").hidden=v!=="board";if(v==="res"){renderRes();tabs()}else if(v==="tools")tabs();else render();closeSide();scrollTo(0,0)}
-function openPost(){if(!need())return;closeSide();$("err").textContent="";if(me){if(!$("school").value)$("school").value=me.school||"";if(!$("location").value)$("location").value=me.location||""}$("dlg").showModal()}
+function openPost(){if(!need())return;closeSide();if(me&&me.points<POST_COST){toast("You need "+POST_COST+" points to post. Help other students to earn more.");return}$("postnote").textContent="Posting costs "+POST_COST+" points. You have "+(me?me.points:0)+".";$("err").textContent="";if(me){if(!$("school").value)$("school").value=me.school||"";if(!$("location").value)$("location").value=me.location||""}$("dlg").showModal()}
 function openAuth(m){mode=m;authUI();$("aerr").textContent="";$("adlg").showModal()}
 function authUI(){const up=mode==="up";$("aname").hidden=!up;$("atitle").textContent=up?"Create your account":"Welcome back";$("asub").textContent=up?"Have an account? Log in":"New here? Sign up";$("abtn").textContent=up?"Sign up":"Log in"}
 function pick(){
@@ -143,6 +159,18 @@ $("list").onclick=async e=>{
   }
   else if(a==="done"){await api("/posts?id=eq."+id,{method:"PATCH",...MIN,body:JSON.stringify({done:!p.done})});p.done=!p.done;render()}
   else if(a==="del"&&confirm("Delete this post?")){await api("/posts?id=eq."+id,{method:"DELETE"});posts=posts.filter(x=>x.id!==id);render();toast("Post deleted.")}
+  else if(a==="report"){if(!need())return;openReport(id)}
+  else if(a==="help"){
+   if(!need())return;
+   await api("/rpc/offer_help",{method:"POST",body:JSON.stringify({pid:id})});
+   (p.helps=p.helps||[]).push({user_id:S.uid,thanked:false,profiles:{name:me?me.name:"Student",avatar:me?me.avatar:"📚"}});
+   render();toast("Thanks for helping! +1 point");refreshPts();
+  }
+  else if(a==="thank"){
+   await api("/rpc/thank_helper",{method:"POST",body:JSON.stringify({pid:id,helper:b.dataset.h})});
+   const h=(p.helps||[]).find(x=>x.user_id===b.dataset.h);if(h)h.thanked=true;
+   render();toast("Thanks sent. They earned 5 points.");
+  }
   else if(a==="send"){
    if(!need())return;
    const body=b.closest(".cbox").querySelector("[data-i]").value.trim();if(!body)return;
@@ -150,7 +178,7 @@ $("list").onclick=async e=>{
    await api("/comments",{method:"POST",...MIN,body:JSON.stringify({post_id:id,body})});
    (p.comments=p.comments||[]).push({body,user_id:S.uid,profiles:{name:me?me.name:"Student",avatar:me?me.avatar:"📚"}});render();
   }
- }catch(err){console.error(err);toast(err.message||"Something went wrong.");load()}
+ }catch(err){console.error(err);toast(/duplicate/i.test(err.message)?"You already did that.":err.message||"Something went wrong.");load()}
 };
 
 $("f").onsubmit=async e=>{
@@ -161,7 +189,7 @@ $("f").onsubmit=async e=>{
  const btn=$("f").querySelector("[type=submit]");btn.disabled=true;
  try{
   await api("/posts",{method:"POST",...MIN,body:JSON.stringify({cat:v("cat"),title:v("title"),descr:v("desc"),school:v("school")||null,due:v("due")||null,contact:v("contact"),link:v("plink")||null,location:v("location")||"Online"})});
-  $("f").reset();$("dlg").close();cat="all";await load();toast("Posted to the board.");
+  $("f").reset();$("dlg").close();cat="all";await load();refreshPts();toast("Posted to the board.");
  }catch(err){console.error(err);$("err").textContent=err.message||"Could not publish."}
  btn.disabled=false;
 };
@@ -177,7 +205,7 @@ $("af").onsubmit=async e=>{
    r=await call(AU+"/signup",{method:"POST",body:JSON.stringify({email:em,password:pw})},false);
    if(!r.access_token){$("aerr").textContent="Check your email to confirm your account, then log in.";return}
   }else r=await call(AU+"/token?grant_type=password",{method:"POST",body:JSON.stringify({email:em,password:pw})},false);
-  setS(r);await loadMe();acct();$("adlg").close();$("af").reset();toast("Welcome, "+(me?me.name:"student")+"!");await load();
+  setS(r);await loadMe();acct();await bonus();$("adlg").close();$("af").reset();await load();
  }catch(err){$("aerr").textContent=err.message}
  finally{$("abtn").disabled=false}
 };
@@ -193,7 +221,7 @@ $("pf").onsubmit=async e=>{
 };
 $("logout").onclick=async()=>{
  try{await call(AU+"/logout",{method:"POST"})}catch(e){}
- setS(null);me=null;liked=new Set();skin();acct();$("pdlg").close();if(cat==="mine")cat="all";toast("Logged out.");await load();
+ setS(null);me=null;liked=new Set();reported=new Set();skin();acct();$("pdlg").close();if(cat==="mine")cat="all";toast("Logged out.");await load();
 };
 
 (function(){
@@ -219,6 +247,21 @@ $("logout").onclick=async()=>{
  $("gAdd").onclick=addRow;for(let i=0;i<3;i++)addRow();gr();
  $("wTxt").oninput=e=>{const v=e.target.value,t=v.trim(),w=t?t.split(/\s+/).length:0,s=t?(t.match(/[.!?]+(\s|$)/g)||[]).length||1:0;$("wOut").textContent=w+" words · "+v.length+" characters · "+s+" sentences · "+(w?Math.max(1,Math.round(w/200)):0)+" min read"};
 })();
+let rpid=null;
+function openReport(id){rpid=id;$("rerr").textContent="";$("rf").reset();$("rdlg").showModal()}
+$("rcancel").onclick=()=>$("rdlg").close();
+$("rf").onsubmit=async e=>{
+ e.preventDefault();
+ const btn=$("rf").querySelector("[type=submit]");btn.disabled=true;
+ try{
+  await api("/reports",{method:"POST",...MIN,body:JSON.stringify({post_id:rpid,reason:$("rreason").value,note:$("rnote").value.trim()||null})});
+  reported.add(rpid);$("rdlg").close();render();toast("Thanks. We will review this post.");
+ }catch(err){
+  if(/duplicate|23505/i.test(err.message)){reported.add(rpid);$("rdlg").close();render();toast("You already reported this post.")}
+  else $("rerr").textContent=err.message||"Could not send the report.";
+ }
+ btn.disabled=false;
+};
 let visits=null;
 const seen=new Set(ls("hlp.seen",[]));
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{
@@ -272,4 +315,4 @@ function renderRes(){
 }
 $("ctabs").onclick=e=>{const b=e.target.closest("[data-c]");if(b){rc=b.dataset.c;renderRes()}};
 
-(async()=>{loadVisits();await loadMe();acct();await load()})();
+(async()=>{loadVisits();await loadMe();acct();bonus();await load()})();
