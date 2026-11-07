@@ -1,7 +1,8 @@
 const SU="https://byzdfbsgpycavidwidzr.supabase.co",SB=SU+"/rest/v1",AU=SU+"/auth/v1";
 const KEY="sb_publishable_dW6K3Pd1VKhzgEaph7wdSw_LZn9t9-Q";
 const CATS={respondent:["Respondents","var(--c-respondent)"],volunteer:["Volunteers","var(--c-volunteer)"],tutor:["Tutors","var(--c-tutor)"],rrl:["RRL & sources","var(--c-rrl)"],scholarship:["Scholarships","var(--c-scholarship)"],other:["Other","var(--c-other)"]};
-const COLS="id,user_id,cat,title,descr,school,due,contact,link,location,done,views,created_at,profiles(name,avatar,color),likes(count),comments(id,user_id,body,created_at,profiles(name,avatar))";
+const COLS="id,user_id,cat,title,descr,school,due,contact,link,location,done,views,created_at,profiles!user_id(name,avatar,color),likes(count),comments(id,user_id,body,created_at,profiles!user_id(name,avatar))";
+
 const AVS=["📚","✏️","🎓","🧪","💻","🩺","⚖️","🎨","🌱","🚀","🦉","☕"];
 const COLORS=["#1f3a8a","#0f766e","#7c3aed","#be185d","#b45309","#166534"];
 const $=id=>document.getElementById(id);
