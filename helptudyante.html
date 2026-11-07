@@ -140,6 +140,12 @@ dialog h2{font-family:"Caveat","Segoe Script",cursive;font-size:2rem;line-height
 .trow button{padding:6px 10px}
 .adslot{margin:6px 0 22px;max-width:100%;overflow:hidden}
 .adlabel{font-size:.8rem;color:var(--mute);margin:0 0 4px}
+/* points */
+.help{background:var(--c-volunteer);color:#fff}
+.help:disabled{opacity:.65;cursor:default}
+.helpers{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.92rem;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--rule);padding:2px 8px;border-radius:4px;color:var(--ink)}
+.chip button{padding:2px 8px;font-size:.8rem}
 </style>
 </head>
 <body>
@@ -192,6 +198,8 @@ dialog h2{font-family:"Caveat","Segoe Script",cursive;font-size:2rem;line-height
 <dialog id="dlg">
   <form id="f" method="dialog" novalidate>
     <h2>Post a request</h2>
+    <p class="note" id="postnote"></p>
+    <p class="note">Earn points: +20 welcome, +5 daily, +1 when you help on a post, +5 when the poster thanks you.</p>
     <label>What do you need?
       <select id="cat" required></select></label>
     <label>Title
@@ -235,6 +243,14 @@ dialog h2{font-family:"Caveat","Segoe Script",cursive;font-size:2rem;line-height
   <label>About you<textarea id="pbio" rows="2" maxlength="160" placeholder="One or two lines about you"></textarea></label>
   <p class="err" id="perr"></p>
   <div class="acts"><button type="button" class="ghost" id="logout">Log out</button><button type="button" class="ghost" id="pcancel">Cancel</button><button type="submit" class="primary">Save profile</button></div>
+</form></dialog>
+<dialog id="rdlg"><form id="rf" method="dialog" novalidate>
+  <h2>Report this post</h2>
+  <label>What is wrong with it?
+    <select id="rreason"><option value="spam">Spam or ads</option><option value="scam">Scam or suspicious</option><option value="inappropriate">Inappropriate</option><option value="wrong">Wrong or misleading</option><option value="other">Something else</option></select></label>
+  <label>Details (optional)<textarea id="rnote" rows="3" maxlength="200" placeholder="Tell us a little more"></textarea></label>
+  <p class="err" id="rerr"></p>
+  <div class="acts"><button type="button" class="ghost" id="rcancel">Cancel</button><button type="submit" class="primary">Send report</button></div>
 </form></dialog>
 <div id="toast" hidden role="status"></div>
 <script src="app.js"></script>
