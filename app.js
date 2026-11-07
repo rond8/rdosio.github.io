@@ -1,7 +1,7 @@
 const SU="https://byzdfbsgpycavidwidzr.supabase.co",SB=SU+"/rest/v1",AU=SU+"/auth/v1";
 const KEY="sb_publishable_dW6K3Pd1VKhzgEaph7wdSw_LZn9t9-Q";
 const CATS={respondent:["Respondents","var(--c-respondent)"],volunteer:["Volunteers","var(--c-volunteer)"],tutor:["Tutors","var(--c-tutor)"],rrl:["RRL & sources","var(--c-rrl)"],scholarship:["Scholarships","var(--c-scholarship)"],other:["Other","var(--c-other)"]};
-const COLS="id,user_id,cat,title,descr,school,due,contact,link,location,done,views,created_at,profiles(name,avatar,color),likes(count),helps(user_id,thanked,profiles(name,avatar)),comments(id,user_id,body,created_at,profiles(name,avatar))";
+const COLS="id,user_id,cat,title,descr,school,due,contact,link,location,done,views,created_at,profiles!posts_user_id_fkey(name,avatar,color),likes(count),helps(user_id,thanked,profiles!helps_user_id_fkey(name,avatar)),comments(id,user_id,body,created_at,profiles!comments_user_id_fkey(name,avatar))";
 const POST_COST=10;
 const AVS=["📚","✏️","🎓","🧪","💻","🩺","⚖️","🎨","🌱","🚀","🦉","☕"];
 const COLORS=["#1f3a8a","#0f766e","#7c3aed","#be185d","#b45309","#166534"];
@@ -45,7 +45,7 @@ async function loadMe(){
  try{
   const get=()=>api("/profiles?select=*&id=eq."+S.uid);
   let r=await get();
-  if(!r.length){await api("/profiles?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:S.uid,name:pname||S.email.split("@")[0].slice(0,30)})});r=await get()}
+  if(!r.length){await api("/profiles",{method:"POST",...MIN,body:JSON.stringify({id:S.uid,name:pname||S.email.split("@")[0].slice(0,30)})}).catch(e=>console.warn("profile create:",e.message));r=await get()}
   me=r[0];
   liked=new Set((await api("/likes?select=post_id&user_id=eq."+S.uid)).map(x=>x.post_id));
   try{reported=new Set((await api("/reports?select=post_id&user_id=eq."+S.uid)).map(x=>x.post_id))}catch(e){}
@@ -316,3 +316,4 @@ function renderRes(){
 $("ctabs").onclick=e=>{const b=e.target.closest("[data-c]");if(b){rc=b.dataset.c;renderRes()}};
 
 (async()=>{loadVisits();await loadMe();acct();bonus();await load()})();
+
