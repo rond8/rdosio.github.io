@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - IMANDO WAR</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px 16px;
+            background-color: #f9fafb;
+        }
+        .container {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #111827;
+            font-size: 28px;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 12px;
+            margin-top: 0;
+        }
+        h2 {
+            color: #1f2937;
+            font-size: 20px;
+            margin-top: 28px;
+        }
+        p, li {
+            font-size: 15px;
+            color: #374151;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footer {
+            margin-top: 36px;
+            font-size: 13px;
+            color: #6b7280;
+            border-top: 1px solid #f3f4f6;
+            padding-top: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Privacy Policy for IMANDO WAR</h1>
+    <p><strong>Effective Date:</strong> November 8, 2026</p>
+
+    <p>Welcome to <strong>IMANDO WAR</strong> ("we," "our," or "us"). We respect your privacy and are committed to protecting it. This Privacy Policy explains how data is handled when you play our game.</p>
+
+    <h2>1. Information We Do Not Collect directly</h2>
+    <p>We do not directly request, collect, or store personal identifying information such as your real name, home address, phone number, or email address within the game.</p>
+
+    <h2>2. Local & Cloud Data Storage</h2>
+    <p>To provide a smooth gameplay experience, <strong>IMANDO WAR</strong> saves your game progress, settings, and gameplay preferences using:</p>
+    <ul>
+        <li><strong>Local Device Storage:</strong> Game progress and preferences stored locally on your device.</li>
+        <li><strong>Cloud Storage:</strong> Encrypted game state synchronization to restore or backup your progress across devices.</li>
+    </ul>
+
+    <h2>3. Advertising & Third-Party Services</h2>
+    <p>We use <strong>Google AdMob</strong> to serve advertisements inside IMANDO WAR. While we do not collect personal data directly, Google AdMob may automatically collect and process certain non-personal device information to serve relevant ads and prevent ad fraud.</p>
+    <p>This information may include:</p>
+    <ul>
+        <li>Unique device identifiers (e.g., Advertising ID / GAID / IDFA).</li>
+        <li>IP address and general coarse location info.</li>
+        <li>Device specs, operating system details, and ad interaction statistics.</li>
+    </ul>
+    <p>For more details on how Google handles advertising data, please visit <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Privacy & Terms</a>.</p>
+
+    <h2>4. Children's Privacy</h2>
+    <p>IMANDO WAR does not knowingly collect any personal identifiable information from children under the age of 13. If you believe your child has inadvertently provided information, please contact us immediately so we can ensure its removal.</p>
+
+    <h2>5. Your Rights & Device Choices</h2>
+    <p>You can manage or opt out of personalized advertising at any time through your mobile device settings:</p>
+    <ul>
+        <li><strong>Android:</strong> Settings &gt; Google &gt; Ads &gt; Delete Advertising ID or Reset Advertising ID.</li>
+        <li><strong>iOS:</strong> Settings &gt; Privacy &amp; Security &gt; Tracking &gt; Disable tracking permissions.</li>
+    </ul>
+
+    <h2>6. Changes to This Privacy Policy</h2>
+    <p>We may update our Privacy Policy periodically to reflect changes in our practices or game features. Any updates will be posted directly on this page with a revised "Effective Date."</p>
+
+    <h2>7. Contact Us</h2>
+    <p>If you have any questions or privacy concerns regarding IMANDO WAR, feel free to contact us:</p>
+    <ul>
+        <li><strong>Email:</strong> <a href="mailto:rondosio8@gmail.com">rondosio8@gmail.com</a></li>
+    </ul>
+
+    <div class="footer">
+        <p>&copy; 2026 IMANDO WAR. All rights reserved.</p>
+    </div>
+</div>
+
+</body>
+</html>
