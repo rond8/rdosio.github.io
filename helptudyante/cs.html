@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helptudyante.cs — Help board for computer studies</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#12212b;--mute:#566673;--line:#d9e1e7;--brand:#0f5257;--brandink:#fff;--hi:#f4b942;
+--c-respondent:#2a6fdb;--c-volunteer:#2e9e6b;--c-tutor:#7a5af8;--c-rrl:#c98a00;--c-scholarship:#d6336c;--c-other:#6b7a86;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d161c;--card:#16232b;--ink:#e8eef2;--mute:#9db0bc;--line:#26363f;--brand:#5cc4c9;--brandink:#06262a}}
+:root[data-theme="dark"]{--bg:#0d161c;--card:#16232b;--ink:#e8eef2;--mute:#9db0bc;--line:#26363f;--brand:#5cc4c9;--brandink:#06262a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{padding:44px 0 22px}
+.brand{font-weight:800;font-size:1rem;color:var(--brand);margin:0 0 14px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:0 0 12px;font-weight:800;max-width:16ch}
+.sub{color:var(--mute);max-width:56ch;margin:0 0 22px}
+.bar{display:flex;gap:10px;flex-wrap:wrap}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+.bar input{flex:1 1 260px;width:auto}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font-weight:600}
+.primary{background:var(--brand);color:var(--brandink)}
+.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}
+.tab{background:var(--card);border:1.5px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.92rem}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab span{opacity:.6;margin-left:4px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;padding-bottom:60px}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cc,var(--c-other));border-radius:6px 14px 14px 6px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.card.done{opacity:.55}
+.kind{font-size:.82rem;font-weight:700;color:var(--cc)}
+.card h3{margin:0;font-size:1.12rem;line-height:1.25}
+.card p{margin:0;color:var(--mute);font-size:.95rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{font-size:.85rem;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+.row{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.row button{padding:7px 12px;font-size:.88rem}
+.contact{background:var(--hi);color:#2a2000}
+.empty{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--mute);border:1.5px dashed var(--line);border-radius:14px}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,15,20,.55)}
+form{padding:22px;display:grid;gap:12px}
+form h2{margin:0 0 4px}
+label{font-size:.88rem;font-weight:600;display:grid;gap:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.err{color:#c92a2a;font-size:.88rem;min-height:1.2em;margin:0}
+footer{padding:0 0 40px;color:var(--mute);font-size:.85rem}
+[hidden]{display:none!important}
+.nav{display:flex;gap:8px;margin:0 0 18px}
+.plink{font-size:.88rem;font-weight:600;color:var(--brand);overflow-wrap:anywhere}
+.like.on{background:var(--c-scholarship);border-color:var(--c-scholarship);color:#fff}
+.cbox{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;display:grid;gap:6px}
+.cm{margin:0;font-size:.9rem;color:var(--ink)}
+.cm b{font-weight:600}
+.cin{display:grid;grid-template-columns:90px 1fr auto;gap:6px;margin-top:4px}
+.cin input{padding:8px 10px;font-size:.9rem}
+.cin button{padding:8px 12px;font-size:.88rem}
+.site h3 a{color:inherit}
+.site .go{align-self:flex-start;text-decoration:none;display:inline-block;padding:7px 12px;border-radius:10px;font-weight:600;font-size:.88rem;background:var(--brand);color:var(--brandink)}
+.bar select{flex:0 1 190px;width:auto}
+.note{color:var(--mute);font-size:.9rem;margin:0 0 6px}
+
+/* paper theme */
+:root{--bg:#f6f1e3;--card:#fffdf7;--ink:#1d2a4d;--mute:#5d6578;--line:#d8d2bf;--brand:#1f3a8a;--brandink:#fff;--hi:#ffe066;--rule:#cfe0ee;--margin:#e8767a;--sw:0px}
+:root[data-theme="dark"]{--bg:#1a1f2b;--card:#232a38;--ink:#e9ecf5;--mute:#a3acc2;--line:#33405a;--brand:#9db4ff;--brandink:#10183a;--hi:#d9bb3a;--rule:#2a3446;--margin:#a8484c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1f2b;--card:#232a38;--ink:#e9ecf5;--mute:#a3acc2;--line:#33405a;--brand:#9db4ff;--brandink:#10183a;--hi:#d9bb3a;--rule:#2a3446;--margin:#a8484c}}
+body{font-family:"Patrick Hand","Segoe Print","Comic Sans MS",system-ui,sans-serif;font-size:18px;background-color:var(--bg);background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}
+body::before{content:"";position:fixed;top:0;bottom:0;left:calc(var(--sw) + 30px);width:2px;background:var(--margin);opacity:.55;pointer-events:none;z-index:0}
+.wrap{padding:0 18px 0 52px;position:relative}
+h1,.brand,.sbrand,.card h3{font-family:"Caveat","Segoe Script",cursive;font-weight:700}
+h1{font-size:clamp(2.6rem,7vw,4.2rem);line-height:1;max-width:14ch}
+.brand{display:none;font-size:2rem;margin:0 0 6px}
+button,.tab,.slink,.kind,.go{font-weight:400}
+.card h3{font-size:1.65rem;line-height:1.1}
+.kind{font-size:1rem}
+.meta b{font-weight:400;background:linear-gradient(transparent 60%,var(--hi) 60%)}
+.grid{gap:26px 20px}
+.card{position:relative;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:3px;padding-top:22px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 18px -12px rgba(0,0,0,.4)}
+.card:nth-child(odd){transform:rotate(-.4deg)}
+.card:nth-child(even){transform:rotate(.35deg)}
+.card::before{content:"";position:absolute;top:-9px;left:50%;width:72px;height:18px;margin-left:-36px;background:var(--cc);opacity:.75;transform:rotate(-2deg)}
+input,select,textarea,dialog,.empty{border-radius:4px}
+.tab,.slink{border-radius:4px}
+.tab[aria-pressed="true"]{background:var(--hi);border-color:var(--hi);color:#231c00}
+.primary{background:var(--brand);color:var(--brandink)}
+.contact{background:var(--hi);color:#231c00}
+.side{position:fixed;inset:0 auto 0 0;width:250px;z-index:30;display:flex;flex-direction:column;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 22px) 14px calc(env(safe-area-inset-bottom,0px) + 18px) 46px;background:radial-gradient(circle,var(--bg) 0 7px,var(--line) 8px,transparent 9px) 0 0/28px 84px repeat-y,var(--card);border-right:2px solid var(--margin);overflow-y:auto}
+.sbrand{font-size:2.1rem;line-height:1;color:var(--brand);margin:0 0 14px}
+#snav{display:flex;flex-direction:column;gap:3px}
+#snav hr{border:0;border-top:1.5px dashed var(--line);margin:8px 0;width:100%}
+.slink{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:transparent;color:var(--ink);padding:7px 10px;font-size:1.08rem}
+.slink span{opacity:.6;font-size:.9rem}
+.slink[aria-pressed="true"]{background:var(--hi);color:#231c00}
+.spost{margin-top:auto}
+.burger{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;z-index:40;width:42px;height:42px;padding:0;font-size:1.3rem;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:4px}
+.scrim{position:fixed;inset:0;background:rgba(5,15,20,.5);z-index:25}
+@media (min-width:860px){:root{--sw:250px}body{padding-left:250px}.burger,.scrim{display:none!important}}
+@media (max-width:859px){.side{transform:translateX(-100%);transition:transform .2s}.side.open{transform:none}.brand{display:block}header.top{padding-top:64px}.wrap{padding-left:46px}}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+
+/* v3: richer paper + accounts */
+header.top{margin:26px 0 10px;padding:26px 24px 22px;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 12px 20px -14px rgba(0,0,0,.45);position:relative}
+header.top::before{content:"";position:absolute;top:-10px;left:28px;width:84px;height:20px;background:var(--hi);opacity:.8;transform:rotate(-2deg)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.stats span{background:var(--hi);color:#231c00;padding:2px 10px;border-radius:2px;transform:rotate(-1deg);font-size:.98rem}
+.stats span:nth-child(2){transform:rotate(.8deg)}
+.card{transition:transform .15s,box-shadow .15s}
+.card::after{content:"";position:absolute;right:0;bottom:0;width:20px;height:20px;background:linear-gradient(135deg,transparent 50%,var(--rule) 50%)}
+.card:hover{transform:translateY(-3px) rotate(0);box-shadow:0 1px 0 rgba(0,0,0,.06),0 16px 24px -12px rgba(0,0,0,.5)}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:1rem;background:var(--brand);flex:none;line-height:1}
+.by{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:.95rem}
+.who{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:1.5px dashed var(--line);border-radius:4px;color:var(--ink);padding:8px 10px;margin:0 0 10px;font-size:1.05rem}
+.who b{display:block;font-weight:400;line-height:1.1}.who small{color:var(--mute);font-size:.85rem}
+.login{margin:0 0 10px;width:100%}
+.cin{grid-template-columns:1fr auto}
+.ems{display:flex;flex-wrap:wrap;gap:6px}
+.ems button{padding:5px 8px;font-size:1.25rem;background:var(--card);border:1.5px solid var(--line);border-radius:4px}
+.ems button[aria-pressed="true"]{background:var(--hi);border-color:var(--ink)}
+.ems .sw{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid transparent}
+.ems .sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+.acts{flex-wrap:wrap}
+dialog form{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}
+dialog h2{font-family:"Caveat","Segoe Script",cursive;font-size:2rem;line-height:1}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:4px;z-index:60;max-width:90vw}
+@media (max-width:859px){header.top{margin-top:62px;padding-top:24px}}
+
+/* tools + ads */
+.card.tool,.card.tool:hover{transform:none!important}
+.tool .go{align-self:flex-start;text-decoration:none;display:inline-block;padding:7px 14px;border-radius:4px;background:var(--brand);color:var(--brandink)}
+.tool label{margin:0}
+.tout{font-family:"Caveat","Segoe Script",cursive;font-size:1.9rem;line-height:1.1;color:var(--brand)}
+.trow{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:6px}
+.trow button{padding:6px 10px}
+.adslot{margin:6px 0 22px;max-width:100%;overflow:hidden}
+.adlabel{font-size:.8rem;color:var(--mute);margin:0 0 4px}
+/* points */
+.help{background:var(--c-volunteer);color:#fff}
+.help:disabled{opacity:.65;cursor:default}
+.helpers{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.92rem;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--rule);padding:2px 8px;border-radius:4px;color:var(--ink)}
+.chip button{padding:2px 8px;font-size:.8rem}
+a.slink{text-decoration:none}
+/* replies */
+.lnk{background:none;border:0;padding:0 4px;color:var(--brand);font-size:.85rem;text-decoration:underline;cursor:pointer}
+.replies{margin:2px 0 4px 16px;padding-left:10px;border-left:2px solid var(--line);display:grid;gap:4px}
+/* v4: leaderboard + polish */
+section{animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.slink em{font-style:normal;display:flex;align-items:center;gap:9px}
+.badge{margin-left:8px;background:var(--hi);color:#231c00;padding:0 7px;border-radius:3px;font-size:.8rem}
+.badge.warn{background:#ffb3a7}
+.stamp{position:absolute;top:16px;right:14px;z-index:2;border:3px solid var(--c-volunteer);color:var(--c-volunteer);font:700 1.4rem/1.1 "Caveat","Segoe Script",cursive;padding:0 10px;border-radius:4px;transform:rotate(12deg);pointer-events:none}
+.card.done{opacity:.75}
+.skel{min-height:190px;display:grid;gap:14px;align-content:start;transform:none!important}
+.skel i{display:block;height:14px;border-radius:3px;background:linear-gradient(90deg,var(--rule),var(--line),var(--rule));background-size:200% 100%;animation:sh 1.2s linear infinite}
+.skel i:nth-child(1){width:35%}.skel i:nth-child(3){width:70%}
+@keyframes sh{to{background-position:-200% 0}}
+.lb{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:10px}
+.lbrow{display:grid;grid-template-columns:44px 36px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 14px;box-shadow:0 8px 14px -12px rgba(0,0,0,.5)}
+.lbrow:nth-child(-n+3){padding:16px 14px;border-left:6px solid var(--hi)}
+.lbrow.me{outline:3px solid var(--hi)}
+.rank{font-size:1.5rem;text-align:center}
+.lbrow .av{width:36px;height:36px;font-size:1.2rem}
+.who2 b{font-weight:400;display:block;line-height:1.1;font-size:1.15rem;overflow-wrap:anywhere}
+.who2 small{color:var(--mute);font-size:.85rem}
+.pts{font:700 1.9rem/1 "Caveat","Segoe Script",cursive;color:var(--brand);text-align:right}
+.pts small{font:400 .8rem "Patrick Hand",sans-serif;color:var(--mute);margin-left:3px}
+.lbme{display:inline-block;margin:0 0 14px;padding:2px 10px;background:var(--hi);color:#231c00;border-radius:2px}
+.fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:35;padding:12px 22px;border-radius:999px;box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}
+@media (min-width:860px){.fab{display:none}}
+@media (prefers-reduced-motion:reduce){section,.skel i{animation:none}.card{transition:none}}
+/* notifications + links */
+.alink{color:inherit;text-underline-offset:3px}
+.slink span.ubadge{opacity:1;background:var(--c-scholarship);color:#fff;border-radius:999px;padding:0 8px;font-size:.85rem}
+.nts{list-style:none;margin:10px 0 40px;padding:0;display:grid;gap:8px}
+.nt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 14px;color:var(--ink);font-weight:400}
+.nt small{display:block;color:var(--mute);font-size:.82rem}
+.nt.unread{border-left:6px solid var(--c-scholarship)}
+.card.flash{animation:flash 2.4s}
+@keyframes flash{0%,65%{box-shadow:0 0 0 5px var(--hi)}}
+/* computer studies theme */
+html:root:root{--bg:#0b1020;--card:#111936;--ink:#e6edf7;--mute:#8b9bb8;--line:#223056;--brand:#4ade80;--brandink:#052e16;--hi:#67e8f9;--rule:#151e3d;--margin:#4ade80;--c-team:#22d3ee;--c-bug:#f87171;--c-review:#a78bfa;--mono:"JetBrains Mono",ui-monospace,"Fira Code",Consolas,"Courier New",monospace;color-scheme:dark}
+html body{font-family:var(--mono);font-size:15px;background-color:var(--bg);background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:32px 32px}
+body::before{opacity:.25}
+h1,h2,.brand,.sbrand,.card h3,dialog h2,.tout,.pts,.stamp{font-family:var(--mono)!important}
+h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.15;max-width:22ch}
+.sbrand,.brand{font-size:1.25rem}
+.sbrand span,.brand span{color:var(--ink);opacity:.6}
+.card h3{font-size:1.08rem;line-height:1.3}
+.tout,.pts{font-size:1.2rem}
+.stamp{font-size:1rem}
+.card,.sheet,.lbrow,.nt,header.top,dialog{border-radius:6px}
+.card{transform:none!important;padding-top:32px}
+.card:hover{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),0 14px 24px -14px rgba(74,222,128,.35)}
+.card::before{top:11px;left:12px;width:9px;height:9px;margin:0;border-radius:50%;background:#f87171;box-shadow:15px 0 0 #facc15,30px 0 0 #4ade80;opacity:1;transform:none}
+.card::after{display:none}
+header.top::before{content:"~/helptudyante $ find --help";position:static;display:block;width:auto;height:auto;margin:0 0 12px;background:none;opacity:1;transform:none;color:var(--brand);font-size:.85rem}
+.side{background:var(--card)!important}
+.stats span,.chip,.badge{border-radius:3px}
+pre.code{background:#060a18;color:#a7f3d0;padding:10px;border-radius:4px;overflow:auto;white-space:pre-wrap;word-break:break-word;min-height:2.4em;margin:0;font:inherit;font-size:.85rem}
+.tool textarea{font:inherit}
+</style>
+</head>
+<body>
+<button class="burger" id="burger" aria-label="Open menu">☰</button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="side" id="side">
+  <div class="sbrand">Helptudyante<span>.cs</span></div>
+  <div id="acct"></div>
+  <nav id="snav" aria-label="Main"></nav>
+  <button class="primary spost" id="sPost">Post a request</button>
+</aside>
+<div class="wrap">
+  <header class="top">
+    <p class="brand">Helptudyante<span>.cs</span></p>
+    <h1>Find teammates, testers, and tutors for your code.</h1>
+    <p class="sub">Post or browse requests for capstone teammates, app testers, debug help, code reviews, tutors, RRL sources, and internships. Made by students, for CS and IT students.</p>
+    <div class="stats" id="stats"></div>
+    <div class="bar" id="bar">
+      <input id="q" type="search" placeholder="Search: “React teammate”, “Python tutor”, “capstone survey”…" aria-label="Search posts">
+      <select id="loc" aria-label="Filter by location"></select>
+      <select id="sort" aria-label="Sort posts"><option value="new">Newest</option><option value="liked">Most liked</option><option value="viewed">Most viewed</option><option value="soon">Deadline soon</option></select>
+      <button class="primary" id="newBtn">Post a request</button>
+    </div>
+  </header>
+
+  <p class="note" id="status" hidden></p>
+  <section id="board">
+    <main class="grid" id="list" aria-live="polite"></main>
+  </section>
+  <section id="res" hidden>
+    <p class="note">Free or widely used sites, grouped by course. Pick your course to see where to study, research, and apply for support. Your school library may give you access to more.</p>
+    <div class="tabs" id="ctabs" role="group" aria-label="Filter by course"></div>
+    <div class="grid" id="sites"></div>
+  </section>
+  <section id="nt" hidden>
+    <p class="note">Comments, replies, helpers, thanks, and likes on your posts and comments.</p>
+    <div class="row"><button class="ghost" id="ntRead" type="button">Mark all as read</button></div>
+    <div id="ntList"></div>
+  </section>
+  <section id="lb" hidden>
+    <p class="note">Ranked by points earned from helping and being thanked. Spending points on posts never lowers your rank. The weekly board resets every Monday.</p>
+    <div class="tabs" id="lbTabs" role="group" aria-label="Period"><button class="tab" data-p="week" aria-pressed="true">This week</button><button class="tab" data-p="all" aria-pressed="false">All time</button></div>
+    <p class="lbme" id="lbMe"></p>
+    <div id="lbList"></div>
+  </section>
+  <section id="tools" hidden>
+    <p class="note">Free tools for studying and research. The built-in ones run in your browser and save nothing.</p>
+    <div class="grid">
+      <article class="card tool" style="--cc:var(--c-tutor)"><div class="kind">Flashcards</div><h3>Card Arena</h3><p>Write your own questions, flip cards to review, and play solo, 1v1, or in teams. Invite friends with a link.</p><a class="go" href="https://rdosio.vercel.app/cardarena.html" target="_blank" rel="noopener noreferrer">Open Card Arena</a></article>
+      <article class="card tool" style="--cc:var(--c-team)"><div class="kind">Converter</div><h3>Number bases</h3><label>Decimal<input id="nbD" inputmode="numeric" autocomplete="off"></label><label>Binary<input id="nbB" autocomplete="off"></label><label>Hexadecimal<input id="nbH" autocomplete="off"></label><label>Octal<input id="nbO" autocomplete="off"></label></article>
+      <article class="card tool" style="--cc:var(--c-review)"><div class="kind">Format</div><h3>JSON formatter</h3><textarea id="jsIn" rows="4" placeholder='{"name":"Juan","year":3}' aria-label="JSON input"></textarea><div class="row"><button class="primary" id="jsFmt" type="button">Format</button><button class="ghost" id="jsMin" type="button">Minify</button></div><pre class="code" id="jsOut"></pre></article>
+      <article class="card tool" style="--cc:var(--c-bug)"><div class="kind">Patterns</div><h3>Regex tester</h3><div class="two"><label>Pattern<input id="rxP" placeholder="\d{3}-\d{4}" autocomplete="off"></label><label>Flags<input id="rxF" value="g" maxlength="5" autocomplete="off"></label></div><label>Text to test<textarea id="rxT" rows="3"></textarea></label><div class="tout" id="rxOut">Type a pattern.</div></article>
+      <article class="card tool" style="--cc:var(--c-tutor)"><div class="kind">Encode</div><h3>Base64 and URL</h3><textarea id="enIn" rows="3" aria-label="Text to convert"></textarea><div class="row"><button class="ghost" id="b64e" type="button">Base64 encode</button><button class="ghost" id="b64d" type="button">Base64 decode</button><button class="ghost" id="urle" type="button">URL encode</button><button class="ghost" id="urld" type="button">URL decode</button></div><pre class="code" id="enOut"></pre></article>
+      <article class="card tool" style="--cc:var(--c-team)"><div class="kind">Playground</div><h3>Simple IDE</h3><p>Write HTML, CSS, and JavaScript and watch the result update live. It has a console, templates, and a download button.</p><a class="go" href="ide.html">Open code playground</a></article>
+      <article class="card tool" style="--cc:var(--c-bug)"><div class="kind">Security</div><h3>Hash generator</h3><textarea id="hsIn" rows="2" aria-label="Text to hash" placeholder="Text to hash"></textarea><div class="row"><button class="ghost" data-h="SHA-1" type="button">SHA-1</button><button class="ghost" data-h="SHA-256" type="button">SHA-256</button><button class="ghost" data-h="SHA-512" type="button">SHA-512</button></div><pre class="code" id="hsOut"></pre></article>
+      <article class="card tool" style="--cc:var(--c-review)"><div class="kind">Generator</div><h3>UUID and password</h3><div class="row"><button class="primary" id="uuidB" type="button">New UUID</button><button class="ghost" id="pwB" type="button">New password</button></div><label>Password length<input id="pwLen" type="number" min="8" max="64" value="16"></label><pre class="code" id="gnOut"></pre></article>
+      <article class="card tool" style="--cc:var(--c-tutor)"><div class="kind">Time</div><h3>Unix timestamp</h3><label>Timestamp in seconds or milliseconds<input id="tsIn" inputmode="numeric" autocomplete="off"></label><div class="row"><button class="ghost" id="tsNow" type="button">Use now</button></div><pre class="code" id="tsOut"></pre></article>
+      <article class="card tool" style="--cc:var(--c-rrl)"><div class="kind">Logic</div><h3>Truth table</h3><label>Expression. Use AND, OR, NOT, XOR and parentheses.<input id="ttIn" value="A AND (B OR NOT C)" autocomplete="off"></label><pre class="code" id="ttOut"></pre></article>
+      <article class="card tool" style="--cc:var(--c-volunteer)"><div class="kind">Focus timer</div><h3>Pomodoro</h3><p id="pmode"></p><div class="tout" id="pt">25:00</div><div class="row"><button class="primary" id="pgo">Start</button><button class="ghost" id="prs">Reset</button></div></article>
+      <article class="card tool" style="--cc:var(--c-respondent)"><div class="kind">Research</div><h3>Sample size (Slovin)</h3><p>Find how many respondents your survey needs.</p><label>Population<input id="sN" type="number" min="1" placeholder="e.g. 1200"></label><label>Margin of error (%)<input id="sE" type="number" min="1" max="50" step="any" value="5"></label><div class="tout" id="sOut"></div></article>
+      <article class="card tool" style="--cc:var(--c-scholarship)"><div class="kind">Grades</div><h3>Weighted grade</h3><p>Enter each score and how much it counts.</p><div id="gRows"></div><div class="row"><button class="ghost" id="gAdd" type="button">Add row</button></div><div class="tout" id="gOut"></div></article>
+      <article class="card tool" style="--cc:var(--c-rrl)"><div class="kind">Writing</div><h3>Word counter</h3><textarea id="wTxt" rows="4" placeholder="Paste or type your text here" aria-label="Text to count"></textarea><div class="tout" id="wOut">0 words</div></article>
+    </div>
+  </section>
+  <div class="adslot"><p class="adlabel">Advertisement</p>
+<script async="async" data-cfasync="false" src="https://bicea.org/21/9059eeec3f9de69da8dfbb238f1c8509"></script>
+<div id="container-9059eeec3f9de69da8dfbb238f1c8509"></div></div>
+  <footer>Create a free account to post, like, and comment. Never share passwords or ID numbers in a post, and meet new people in public places.</footer>
+</div>
+
+<dialog id="dlg">
+  <form id="f" method="dialog" novalidate>
+    <h2>Post a request</h2>
+    <p class="note" id="postnote"></p>
+    <p class="note">Earn points: +20 welcome, +5 daily, +1 when you help on a post, +5 when the poster thanks you.</p>
+    <label>What do you need?
+      <select id="cat" required></select></label>
+    <label>Title
+      <input id="title" maxlength="90" placeholder="e.g. Need a React teammate for our capstone"></label>
+    <label>Details
+      <textarea id="desc" rows="4" maxlength="600" placeholder="Who you need, what they will do, how long it takes."></textarea></label>
+    <div class="two">
+      <label>School / course<input id="school" maxlength="60" placeholder="e.g. PUP · BS Psychology"></label>
+      <label>Deadline (optional)<input id="due" type="date"></label>
+    </div>
+    <label>Location
+      <input id="location" list="locs" maxlength="60" placeholder="City, province, or Online"></label>
+    <datalist id="locs"><option value="Online"><option value="Anywhere in the Philippines"><option value="Metro Manila"><option value="Quezon City"><option value="Manila"><option value="Baguio"><option value="Angeles"><option value="Cebu City"><option value="Iloilo City"><option value="Davao City"><option value="Cagayan de Oro"><option value="Zamboanga City"></datalist>
+    <label>How to reach you
+      <input id="contact" maxlength="80" placeholder="Email, Messenger link, or Facebook name"></label>
+    <label>Link (optional)
+      <input id="plink" type="url" maxlength="300" placeholder="Survey form, scholarship page, or document: https://…"></label>
+    <p class="err" id="err"></p>
+    <div class="acts">
+      <button type="button" class="ghost" id="cancel">Cancel</button>
+      <button type="submit" class="primary">Publish</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="adlg"><form id="af" method="dialog" novalidate>
+  <h2 id="atitle">Welcome back</h2>
+  <label id="aname" hidden>Display name<input id="anm" maxlength="30" autocomplete="nickname"></label>
+  <label>Email<input id="aemail" type="email" autocomplete="email"></label>
+  <label>Password<input id="apass" type="password" minlength="6" autocomplete="current-password"></label>
+  <p class="err" id="aerr"></p>
+  <div class="acts"><button type="button" class="ghost" id="aswitch"><span id="asub">New here? Sign up</span></button><button type="button" class="ghost" id="acancel">Cancel</button><button type="submit" class="primary" id="abtn">Log in</button></div>
+</form></dialog>
+<dialog id="pdlg"><form id="pf" method="dialog" novalidate>
+  <h2>Your profile</h2>
+  <div class="two"><label>Display name<input id="pname" maxlength="30"></label><label>Theme<select id="ptheme"><option value="auto">Match my device</option><option value="light">Paper</option><option value="dark">Night paper</option></select></label></div>
+  <label>Avatar<div class="ems" id="pav"></div></label>
+  <label>Accent color<div class="ems" id="pcol"></div></label>
+  <div class="two"><label>School<input id="pschool" maxlength="60"></label><label>Course<input id="pcourse" maxlength="60"></label></div>
+  <label>Home location<input id="ploc" list="locs" maxlength="60"></label>
+  <label>About you<textarea id="pbio" rows="2" maxlength="160" placeholder="One or two lines about you"></textarea></label>
+  <p class="err" id="perr"></p>
+  <div class="acts"><button type="button" class="ghost" id="logout">Log out</button><button type="button" class="ghost" id="pcancel">Cancel</button><button type="submit" class="primary">Save profile</button></div>
+</form></dialog>
+<dialog id="rdlg"><form id="rf" method="dialog" novalidate>
+  <h2>Report this post</h2>
+  <label>What is wrong with it?
+    <select id="rreason"><option value="spam">Spam or ads</option><option value="scam">Scam or suspicious</option><option value="inappropriate">Inappropriate</option><option value="wrong">Wrong or misleading</option><option value="other">Something else</option></select></label>
+  <label>Details (optional)<textarea id="rnote" rows="3" maxlength="200" placeholder="Tell us a little more"></textarea></label>
+  <p class="err" id="rerr"></p>
+  <div class="acts"><button type="button" class="ghost" id="rcancel">Cancel</button><button type="submit" class="primary">Send report</button></div>
+</form></dialog>
+<div id="toast" hidden role="status"></div>
+<button class="primary fab" id="fab" aria-label="Post a request">+ Post</button>
+<script src="cs.js"></script>
+</body>
+</html>

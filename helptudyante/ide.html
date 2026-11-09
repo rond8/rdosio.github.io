@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code playground — Helptudyante.cs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#0b1020;--card:#111936;--ink:#e6edf7;--mute:#8b9bb8;--line:#223056;--brand:#4ade80;--brandink:#052e16;--hi:#67e8f9;--mono:"JetBrains Mono",ui-monospace,"Fira Code",Consolas,"Courier New",monospace;color-scheme:dark;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--ink);font:14px/1.5 var(--mono)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+.bar strong{color:var(--brand)}
+.back{color:var(--ink);opacity:.75;text-decoration:none}
+.sp{flex:1}
+button,select{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer}
+select{background:var(--card)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+.primary{background:var(--brand);color:var(--brandink);border-color:var(--brand);font-weight:700}
+.auto{display:flex;gap:6px;align-items:center;color:var(--mute)}
+.ide{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
+.ed,.out{min-height:0;min-width:0;display:flex;flex-direction:column}
+.ed{border-right:1px solid var(--line)}
+.tabs{display:flex;gap:2px;padding:8px 10px 0;background:var(--card)}
+.tabs button{border-radius:4px 4px 0 0;border-bottom:0;color:var(--mute)}
+.tabs button[aria-pressed="true"]{background:var(--bg);color:var(--brand);border-color:var(--line)}
+#code{flex:1;width:100%;resize:none;border:0;background:var(--bg);color:var(--ink);font:inherit;line-height:1.6;padding:14px;tab-size:2;white-space:pre;overflow:auto}
+.out{display:grid;grid-template-rows:1fr 160px}
+#view{width:100%;height:100%;border:0;background:#fff}
+.con{display:flex;flex-direction:column;min-height:0;border-top:1px solid var(--line);background:#060a18}
+.conh{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;color:var(--mute);border-bottom:1px solid var(--line)}
+.conh button{padding:2px 8px;font-size:.85rem}
+#log{flex:1;overflow:auto;padding:6px 12px}
+.ln{white-space:pre-wrap;word-break:break-word;padding:1px 0}
+.ln.warn{color:#facc15}.ln.error{color:#f87171}.ln.info{color:var(--hi)}
+@media (max-width:800px){.ide{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.ed{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="cs.html">← Helptudyante.cs</a>
+  <strong>Code playground</strong>
+  <span class="sp"></span>
+  <select id="tpl" aria-label="Templates"><option value="">Templates…</option><option value="hello">Hello world</option><option value="counter">Click counter</option><option value="todo">To-do list</option></select>
+  <label class="auto"><input type="checkbox" id="auto" checked> Auto-run</label>
+  <button class="primary" id="run" type="button">▶ Run</button>
+  <button id="dl" type="button">Download</button>
+  <button id="reset" type="button">Reset</button>
+</header>
+<main class="ide">
+  <section class="ed">
+    <div class="tabs" role="group" aria-label="Files"><button data-t="html" aria-pressed="true">HTML</button><button data-t="css" aria-pressed="false">CSS</button><button data-t="js" aria-pressed="false">JavaScript</button></div>
+    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea>
+  </section>
+  <section class="out">
+    <iframe id="view" sandbox="allow-scripts" title="Preview"></iframe>
+    <div class="con"><div class="conh"><span>Console</span><button id="clr" type="button">Clear</button></div><div id="log" aria-live="polite"></div></div>
+  </section>
+</main>
+<script src="ide.js"></script>
+</body>
+</html>
