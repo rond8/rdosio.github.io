@@ -177,6 +177,15 @@ section{animation:fadein .25s ease}
 .fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:35;padding:12px 22px;border-radius:999px;box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}
 @media (min-width:860px){.fab{display:none}}
 @media (prefers-reduced-motion:reduce){section,.skel i{animation:none}.card{transition:none}}
+/* notifications + links */
+.alink{color:inherit;text-underline-offset:3px}
+.slink span.ubadge{opacity:1;background:var(--c-scholarship);color:#fff;border-radius:999px;padding:0 8px;font-size:.85rem}
+.nts{list-style:none;margin:10px 0 40px;padding:0;display:grid;gap:8px}
+.nt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 14px;color:var(--ink);font-weight:400}
+.nt small{display:block;color:var(--mute);font-size:.82rem}
+.nt.unread{border-left:6px solid var(--c-scholarship)}
+.card.flash{animation:flash 2.4s}
+@keyframes flash{0%,65%{box-shadow:0 0 0 5px var(--hi)}}
 </style>
 </head>
 <body>
@@ -210,6 +219,11 @@ section{animation:fadein .25s ease}
     <p class="note">Free or widely used sites, grouped by course. Pick your course to see where to study, research, and apply for support. Your school library may give you access to more.</p>
     <div class="tabs" id="ctabs" role="group" aria-label="Filter by course"></div>
     <div class="grid" id="sites"></div>
+  </section>
+  <section id="nt" hidden>
+    <p class="note">Comments, replies, helpers, thanks, and likes on your posts and comments.</p>
+    <div class="row"><button class="ghost" id="ntRead" type="button">Mark all as read</button></div>
+    <div id="ntList"></div>
   </section>
   <section id="lb" hidden>
     <p class="note">Ranked by points earned from helping and being thanked. Spending points on posts never lowers your rank. The weekly board resets every Monday.</p>
