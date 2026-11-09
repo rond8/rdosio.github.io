@@ -3,88 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Supabase User Tracker & Goal Dashboard</title>
+  <title>Crush Counter · Fame Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
+    :root {
+      --night: #1b0a2e;
+      --night-2: #2a1145;
+      --card: #34175a;
+      --pink: #ff4d8d;
+      --pink-soft: #ff9ec0;
+      --flame: #ff9f43;
+      --star: #ffd23f;
+      --text: #fff5fa;
+      --muted: #c9a9e6;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #0f172a;
-      color: #f8fafc;
       margin: 0;
-      padding: 2rem;
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      justify-content: center;
+      font-family: "Nunito", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(60% 40% at 50% 0%, rgba(255,77,141,.28), transparent 70%),
+        var(--night);
     }
-    .container {
-      max-width: 600px;
-      width: 100%;
-      background: #1e293b;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    .wrap { width: 100%; max-width: 440px; }
+
+    header { text-align: center; margin-bottom: 1rem; }
+    h1 {
+      font-family: "Baloo 2", sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      margin: 0;
+      line-height: 1.1;
     }
-    .card-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+    header p { margin: .25rem 0 0; color: var(--muted); font-weight: 600; }
+
+    /* Hero heart */
+    .hero { position: relative; margin: 0 auto; width: 78%; max-width: 330px; }
+    .hero svg { width: 100%; display: block; overflow: visible; }
+    .heart-fill { transition: y .9s cubic-bezier(.3,.8,.3,1), height .9s cubic-bezier(.3,.8,.3,1); }
+    .heart.pulse { animation: pulse .6s ease; transform-origin: 50% 50%; }
+    @keyframes pulse { 40% { transform: scale(1.06); } }
+    .hero-label {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding-bottom: 8%;
+      text-shadow: 0 2px 10px rgba(27,10,46,.55);
     }
-    .card {
-      background: #334155;
-      padding: 1rem;
-      border-radius: 8px;
-      text-align: center;
+    .hero-label .count {
+      font-family: "Baloo 2", sans-serif; font-weight: 800;
+      font-size: clamp(3rem, 16vw, 4.4rem); line-height: 1;
     }
-    .card h3 { margin: 0 0 0.5rem 0; font-size: 0.9rem; color: #94a3b8; }
-    .card .number { font-size: 1.8rem; font-weight: bold; color: #38bdf8; }
-    .progress-bar-bg {
-      background: #334155;
-      height: 12px;
-      border-radius: 6px;
-      overflow: hidden;
-      margin-bottom: 0.5rem;
+    .hero-label .sub { font-weight: 800; font-size: .95rem; }
+
+    .meta {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin: 1.25rem .25rem .6rem; font-weight: 800;
     }
-    .progress-bar-fill {
-      background: #38bdf8;
-      height: 100%;
-      width: 0%;
-      transition: width 0.4s ease;
+    .meta .left { color: var(--muted); font-weight: 600; font-size: .9rem; }
+    .meta .pct { font-family: "Baloo 2", sans-serif; font-size: 1.4rem; color: var(--star); }
+
+    /* Fame bar */
+    .fame-bar {
+      position: relative; height: 18px; border-radius: 999px;
+      background: var(--night-2); border: 2px solid var(--card); overflow: hidden;
     }
-    .chart-box { position: relative; width: 100%; height: 250px; }
+    .fame-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--flame) 70%, var(--star));
+      border-radius: 999px; transition: width .9s cubic-bezier(.3,.8,.3,1);
+    }
+
+    /* Item milestones */
+    .items { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-top: 1.25rem; }
+    .item {
+      background: var(--card); border-radius: 18px; padding: .7rem .3rem .6rem;
+      text-align: center; border: 2px solid transparent;
+      filter: grayscale(1); opacity: .55; transition: all .4s;
+    }
+    .item .ico { font-size: 1.7rem; line-height: 1.2; }
+    .item .name { font-weight: 800; font-size: .78rem; margin-top: .15rem; }
+    .item .at { font-size: .72rem; color: var(--muted); font-weight: 600; }
+    .item.unlocked {
+      filter: none; opacity: 1; border-color: var(--pink);
+      background: linear-gradient(160deg, #4a1f78, var(--card));
+    }
+    .item.unlocked .at { color: var(--star); }
+
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
+    .stat { background: var(--night-2); border-radius: 16px; padding: .8rem 1rem; }
+    .stat .k { color: var(--muted); font-size: .8rem; font-weight: 600; }
+    .stat .v { font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.5rem; }
+
+    .live { text-align: center; margin-top: 1.25rem; color: var(--muted); font-size: .8rem; font-weight: 600; }
+    .live i {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #5eead4; margin-right: .4rem; box-shadow: 0 0 0 0 rgba(94,234,212,.7);
+      animation: ping 2s infinite;
+    }
+    .live.off i { background: var(--muted); animation: none; }
+    @keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(94,234,212,0); } 100% { box-shadow: 0 0 0 0 rgba(94,234,212,0); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
+  <main class="wrap">
+    <header>
+      <h1>Crush Counter</h1>
+      <p>Fame tracker · how many crushes joined</p>
+    </header>
 
-  <div class="container">
-    <h2>User Growth & Goal Tracker</h2>
-    
-    <div class="card-grid">
-      <div class="card">
-        <h3>Total Users</h3>
-        <div class="number" id="userCount">--</div>
+    <section class="hero" aria-label="User goal progress">
+      <svg id="heart" class="heart" viewBox="0 0 100 90" role="img" aria-label="Heart filling up toward the goal">
+        <defs>
+          <clipPath id="heartClip">
+            <path id="heartPath" d="M50 86 C20 63 2 45 2 27 C2 13 13 4 27 4 C37 4 46 9 50 17 C54 9 63 4 73 4 C87 4 98 13 98 27 C98 45 80 63 50 86 Z"/>
+          </clipPath>
+          <linearGradient id="liquid" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#ff4d8d"/>
+            <stop offset="0.7" stop-color="#ff9f43"/>
+            <stop offset="1" stop-color="#ffd23f"/>
+          </linearGradient>
+        </defs>
+        <use href="#heartPath" fill="#2a1145"/>
+        <g clip-path="url(#heartClip)">
+          <rect id="heartFill" class="heart-fill" x="0" y="90" width="100" height="90" fill="url(#liquid)"/>
+        </g>
+        <use href="#heartPath" fill="none" stroke="#ff9ec0" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <div class="hero-label">
+        <div class="count" id="userCount">--</div>
+        <div class="sub">of <span id="goalTarget">--</span> users</div>
       </div>
-      <div class="card">
-        <h3>Goal Target</h3>
-        <div class="number" id="goalTarget">--</div>
-      </div>
+    </section>
+
+    <div class="meta">
+      <span class="left">Fame level</span>
+      <span class="pct" id="goalPercent">0%</span>
+    </div>
+    <div class="fame-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+      <div class="fame-fill" id="progressFill"></div>
     </div>
 
-    <div style="margin-bottom: 1.5rem;">
-      <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.85rem;">
-        <span>Goal Progress</span>
-        <span id="goalPercent">0%</span>
-      </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progressFill"></div>
-      </div>
-    </div>
+    <section class="items" id="items" aria-label="Milestone rewards"></section>
 
-    <div class="chart-box">
-      <canvas id="goalChart"></canvas>
-    </div>
-  </div>
+    <section class="stats">
+      <div class="stat"><div class="k">Goal</div><div class="v" id="goalStat">--</div></div>
+      <div class="stat"><div class="k">Still to go</div><div class="v" id="remaining">--</div></div>
+    </section>
+
+    <div class="live off" id="live"><i></i><span id="liveText">Connecting…</span></div>
+  </main>
 
   <script>
     // 1. Supabase Initialization (Base URL without /rest/v1/)
@@ -93,57 +172,86 @@
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const TARGET_GOAL = 400; // Change to your target user goal
-    document.getElementById('goalTarget').innerText = TARGET_GOAL;
 
-    // 2. Chart setup
-    const ctx = document.getElementById('goalChart').getContext('2d');
-    const goalChart = new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-        labels: ['Current Users', 'Remaining to Goal'],
-        datasets: [{
-          data: [0, TARGET_GOAL],
-          backgroundColor: ['#38bdf8', '#334155'],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom', labels: { color: '#f8fafc' } } }
-      }
-    });
+    // Milestones: change thresholds / items as you like
+    const MILESTONES = [
+      { icon: '🔥', name: 'Fire',   at: Math.round(TARGET_GOAL * 0.25) },
+      { icon: '🛡️', name: 'Shield', at: Math.round(TARGET_GOAL * 0.50) },
+      { icon: '⚔️', name: 'Sword',  at: Math.round(TARGET_GOAL * 0.75) },
+      { icon: '⭐', name: 'Star',   at: TARGET_GOAL }
+    ];
 
-    // 3. Fetch count and update UI
-    async function updateTracker() {
+    const $ = (id) => document.getElementById(id);
+    $('goalTarget').innerText = TARGET_GOAL;
+    $('goalStat').innerText = TARGET_GOAL;
+
+    $('items').innerHTML = MILESTONES.map((m, i) => `
+      <div class="item" id="item${i}">
+        <div class="ico">${m.icon}</div>
+        <div class="name">${m.name}</div>
+        <div class="at">${m.at} users</div>
+      </div>`).join('');
+
+    let shown = 0;
+    function countTo(target) {
+      const start = shown, diff = target - start;
+      if (!diff) return;
+      const t0 = performance.now(), dur = 700;
+      (function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        shown = Math.round(start + diff * p);
+        $('userCount').innerText = shown;
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+
+    function pulseHeart() {
+      const h = $('heart');
+      h.classList.remove('pulse');
+      void h.getBoundingClientRect();
+      h.classList.add('pulse');
+    }
+
+    // 2. Fetch count and update UI
+    async function updateTracker(fromRealtime = false) {
       const { data, error } = await supabaseClient.rpc('get_user_count');
 
       if (error) {
         console.error('Error fetching count:', error);
+        $('liveText').innerText = 'Could not load users';
         return;
       }
 
       const currentUsers = data || 0;
-      const progress = Math.min(100, Math.round((currentUsers / TARGET_GOAL) * 100));
+      const ratio = Math.min(1, currentUsers / TARGET_GOAL);
+      const progress = Math.min(100, Math.round(ratio * 100));
       const remaining = Math.max(0, TARGET_GOAL - currentUsers);
 
-      document.getElementById('userCount').innerText = currentUsers;
-      document.getElementById('goalPercent').innerText = `${progress}%`;
-      document.getElementById('progressFill').style.width = `${progress}%`;
+      countTo(currentUsers);
+      $('goalPercent').innerText = `${progress}%`;
+      $('progressFill').style.width = `${progress}%`;
+      $('bar').setAttribute('aria-valuenow', progress);
+      $('remaining').innerText = remaining;
+      $('heartFill').setAttribute('y', 90 - 90 * ratio);
 
-      // Update Chart
-      goalChart.data.datasets[0].data = [currentUsers, remaining];
-      goalChart.update();
+      MILESTONES.forEach((m, i) =>
+        $('item' + i).classList.toggle('unlocked', currentUsers >= m.at));
+
+      if (fromRealtime) pulseHeart();
     }
 
-    // 4. Listen to Realtime inserts
+    // 3. Listen to Realtime inserts
     function subscribeToRealtime() {
       supabaseClient
         .channel('schema-db-changes')
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'profiles' }, () => {
-          updateTracker();
+          updateTracker(true);
         })
-        .subscribe();
+        .subscribe((status) => {
+          const on = status === 'SUBSCRIBED';
+          $('live').classList.toggle('off', !on);
+          $('liveText').innerText = on ? 'Live: updates when someone joins' : 'Reconnecting…';
+        });
     }
 
     // Initial load
