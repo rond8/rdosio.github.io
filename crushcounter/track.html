@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Supabase User Tracker & Goal Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      max-width: 600px;
+      width: 100%;
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: #334155;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .card h3 { margin: 0 0 0.5rem 0; font-size: 0.9rem; color: #94a3b8; }
+    .card .number { font-size: 1.8rem; font-weight: bold; color: #38bdf8; }
+    .progress-bar-bg {
+      background: #334155;
+      height: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+    .progress-bar-fill {
+      background: #38bdf8;
+      height: 100%;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .chart-box { position: relative; width: 100%; height: 250px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>User Growth & Goal Tracker</h2>
+    
+    <div class="card-grid">
+      <div class="card">
+        <h3>Total Users</h3>
+        <div class="number" id="userCount">--</div>
+      </div>
+      <div class="card">
+        <h3>Goal Target</h3>
+        <div class="number" id="goalTarget">--</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.85rem;">
+        <span>Goal Progress</span>
+        <span id="goalPercent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <canvas id="goalChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    // 1. Supabase Initialization (Base URL without /rest/v1/)
+    const SUPABASE_URL = 'https://ifhtaieggnvoaeuecuxd.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_B4IivrzvOfz4Cfv8PigezA_LUqavVsh';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const TARGET_GOAL = 400; // Change to your target user goal
+    document.getElementById('goalTarget').innerText = TARGET_GOAL;
+
+    // 2. Chart setup
+    const ctx = document.getElementById('goalChart').getContext('2d');
+    const goalChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Current Users', 'Remaining to Goal'],
+        datasets: [{
+          data: [0, TARGET_GOAL],
+          backgroundColor: ['#38bdf8', '#334155'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { color: '#f8fafc' } } }
+      }
+    });
+
+    // 3. Fetch count and update UI
+    async function updateTracker() {
+      const { data, error } = await supabaseClient.rpc('get_user_count');
+
+      if (error) {
+        console.error('Error fetching count:', error);
+        return;
+      }
+
+      const currentUsers = data || 0;
+      const progress = Math.min(100, Math.round((currentUsers / TARGET_GOAL) * 100));
+      const remaining = Math.max(0, TARGET_GOAL - currentUsers);
+
+      document.getElementById('userCount').innerText = currentUsers;
+      document.getElementById('goalPercent').innerText = `${progress}%`;
+      document.getElementById('progressFill').style.width = `${progress}%`;
+
+      // Update Chart
+      goalChart.data.datasets[0].data = [currentUsers, remaining];
+      goalChart.update();
+    }
+
+    // 4. Listen to Realtime inserts
+    function subscribeToRealtime() {
+      supabaseClient
+        .channel('schema-db-changes')
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'profiles' }, () => {
+          updateTracker();
+        })
+        .subscribe();
+    }
+
+    // Initial load
+    updateTracker();
+    subscribeToRealtime();
+  </script>
+</body>
+</html>
