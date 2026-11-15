@@ -93,6 +93,16 @@ input::placeholder{color:var(--muted)}
 .sheet .later{margin-top:.6rem;background:none;border:0;color:var(--muted);font-weight:700;font-size:.85rem;padding:.4rem}
 .sheet .x{position:absolute;top:.6rem;right:.6rem;width:2rem;height:2rem;border-radius:50%;border:0;background:var(--panel2);color:var(--muted)}
 @media(min-width:520px){.ov{align-items:center}}
+.ad{background:var(--panel);border:1px dashed var(--line);border-radius:18px;padding:.8rem 1rem 1rem;margin-bottom:.9rem}
+.ad .adlabel{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 .45rem;margin-bottom:.6rem}
+.ad .sp{display:flex;gap:.8rem;align-items:center;text-decoration:none;color:inherit}
+.ad .sp img{width:4.2rem;height:4.2rem;border-radius:12px;object-fit:cover;flex:none;background:var(--panel2)}
+.ad .sp b{display:block;font-size:.92rem}
+.ad .sp span{display:block;color:var(--muted);font-size:.82rem}
+.ad .sp em{display:inline-block;margin-top:.35rem;font-style:normal;font-weight:800;font-size:.75rem;color:#1a0b2e;background:var(--accent);border-radius:8px;padding:.15rem .7rem}
+.ad .ph{width:4.2rem;height:4.2rem;border-radius:12px;background:linear-gradient(135deg,var(--accent-d),var(--heart));display:grid;place-items:center;font-size:1.8rem;flex:none}
+.ad .netslot{min-height:90px;overflow:hidden}
+.ad .netslot img,.ad .netslot iframe{max-width:100%}
 @media(max-width:380px){.body,.music,.tags,.actions,.photo,.repostnote{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -118,6 +128,18 @@ input::placeholder{color:var(--muted)}
   <div id="feed"></div>
   <button class="more" id="more" hidden>Load more</button>
 </main>
+<!--
+  AD NETWORK CODE (Adsterra, Media.net, etc.)
+  Paste each ad unit's code between a pair of template tags. Add more templates for more slots.
+  Use a separate ad unit (its own code) for each template.
+-->
+<template class="ad-snippet">
+  <!-- paste ad code for slot 1 here -->
+</template>
+<template class="ad-snippet">
+  <!-- paste ad code for slot 2 here -->
+</template>
+
 <div class="ov" id="ov" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ovT" aria-describedby="ovP">
     <button class="x" id="ovX" aria-label="Close">✕</button>
@@ -260,6 +282,53 @@ function card(w){
   return c;
 }
 
+/* ===== Sponsored posts =====
+   A Sponsored card appears after every AD_EVERY whispers.
+   What it shows, in this order:
+   1) SPONSORS: your own direct sponsors, rotated one per slot.
+   2) Ad-network code: paste each snippet inside its own <template class="ad-snippet"> near the bottom of this file. One snippet per slot, in order.
+   3) Otherwise the placeholder below, which invites advertisers to email you. */
+const AD_EVERY = 5;
+const CONTACT_EMAIL = 'rondosio8@gmail.com';
+const SPONSORS = [
+  // { name:'Your Sponsor', text:'One short line about them.', cta:'Visit', url:'https://example.com', image:'https://example.com/logo.png' }
+];
+const NETWORK_ADS = [...document.querySelectorAll('template.ad-snippet')]
+  .map(t=>t.innerHTML.replace(/<!--[\s\S]*?-->/g,'').trim()).filter(Boolean);
+let netIdx = 0;
+let shown = 0, sponsorIdx = 0;
+
+function runScripts(box){
+  box.querySelectorAll('script').forEach(old=>{
+    const n=document.createElement('script');
+    [...old.attributes].forEach(a=>n.setAttribute(a.name,a.value));
+    n.text=old.textContent;old.replaceWith(n);
+  });
+}
+function adCard(){
+  const box = el('aside','ad');box.setAttribute('aria-label','Sponsored');
+  const lab = el('span','adlabel');lab.textContent='Sponsored';box.appendChild(lab);
+  if(SPONSORS.length){
+    const sp=SPONSORS[sponsorIdx++%SPONSORS.length];
+    const a=el('a','sp');a.href=sp.url;a.target='_blank';a.rel='sponsored noopener';
+    if(sp.image){const i=el('img');i.src=sp.image;i.alt='';i.loading='lazy';a.appendChild(i)}
+    const t=el('div');const b=el('b');b.textContent=sp.name;const d=el('span');d.textContent=sp.text;
+    t.append(b,d);if(sp.cta){const c=el('em');c.textContent=sp.cta;t.appendChild(c)}
+    a.appendChild(t);box.appendChild(a);return box;
+  }
+  if(netIdx<NETWORK_ADS.length){
+    const slot=el('div','netslot');slot.innerHTML=NETWORK_ADS[netIdx++];box.appendChild(slot);runScripts(slot);return box;
+  }
+  const a=el('a','sp');
+  a.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Advertise on Crush Counter Whispers');
+  const ph=el('div','ph','📣');
+  const t=el('div');const b=el('b');b.textContent='Your ad could be here';
+  const d=el('span');d.textContent='Reach the Crush Counter community with a sponsored post.';
+  const c=el('em');c.textContent='Advertise with us';
+  t.append(b,d,c);a.append(ph,t);box.appendChild(a);return box;
+}
+function addAd(feed){feed.appendChild(adCard())}
+
 /* Download overlay */
 const COPY={
   like:['Like it in the app','Show some love for this whisper.'],
@@ -296,14 +365,14 @@ function showError(e){
 async function load(reset){
   if(busy&&!reset)return;
   const my=++token;busy=true;
-  if(reset){offset=0;hasMore=true;const f=$('feed');f.replaceChildren(el('div','skel'),el('div','skel'),el('div','skel'));$('more').hidden=true}
+  if(reset){offset=0;shown=0;netIdx=0;sponsorIdx=0;hasMore=true;const f=$('feed');f.replaceChildren(el('div','skel'),el('div','skel'),el('div','skel'));$('more').hidden=true}
   else $('more').textContent='Loading…';
   try{
     const rows=await fetchFeed(offset);
     if(my!==token)return;
     const f=$('feed');if(reset)f.replaceChildren();
     if(reset&&!rows.length){f.appendChild(el('div','msg',(search||tag)?'No whispers found. Try another topic or search.':'The wall is quiet.'))}
-    rows.forEach(w=>f.appendChild(card(w)));
+    rows.forEach(w=>{f.appendChild(card(w));shown++;if(shown%AD_EVERY===0)addAd(f)});
     offset+=rows.length;hasMore=rows.length===PAGE;
   }catch(e){if(my===token){console.error(e);if(reset||!$('feed').children.length)showError(e);else hasMore=false}}
   finally{if(my===token){busy=false;$('more').textContent='Load more';$('more').hidden=!hasMore}}
