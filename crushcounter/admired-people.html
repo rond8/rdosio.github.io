@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crush Counter · Admired People</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --night: #1b0a2e; --night-2: #2a1145; --card: #34175a;
+      --pink: #ff4d8d; --pink-soft: #ff9ec0; --flame: #ff9f43; --star: #ffd23f;
+      --text: #fff5fa; --muted: #c9a9e6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 1.5rem 1rem 3rem;
+      display: flex; justify-content: center;
+      font-family: "Nunito", system-ui, sans-serif; color: var(--text);
+      background: radial-gradient(60% 40% at 50% 0%, rgba(255,77,141,.28), transparent 70%), var(--night);
+    }
+    .wrap { width: 100%; max-width: 480px; }
+    header { text-align: center; margin-bottom: 1.25rem; }
+    h1 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 2rem; margin: 0; line-height: 1.1; }
+    header p { margin: .25rem 0 0; color: var(--muted); font-weight: 600; }
+
+    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
+    .stat { background: var(--night-2); border-radius: 16px; padding: .8rem 1rem; }
+    .stat .k { color: var(--muted); font-size: .8rem; font-weight: 600; }
+    .stat .v { font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.6rem; color: var(--star); }
+
+    .tools { display: flex; gap: .5rem; margin-bottom: 1rem; }
+    .tools input {
+      flex: 1; min-width: 0; padding: .7rem 1rem; border-radius: 999px;
+      border: 2px solid var(--card); background: var(--night-2); color: var(--text);
+      font: 700 .95rem "Nunito", sans-serif;
+    }
+    .tools input::placeholder { color: var(--muted); }
+    .tools input:focus, .tools select:focus { outline: 2px solid var(--pink); outline-offset: 2px; }
+    .tools select {
+      padding: .7rem .9rem; border-radius: 999px; border: 2px solid var(--card);
+      background: var(--night-2); color: var(--text); font: 700 .9rem "Nunito", sans-serif;
+    }
+
+    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+    li {
+      display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; gap: .75rem;
+      background: var(--card); border-radius: 18px; padding: .7rem .9rem;
+      border: 2px solid transparent;
+    }
+    li.top { border-color: var(--pink); background: linear-gradient(160deg, #4a1f78, var(--card)); }
+    .rank { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--muted); text-align: center; }
+    li.top .rank { color: var(--star); }
+    .who { min-width: 0; }
+    .name { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .when { font-size: .75rem; color: var(--muted); font-weight: 600; }
+    .badge {
+      display: inline-block; margin-left: .35rem; padding: 0 .45rem; border-radius: 999px;
+      background: var(--flame); color: var(--night); font-size: .68rem; font-weight: 800; vertical-align: middle;
+    }
+    .count { text-align: right; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--pink-soft); }
+    .count small { display: block; font-family: "Nunito", sans-serif; font-weight: 600; font-size: .68rem; color: var(--muted); margin-top: -.3rem; }
+    li.top .count { color: var(--pink); }
+
+    .msg { text-align: center; color: var(--muted); font-weight: 600; padding: 2rem 1rem; }
+    .msg.error { color: var(--pink-soft); }
+    .msg code { background: var(--night-2); padding: .1rem .4rem; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Admired People</h1>
+      <p>Everyone who has at least one admirer</p>
+    </header>
+
+    <section class="summary">
+      <div class="stat"><div class="k">People admired</div><div class="v" id="people">--</div></div>
+      <div class="stat"><div class="k">Total crushes sent</div><div class="v" id="total">--</div></div>
+    </section>
+
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search username" aria-label="Search username" autocomplete="off">
+      <select id="sort" aria-label="Sort by">
+        <option value="admirers">Most admirers</option>
+        <option value="recent">Most recent</option>
+        <option value="name">A to Z</option>
+      </select>
+    </div>
+
+    <ol id="list"></ol>
+    <div class="msg" id="status">Loading…</div>
+  </main>
+
+  <script>
+    /*
+      REQUIRED: run this once in the Supabase SQL editor.
+      It returns only usernames and admirer counts, never who sent the crush.
+
+      create or replace function get_admired_people()
+      returns table (username text, admirers bigint, last_at timestamptz, has_priority boolean)
+      language sql security definer set search_path = public as $$
+        select lower(target_username),
+               count(distinct sender_id),
+               max(created_at),
+               coalesce(bool_or(priority_until > now()), false)
+        from crushes
+        where target_username is not null
+        group by lower(target_username)
+        order by 2 desc, 3 desc;
+      $$;
+      grant execute on function get_admired_people() to anon, authenticated;
+    */
+    const SUPABASE_URL = 'https://ifhtaieggnvoaeuecuxd.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_B4IivrzvOfz4Cfv8PigezA_LUqavVsh';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const $ = (id) => document.getElementById(id);
+    let rows = [];
+
+    function ago(iso) {
+      const s = Math.max(1, (Date.now() - new Date(iso)) / 1000);
+      const steps = [[60, 'sec'], [60, 'min'], [24, 'hour'], [30, 'day'], [12, 'month'], [Infinity, 'year']];
+      let v = s;
+      for (const [div, unit] of steps) {
+        if (v < div) { const n = Math.floor(v); return `${n} ${unit}${n === 1 ? '' : 's'} ago`; }
+        v /= div;
+      }
+    }
+
+    function render() {
+      const q = $('search').value.trim().toLowerCase();
+      const sort = $('sort').value;
+      const list = rows.filter(r => r.username.includes(q));
+      list.sort((a, b) =>
+        sort === 'name' ? a.username.localeCompare(b.username)
+        : sort === 'recent' ? new Date(b.last_at) - new Date(a.last_at)
+        : (b.admirers - a.admirers) || (new Date(b.last_at) - new Date(a.last_at)));
+
+      const ol = $('list');
+      ol.replaceChildren();
+      list.forEach((r, i) => {
+        const li = document.createElement('li');
+        const topSpot = sort === 'admirers' && !q && i < 3 && r.admirers > 1;
+        if (topSpot) li.className = 'top';
+
+        const rank = document.createElement('div');
+        rank.className = 'rank';
+        rank.textContent = i + 1;
+
+        const who = document.createElement('div');
+        who.className = 'who';
+        const name = document.createElement('div');
+        name.className = 'name';
+        name.textContent = '@' + r.username;
+        if (r.has_priority) {
+          const b = document.createElement('span');
+          b.className = 'badge';
+          b.textContent = 'Priority';
+          name.appendChild(b);
+        }
+        const when = document.createElement('div');
+        when.className = 'when';
+        when.textContent = 'Latest crush ' + ago(r.last_at);
+        who.append(name, when);
+
+        const count = document.createElement('div');
+        count.className = 'count';
+        count.textContent = r.admirers;
+        const small = document.createElement('small');
+        small.textContent = r.admirers === 1 ? 'admirer' : 'admirers';
+        count.appendChild(small);
+
+        li.append(rank, who, count);
+        ol.appendChild(li);
+      });
+
+      const status = $('status');
+      status.className = 'msg';
+      status.textContent = list.length ? '' : (rows.length ? 'No usernames match your search.' : 'No one has an admirer yet.');
+      status.style.display = list.length ? 'none' : 'block';
+    }
+
+    async function load() {
+      const { data, error } = await supabaseClient.rpc('get_admired_people');
+      if (error) {
+        console.error(error);
+        const s = $('status');
+        s.className = 'msg error';
+        s.style.display = 'block';
+        s.textContent = 'Could not load the list. Make sure the get_admired_people function exists in Supabase (SQL is at the top of this file\u2019s script).';
+        return;
+      }
+      rows = (data || []).map(r => ({ ...r, admirers: Number(r.admirers) }));
+      $('people').textContent = rows.length;
+      $('total').textContent = rows.reduce((n, r) => n + r.admirers, 0);
+      render();
+    }
+
+    $('search').addEventListener('input', render);
+    $('sort').addEventListener('change', render);
+
+    load();
+    // Refresh when a new crush is sent (needs Realtime enabled on the crushes table)
+    supabaseClient.channel('crushes-changes')
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'crushes' }, load)
+      .subscribe();
+  </script>
+</body>
+</html>
