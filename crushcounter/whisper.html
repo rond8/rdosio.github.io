@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crush Counter · Whispers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#120a1c;--panel:#1e1230;--panel2:#271840;--line:#3a2a58;
+  --accent:#b983ff;--accent-d:#8b5cf6;--text:#f3ecff;--muted:#a592c4;--heart:#ff5c8a;--ok:#4ade80;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:500;color:var(--text);line-height:1.5;
+  background:radial-gradient(60% 40% at 15% 0%,rgba(139,92,246,.22),transparent 70%),radial-gradient(50% 40% at 100% 20%,rgba(255,92,138,.12),transparent 70%),var(--bg)}
+.wrap{max-width:480px;margin:0 auto;padding:1rem 1rem 4rem}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.hero{border:1.5px solid var(--text);border-radius:22px;padding:1.1rem 1.2rem 1.2rem;background:rgba(18,10,28,.6)}
+.hero .row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.pill{display:inline-flex;align-items:center;gap:.4rem;border:1.5px solid var(--text);border-radius:999px;padding:.1rem .7rem;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-family:"Fraunces",serif;font-style:italic;font-weight:600;font-size:3rem;line-height:1.05;margin:.6rem 0 .3rem}
+.hero p{margin:0;color:var(--muted);font-size:.9rem;max-width:22em}
+
+.getapp{margin-top:.9rem;display:flex;align-items:center;gap:.7rem;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:.7rem;text-decoration:none;color:inherit}
+.avatar{width:2.4rem;height:2.4rem;border-radius:50%;border:1.5px solid var(--text);display:grid;place-items:center;color:var(--accent);font-weight:800;flex:none;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.getapp .t{flex:1;min-width:0}.getapp b{display:block;font-size:.9rem}.getapp small{color:var(--muted);font-size:.72rem}
+.btn{background:var(--accent);color:#1a0b2e;border:0;border-radius:10px;padding:.5rem 1rem;font-weight:800;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+
+.search{position:relative;margin-top:.9rem}
+.search svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;background:#150c24;border:1px solid var(--line);border-radius:14px;color:var(--text);font:inherit;padding:.7rem .9rem .7rem 2.5rem}
+input::placeholder{color:var(--muted)}
+.chips{display:flex;gap:.5rem;margin-top:.8rem;overflow-x:auto;padding-bottom:.2rem;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--text);background:transparent;border-radius:999px;padding:.18rem .8rem;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#1a0b2e}
+
+.latest{display:flex;justify-content:space-between;align-items:center;margin:1.2rem .2rem .6rem;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.live{background:none;border:0;color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:.35rem;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+.card{--c:var(--accent);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:18px;padding:1rem 1rem .5rem;margin-bottom:.9rem}
+.repostnote{font-size:.7rem;font-weight:800;color:var(--muted);margin:0 0 .5rem 3.1rem}
+.head{display:flex;gap:.7rem;align-items:flex-start}
+.head .who{flex:1;min-width:0}
+.name{font-weight:800;font-size:.9rem}
+.meta{font-size:.72rem;color:var(--muted);font-weight:500}
+.meta i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin:0 .3rem 1px .4rem}
+.body{margin:.55rem 0 .2rem 3.1rem;font-size:.93rem;word-wrap:break-word;overflow-wrap:anywhere}
+.body p{margin:0 0 .35rem;white-space:pre-wrap}
+.body img{max-width:100%;border-radius:12px;display:block;margin:.4rem 0}
+.body a.tg,.body .mn{color:var(--accent);font-weight:700;text-decoration:none;cursor:pointer}
+.photo{margin:.7rem 0 0 3.1rem}
+.photo img{width:100%;max-height:420px;object-fit:contain;background:rgba(0,0,0,.25);border-radius:14px;display:block}
+.music{margin:.7rem 0 0 3.1rem;border:1.5px solid var(--text);border-radius:14px;padding:.5rem .7rem;display:flex;align-items:center;gap:.7rem}
+.music .art{width:2.6rem;height:2.6rem;border-radius:50%;background:linear-gradient(135deg,var(--accent-d),var(--heart));display:grid;place-items:center;flex:none;overflow:hidden}
+.music .art img{width:100%;height:100%;object-fit:cover}
+.music .info{flex:1;min-width:0}
+.music b{display:block;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music small{font-size:.65rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.music .play{width:2.3rem;height:2.3rem;border-radius:50%;border:0;background:var(--accent-d);display:grid;place-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0 .6rem 3.1rem}
+.tag{border:1.5px solid var(--text);background:transparent;border-radius:8px;padding:.05rem .55rem;font-size:.66rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.actions{display:flex;align-items:center;gap:1.1rem;border-top:1px solid var(--text);margin:.4rem 0 0 3.1rem;padding:.55rem 0}
+.act{display:inline-flex;align-items:center;gap:.4rem;background:none;border:0;color:var(--muted);font-size:.78rem;font-weight:700;padding:.1rem 0}
+.act.liked{color:var(--heart)}.act.liked svg{fill:var(--heart);stroke:var(--heart)}
+.act.on{color:var(--accent)}
+
+.thread{display:none;margin:.2rem 0 .6rem 3.1rem;padding-left:.9rem;border-left:2px solid var(--line)}
+.thread.show{display:block}
+.rep{padding:.5rem 0}
+.rep .rhead{display:flex;gap:.5rem;align-items:center}
+.rep .avatar{width:1.7rem;height:1.7rem;font-size:.7rem}
+.rep .name{font-size:.82rem}
+.rep .rbody{margin:.2rem 0 0;font-size:.88rem;overflow-wrap:anywhere}
+.rep .rbody p{margin:0 0 .3rem;white-space:pre-wrap}
+.rep .rbody img{max-width:100%;border-radius:10px;display:block;margin:.3rem 0}
+.rep .rbody a.tg,.rep .rbody .mn{color:var(--accent);font-weight:700;text-decoration:none;cursor:pointer}
+.rep .rfoot{display:flex;gap:1rem;font-size:.72rem;color:var(--muted);font-weight:700;margin-top:.15rem}
+.rep .rfoot button{background:none;border:0;color:var(--accent);font-weight:800;font-size:.72rem;padding:0}
+.rep .nested{margin-left:.6rem;padding-left:.7rem;border-left:2px solid var(--line)}
+.more{display:block;margin:1rem auto 0;border:2px solid var(--accent);background:none;border-radius:999px;padding:.6rem 1.4rem;font-weight:800;font-size:.85rem}
+.more:hover{background:var(--accent);color:#1a0b2e}
+.msg{text-align:center;color:var(--muted);padding:2rem 1rem}
+.msg.err{color:var(--heart)}
+.msg code{display:block;margin-top:.7rem;background:var(--panel);border-radius:10px;padding:.6rem;font-size:.72rem;text-align:left;color:var(--text);overflow-x:auto;white-space:pre}
+.skel{height:110px;border-radius:18px;background:var(--panel);margin-bottom:.9rem;animation:pulse 1.4s infinite}
+@media(max-width:380px){.body,.music,.tags,.actions,.thread,.photo,.repostnote{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="row"><span class="pill">Anonymous confessions</span><span class="pill" style="border-color:transparent;color:var(--muted)">Live feed</span></div>
+    <h1>Whispers</h1>
+    <p>Secrets, crushes and confessions, shared without a name. Tap a topic to follow the conversation.</p>
+  </header>
+
+  <a class="getapp" href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter">
+    <div class="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+    <div class="t"><b>What’s your secret?</b><small>Post anonymously in the Crush Counter app.</small></div>
+    <span class="btn">Get app</span>
+  </a>
+
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search secrets or topics…" aria-label="Search whispers"></div>
+  <div class="chips" id="chips"></div>
+
+  <div class="latest"><span>Latest whispers</span><button class="live" id="refresh" aria-label="Refresh feed"><i></i>Live · Refresh</button></div>
+  <div id="feed"></div>
+  <button class="more" id="more" hidden>Load more</button>
+</main>
+
+<script>
+/*
+  Uses the RPC functions your app already has: get_whisper_feed and get_whispers_v4.
+  If the feed shows a permission error, let the public (anon) role call them. In the
+  Supabase SQL editor, run these. Adjust the argument types if your functions differ:
+
+    grant execute on function get_whisper_feed(text, text, integer, integer) to anon;
+    grant execute on function get_whispers_v4(text, text, uuid) to anon;
+*/
+const SUPABASE_URL = 'https://ifhtaieggnvoaeuecuxd.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_B4IivrzvOfz4Cfv8PigezA_LUqavVsh';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const TOPICS = ['secret','crush','rant','joke','confession','advice'];
+const PAGE = 10;
+const $ = id => document.getElementById(id);
+let tag = '', search = '', offset = 0, hasMore = true, busy = false, token = 0, playing = null;
+
+const ICON = {
+  user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 3 12 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.5C21 12 19 15.5 12 21z"/></svg>',
+  comment:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  repost:'<svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
+  play:'<svg viewBox="0 0 24 24" style="fill:#fff;stroke:#fff"><path d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" style="fill:#fff;stroke:#fff"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  note:'<svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>'
+};
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+function ago(iso){
+  const s=Math.max(1,(Date.now()-new Date(iso))/1000);
+  const st=[[60,'sec'],[60,'min'],[24,'hour'],[30,'day'],[12,'month'],[Infinity,'year']];let v=s;
+  for(const [d,u] of st){if(v<d){const n=Math.floor(v);return n+' '+u+(n===1?'':'s')+' ago'}v/=d}
+}
+
+/* Body text: hashtags, @mentions, and image/GIF links. Built with DOM nodes, never innerHTML. */
+function rich(text, wrap){
+  const box=el('div');
+  String(text||'').split('\n').forEach(line=>{
+    const t=line.trim();
+    if(/^https?:\/\/\S+$/.test(t)&&(/\.(gif|webp|png|jpe?g)(\?|$)/i.test(t)||/giphy\.com/i.test(t))){
+      const im=el('img');im.src=t;im.alt='GIF';im.loading='lazy';box.appendChild(im);return;
+    }
+    const p=el('p');
+    line.split(/(#[\p{L}\p{N}_]+|@[\w.]+)/u).forEach(part=>{
+      if(!part)return;
+      if(part[0]==='#'){const a=el('a','tg');a.textContent=part;a.tabIndex=0;a.role='button';
+        const go=()=>{setTag(part.slice(1).toLowerCase());scrollTo({top:0,behavior:'smooth'})};
+        a.onclick=go;a.onkeydown=e=>{if(e.key==='Enter')go()};p.appendChild(a)}
+      else if(part[0]==='@'){const s=el('span','mn');s.textContent=part;p.appendChild(s)}
+      else p.appendChild(document.createTextNode(part));
+    });
+    if(p.childNodes.length)box.appendChild(p);
+  });
+  return box;
+}
+function avatar(w,cls){
+  const a=el('div','avatar'+(cls?' '+cls:''));
+  if(w.is_anonymous)a.innerHTML=ICON.user;
+  else if(w.author_avatar_url){const i=el('img');i.src=w.author_avatar_url;i.alt='';a.appendChild(i)}
+  else a.textContent=(w.author_username||'?')[0].toUpperCase();
+  return a;
+}
+const nameOf=w=>w.is_anonymous?'Stranger':'@'+w.author_username;
+const cnt=(w,...k)=>{for(const x of k)if(w[x]!=null)return Number(w[x]);return undefined};
+
+/* Data */
+async function fetchFeed(off){
+  let r=await db.rpc('get_whisper_feed',{p_search:search,p_tag:tag,p_limit:PAGE,p_offset:off});
+  if(r.error&&(r.error.code==='PGRST202'||/get_whisper_feed/i.test(r.error.message||''))){
+    const l=await db.rpc('get_whispers_v4',{p_search:search,p_tag:tag,p_parent_id:null});
+    if(l.error)throw l.error;return (l.data||[]).slice(off,off+PAGE);
+  }
+  if(r.error)throw r.error;return r.data||[];
+}
+async function fetchReplies(id){
+  const r=await db.rpc('get_whispers_v4',{p_search:'',p_tag:'',p_parent_id:id});
+  if(r.error)throw r.error;
+  return (r.data||[]).slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+}
+
+/* Music */
+function toggleMusic(m,btn){
+  if(!m.previewUrl)return;
+  if(playing){playing.audio.pause();playing.btn.innerHTML=ICON.play;const same=playing.btn===btn;playing=null;if(same)return}
+  const audio=new Audio(m.previewUrl);audio.currentTime=(m.startMs||0)/1000;audio.play().catch(()=>{});
+  btn.innerHTML=ICON.pause;playing={audio,btn};
+  const stop=()=>{audio.pause();btn.innerHTML=ICON.play;if(playing&&playing.audio===audio)playing=null};
+  audio.onended=stop;setTimeout(stop,30000);
+}
+
+/* Replies thread */
+async function fillThread(box,id,depth){
+  box.replaceChildren(el('div','msg','Loading replies…'));
+  try{
+    const list=await fetchReplies(id);
+    box.replaceChildren();
+    if(!list.length){box.appendChild(el('div','msg','No replies yet.'));return}
+    list.forEach(r=>box.appendChild(reply(r,depth)));
+  }catch(e){box.replaceChildren(el('div','msg err','Could not load replies.'))}
+}
+function reply(r,depth){
+  const x=el('div','rep');
+  const h=el('div','rhead');h.appendChild(avatar(r));
+  const n=el('div','name');n.textContent=nameOf(r);
+  const m=el('span','meta');m.textContent=' · '+ago(r.created_at);n.appendChild(m);h.appendChild(n);
+  x.appendChild(h);
+  const b=el('div','rbody');b.appendChild(rich(r.body));x.appendChild(b);
+  const f=el('div','rfoot');
+  const likes=cnt(r,'like_count');if(likes!==undefined)f.appendChild(el('span','','♥ '+likes));
+  const sub=cnt(r,'comment_count','reply_count','replies_count');
+  if(depth<2&&(sub===undefined||sub>0)){
+    const nb=el('button','');nb.textContent=sub?'Replies ('+sub+')':'Replies';
+    const nest=el('div','nested');nest.hidden=true;let loaded=false;
+    nb.onclick=()=>{nest.hidden=!nest.hidden;if(!nest.hidden&&!loaded){loaded=true;fillThread(nest,r.id,depth+1)}};
+    f.appendChild(nb);x.appendChild(f);x.appendChild(nest);
+  }else x.appendChild(f);
+  return x;
+}
+
+/* Cards */
+function card(w){
+  const c=el('article','card');if(w.color)c.style.setProperty('--c',w.color);
+  if(w.is_repost)c.appendChild(el('p','repostnote','↻ Reposted'));
+  const head=el('div','head');head.appendChild(avatar(w));
+  const who=el('div','who');
+  const n=el('div','name');n.textContent=nameOf(w);
+  const m=el('div','meta');m.append(ago(w.created_at));m.appendChild(el('i'));m.append(w.is_anonymous?'Anonymous':'Public');
+  who.append(n,m);head.appendChild(who);c.appendChild(head);
+
+  const body=el('div','body');body.appendChild(rich(w.body));c.appendChild(body);
+
+  if(w.image_path){
+    const p=el('div','photo');const i=el('img');
+    i.src=SUPABASE_URL+'/storage/v1/object/public/whisper-photos/'+w.image_path;i.alt='Photo attached to whisper';i.loading='lazy';
+    p.appendChild(i);c.appendChild(p);
+  }
+  const mu=w.attached_music||w.attachedMusic;
+  if(mu&&mu.title){
+    const d=el('div','music');const art=el('div','art');
+    const au=mu.artworkUrl||mu.artwork;
+    if(au){const i=el('img');i.src=au;i.alt='';art.appendChild(i)}else art.innerHTML=ICON.note;
+    const info=el('div','info');const b=el('b');b.textContent=mu.title+' · '+(mu.artist||'');
+    const s=el('small');s.textContent='iTunes preview · 30s';info.append(b,s);
+    d.append(art,info);
+    if(mu.previewUrl){const pl=el('button','play',ICON.play);pl.setAttribute('aria-label','Play preview');pl.onclick=()=>toggleMusic(mu,pl);d.appendChild(pl)}
+    c.appendChild(d);
+  }
+  if(Array.isArray(w.tags)&&w.tags.length){
+    const t=el('div','tags');
+    w.tags.forEach(x=>{const b=el('button','tag');b.textContent='#'+x;b.onclick=()=>{setTag(String(x).toLowerCase());scrollTo({top:0,behavior:'smooth'})};t.appendChild(b)});
+    c.appendChild(t);
+  }
+  const a=el('div','actions');
+  a.appendChild(el('span','act'+(w.liked_by_me?' liked':''),ICON.heart+'<span>'+(cnt(w,'like_count')||0)+'</span>'));
+  const subN=cnt(w,'comment_count','reply_count','replies_count');
+  const com=el('button','act',ICON.comment+'<span>'+(subN===undefined?'Replies':subN)+'</span>');com.setAttribute('aria-label','Show replies');
+  a.appendChild(com);
+  a.appendChild(el('span','act'+(w.reposted_by_me?' on':''),ICON.repost+'<span>'+(cnt(w,'repost_count')||0)+'</span>'));
+  c.appendChild(a);
+  const th=el('div','thread');let loaded=false;
+  com.onclick=()=>{th.classList.toggle('show');com.classList.toggle('on',th.classList.contains('show'));
+    if(!loaded){loaded=true;fillThread(th,w.id,1)}};
+  c.appendChild(th);
+  return c;
+}
+
+/* Feed */
+function showError(e){
+  const f=$('feed');f.replaceChildren();
+  const d=el('div','msg err');
+  const perm=/permission|denied|JWT|401|403/i.test((e&&e.message)||'');
+  d.textContent=perm?'The public feed is not allowed to read whispers yet. Run these in the Supabase SQL editor, then refresh:':'Could not load whispers.';
+  if(perm){const c=el('code');c.textContent='grant execute on function get_whisper_feed(text, text, integer, integer) to anon;\ngrant execute on function get_whispers_v4(text, text, uuid) to anon;';d.appendChild(c)}
+  f.appendChild(d);$('more').hidden=true;
+}
+async function load(reset){
+  if(busy&&!reset)return;
+  const my=++token;busy=true;
+  if(reset){offset=0;hasMore=true;const f=$('feed');f.replaceChildren(el('div','skel'),el('div','skel'),el('div','skel'));$('more').hidden=true}
+  else $('more').textContent='Loading…';
+  try{
+    const rows=await fetchFeed(offset);
+    if(my!==token)return;
+    const f=$('feed');if(reset)f.replaceChildren();
+    if(reset&&!rows.length){f.appendChild(el('div','msg',(search||tag)?'No whispers found. Try another topic or search.':'The wall is quiet.'))}
+    rows.forEach(w=>f.appendChild(card(w)));
+    offset+=rows.length;hasMore=rows.length===PAGE;
+  }catch(e){if(my===token){console.error(e);if(reset||!$('feed').children.length)showError(e);else hasMore=false}}
+  finally{if(my===token){busy=false;$('more').textContent='Load more';$('more').hidden=!hasMore}}
+}
+
+/* Filters */
+function drawChips(){
+  const c=$('chips');c.replaceChildren();
+  ['',...TOPICS].forEach(t=>{
+    const b=el('button','chip');b.textContent=t?'#'+t:'All';b.setAttribute('aria-pressed',tag===t);
+    b.onclick=()=>setTag(tag===t?'':t);c.appendChild(b);
+  });
+  if(tag&&!TOPICS.includes(tag)){const b=el('button','chip');b.textContent='#'+tag+' ✕';b.setAttribute('aria-pressed',true);b.onclick=()=>setTag('');c.appendChild(b)}
+}
+function setTag(t){tag=t;drawChips();load(true)}
+let timer;
+$('q').addEventListener('input',e=>{clearTimeout(timer);timer=setTimeout(()=>{search=e.target.value.trim();load(true)},400)});
+$('more').onclick=()=>load(false);
+$('refresh').onclick=()=>load(true);
+
+drawChips();load(true);
+</script>
+</body>
+</html>
