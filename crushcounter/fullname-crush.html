@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crush Counter · Crush Names</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --night: #1b0a2e; --night-2: #2a1145; --card: #34175a;
+      --pink: #ff4d8d; --pink-soft: #ff9ec0; --flame: #ff9f43; --star: #ffd23f;
+      --text: #fff5fa; --muted: #c9a9e6; --ok: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 1.5rem 1rem 3rem; display: flex; justify-content: center;
+      font-family: "Nunito", system-ui, sans-serif; color: var(--text);
+      background: radial-gradient(60% 40% at 50% 0%, rgba(255,77,141,.28), transparent 70%), var(--night);
+    }
+    .wrap { width: 100%; max-width: 480px; }
+    header { text-align: center; margin-bottom: 1.1rem; }
+    h1 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 2rem; margin: 0; line-height: 1.1; }
+    header p { margin: .25rem 0 0; color: var(--muted); font-weight: 600; }
+    button { font: inherit; cursor: pointer; color: inherit; }
+    :focus-visible { outline: 2px solid var(--star); outline-offset: 2px; border-radius: 8px; }
+
+    .panel { background: var(--night-2); border-radius: 18px; padding: 1rem; margin-bottom: 1rem; }
+    .panel h2 { font-family: "Baloo 2", sans-serif; font-size: 1.15rem; margin: 0 0 .2rem; }
+    .panel p { margin: 0 0 .7rem; color: var(--muted); font-size: .85rem; font-weight: 600; }
+    .btn {
+      background: linear-gradient(90deg, var(--pink), var(--flame)); color: var(--night); border: 0;
+      border-radius: 999px; padding: .65rem 1.3rem; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1rem;
+    }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn.ghost { background: transparent; border: 2px solid var(--card); color: var(--muted); font-size: .85rem; padding: .4rem 1rem; }
+    .signed { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; color: var(--muted); font-size: .8rem; font-weight: 700; }
+
+    .addrow { display: flex; gap: .5rem; }
+    input[type="text"], input[type="search"] {
+      flex: 1; min-width: 0; padding: .7rem 1rem; border-radius: 999px; border: 2px solid var(--card);
+      background: var(--night); color: var(--text); font: 700 .95rem "Nunito", sans-serif;
+    }
+    input::placeholder { color: var(--muted); }
+    input:focus { outline: 2px solid var(--pink); outline-offset: 2px; }
+    .note { margin-top: .6rem; font-size: .8rem; font-weight: 700; min-height: 1.1em; }
+    .note.err { color: var(--pink-soft); } .note.ok { color: var(--ok); }
+
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1rem; }
+    .tab {
+      border: 2px solid var(--pink); background: transparent; border-radius: 999px; padding: .5rem; font-weight: 800; font-size: .9rem;
+    }
+    .tab[aria-selected="true"] { background: var(--pink); color: var(--night); }
+    .search { margin-bottom: .8rem; display: flex; }
+
+    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+    li {
+      display: grid; grid-template-columns: 2.2rem 1fr auto auto; align-items: center; gap: .6rem;
+      background: var(--card); border-radius: 16px; padding: .65rem .9rem; border: 2px solid transparent;
+    }
+    li.top { border-color: var(--pink); background: linear-gradient(160deg, #4a1f78, var(--card)); }
+    li.mine { border-color: var(--star); }
+    .rank { font-family: "Baloo 2", sans-serif; font-weight: 800; color: var(--muted); text-align: center; }
+    li.top .rank { color: var(--star); }
+    .nm { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nm small { display: block; font-size: .7rem; color: var(--muted); font-weight: 600; }
+    .tag { display: inline-block; margin-left: .35rem; padding: 0 .45rem; border-radius: 999px; background: var(--star); color: var(--night); font-size: .66rem; font-weight: 800; vertical-align: middle; }
+    .cnt { text-align: right; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--pink-soft); line-height: 1.1; }
+    .cnt small { display: block; font-family: "Nunito", sans-serif; font-weight: 600; font-size: .64rem; color: var(--muted); }
+    .mini { background: none; border: 0; color: var(--muted); font-size: .75rem; font-weight: 800; padding: .3rem; }
+    .mini:hover { color: var(--pink-soft); }
+    li.own { grid-template-columns: 1fr auto; }
+
+    .msg { text-align: center; color: var(--muted); font-weight: 600; padding: 1.6rem 1rem; }
+    .msg.error { color: var(--pink-soft); }
+    .foot { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 1.4rem; font-weight: 600; }
+
+    dialog { border: 2px solid var(--pink); border-radius: 20px; background: var(--night-2); color: var(--text); padding: 1.2rem; max-width: 340px; width: calc(100% - 2rem); }
+    dialog::backdrop { background: rgba(10,4,20,.7); }
+    dialog h3 { font-family: "Baloo 2", sans-serif; margin: 0 0 .6rem; }
+    dialog label { display: block; padding: .35rem 0; font-weight: 700; font-size: .9rem; }
+    dialog .row { display: flex; gap: .5rem; justify-content: flex-end; margin-top: .8rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Crush Names</h1>
+      <p>Add the full name of your crush. Only you see your list.</p>
+    </header>
+
+    <section class="panel" id="authPanel">
+      <h2 id="authTitle">Sign in to add a name</h2>
+      <p id="authText">Use the same Google account as the Crush Counter app.</p>
+      <button class="btn" id="signIn">Continue with Google</button>
+    </section>
+
+    <section class="panel" id="addPanel" hidden>
+      <div class="signed"><span>Signed in</span><button class="btn ghost" id="signOut">Sign out</button></div>
+      <form class="addrow" id="addForm">
+        <input type="text" id="fullName" placeholder="Crush’s full name" maxlength="80" autocomplete="off" aria-label="Crush’s full name">
+        <button class="btn" id="addBtn" type="submit">Add</button>
+      </form>
+      <div class="note" id="addNote" role="status"></div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabBoard" aria-selected="true">Name board</button>
+      <button class="tab" role="tab" id="tabMine" aria-selected="false">My list</button>
+    </div>
+
+    <div class="search" id="searchBox"><input type="search" id="q" placeholder="Search a name" aria-label="Search a name" autocomplete="off"></div>
+
+    <ol id="list"></ol>
+    <div class="msg" id="status">Loading…</div>
+    <p class="foot">The board shows each name and how many people picked it, never who. Names reported by several people are hidden.</p>
+  </main>
+
+  <dialog id="rep">
+    <h3>Report this name</h3>
+    <label><input type="radio" name="why" value="harassment" checked> Harassment or bullying</label>
+    <label><input type="radio" name="why" value="private person or minor"> Private person or minor</label>
+    <label><input type="radio" name="why" value="fake or spam"> Fake or spam</label>
+    <label><input type="radio" name="why" value="other"> Other</label>
+    <div class="row"><button class="btn ghost" id="repCancel" type="button">Cancel</button><button class="btn" id="repSend" type="button">Report</button></div>
+  </dialog>
+
+  <script>
+    /*
+      REQUIRED: run crush-names.sql once in the Supabase SQL editor.
+      Google sign-in: add THIS page's address (for example https://yoursite.vercel.app/crush-names.html)
+      to Authentication > URL Configuration > Redirect URLs in Supabase, or sign-in will fall back to your Site URL.
+    */
+    const SUPABASE_URL = 'https://ifhtaieggnvoaeuecuxd.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_B4IivrzvOfz4Cfv8PigezA_LUqavVsh';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const $ = (id) => document.getElementById(id);
+    let session = null, tab = 'board', board = [], mine = [], reportTarget = '';
+
+    function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+    const key = (s) => s.trim().replace(/\s+/g, ' ').toLowerCase();
+    function ago(iso) {
+      const s = Math.max(1, (Date.now() - new Date(iso)) / 1000), u = [[60,'sec'],[60,'min'],[24,'hour'],[30,'day'],[12,'month'],[Infinity,'year']];
+      let v = s; for (const [d, n] of u) { if (v < d) { const k = Math.floor(v); return k + ' ' + n + (k === 1 ? '' : 's') + ' ago'; } v /= d; }
+    }
+    function say(text, cls) { const n = $('addNote'); n.textContent = text || ''; n.className = 'note' + (cls ? ' ' + cls : ''); }
+
+    /* ---- auth ---- */
+    $('signIn').onclick = () => db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+    $('signOut').onclick = async () => { await db.auth.signOut(); };
+    function applySession(s) {
+      session = s;
+      $('authPanel').hidden = !!s; $('addPanel').hidden = !s;
+      $('tabMine').hidden = !s;
+      if (!s && tab === 'mine') setTab('board');
+      if (s) loadMine();
+      render();
+    }
+    db.auth.onAuthStateChange((_e, s) => applySession(s));
+    db.auth.getSession().then(({ data }) => applySession(data.session));
+
+    /* ---- data ---- */
+    async function loadBoard() {
+      const { data, error } = await db.rpc('get_crush_name_board');
+      if (error) { console.error(error); fail('Could not load the board. Run crush-names.sql in Supabase first.'); return; }
+      board = (data || []).map(r => ({ ...r, crushes: Number(r.crushes) }));
+      render();
+    }
+    async function loadMine() {
+      const { data, error } = await db.rpc('get_my_crush_names');
+      if (error) { console.error(error); return; }
+      mine = data || []; render();
+    }
+    function fail(msg) { const s = $('status'); s.className = 'msg error'; s.style.display = 'block'; s.textContent = msg; $('list').replaceChildren(); }
+
+    /* ---- add ---- */
+    $('addForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = $('fullName').value.trim().replace(/\s+/g, ' ');
+      if (name.length < 3 || !name.includes(' ')) { say('Enter first and last name.', 'err'); return; }
+      $('addBtn').disabled = true; say('');
+      const { error } = await db.rpc('add_crush_name', { p_full_name: name });
+      $('addBtn').disabled = false;
+      if (error) { say(error.message || 'Could not add that name.', 'err'); return; }
+      $('fullName').value = ''; say('Added to your list.', 'ok');
+      await Promise.all([loadMine(), loadBoard()]);
+    });
+
+    /* ---- tabs ---- */
+    function setTab(t) {
+      tab = t;
+      $('tabBoard').setAttribute('aria-selected', t === 'board');
+      $('tabMine').setAttribute('aria-selected', t === 'mine');
+      $('searchBox').hidden = t === 'mine';
+      render();
+    }
+    $('tabBoard').onclick = () => setTab('board');
+    $('tabMine').onclick = () => setTab('mine');
+    $('q').addEventListener('input', render);
+
+    /* ---- render ---- */
+    function render() {
+      const ol = $('list'); ol.replaceChildren();
+      const s = $('status'); s.className = 'msg';
+      let count = 0;
+      if (tab === 'mine') {
+        mine.forEach((r) => {
+          const li = el('li', 'own');
+          const nm = el('div', 'nm', r.full_name); nm.appendChild(el('small', '', 'Added ' + ago(r.created_at)));
+          const rm = el('button', 'mini', 'Remove'); rm.setAttribute('aria-label', 'Remove ' + r.full_name);
+          rm.onclick = async () => { rm.disabled = true; const { error } = await db.rpc('remove_crush_name', { p_id: r.id }); if (!error) await Promise.all([loadMine(), loadBoard()]); else rm.disabled = false; };
+          li.append(nm, rm); ol.appendChild(li); count++;
+        });
+        s.textContent = count ? '' : 'Your list is empty. Add a name above.';
+      } else {
+        const q = $('q').value.trim().toLowerCase();
+        const myKeys = new Set(mine.map(r => key(r.full_name)));
+        board.filter(r => !q || r.full_name.toLowerCase().includes(q)).forEach((r, i) => {
+          const li = el('li', (i < 3 && !q && r.crushes > 1 ? 'top ' : '') + (myKeys.has(key(r.full_name)) ? 'mine' : ''));
+          const nm = el('div', 'nm', r.full_name);
+          if (myKeys.has(key(r.full_name))) nm.appendChild(el('span', 'tag', 'Yours'));
+          const c = el('div', 'cnt', String(r.crushes)); c.appendChild(el('small', '', r.crushes === 1 ? 'crush' : 'crushes'));
+          li.append(el('div', 'rank', String(i + 1)), nm, c);
+          if (session) { const rp = el('button', 'mini', 'Report'); rp.setAttribute('aria-label', 'Report ' + r.full_name); rp.onclick = () => openReport(r.full_name); li.appendChild(rp); }
+          else li.style.gridTemplateColumns = '2.2rem 1fr auto';
+          ol.appendChild(li); count++;
+        });
+        s.textContent = count ? '' : (board.length ? 'No names match your search.' : 'No names yet. Be the first to add one.');
+      }
+      s.style.display = count ? 'none' : 'block';
+    }
+
+    /* ---- report ---- */
+    const dlg = $('rep');
+    function openReport(name) { reportTarget = name; dlg.showModal(); }
+    $('repCancel').onclick = () => dlg.close();
+    $('repSend').onclick = async () => {
+      const why = (document.querySelector('input[name="why"]:checked') || {}).value || 'other';
+      $('repSend').disabled = true;
+      await db.rpc('report_crush_name', { p_name: reportTarget, p_reason: why });
+      $('repSend').disabled = false; dlg.close(); loadBoard();
+    };
+
+    loadBoard();
+  </script>
+</body>
+</html>
