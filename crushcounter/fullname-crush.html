@@ -39,7 +39,7 @@
     .signed { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; color: var(--muted); font-size: .8rem; font-weight: 700; }
 
     .addrow { display: flex; gap: .5rem; }
-    input[type="text"], input[type="search"] {
+    input[type="text"], input[type="search"], input[type="email"], input[type="password"] {
       flex: 1; min-width: 0; padding: .7rem 1rem; border-radius: 999px; border: 2px solid var(--card);
       background: var(--night); color: var(--text); font: 700 .95rem "Nunito", sans-serif;
     }
@@ -87,6 +87,11 @@
     #bulkRes { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; font-size: .8rem; font-weight: 700; }
     #bulkRes li { display: flex; justify-content: space-between; gap: .6rem; background: var(--night); border-radius: 10px; padding: .35rem .7rem; grid-template-columns: none; border: 0; }
     #bulkRes .ok { color: var(--ok); } #bulkRes .no { color: var(--pink-soft); }
+    .field { margin-bottom: .7rem; }
+    .field label { display: block; font-size: .8rem; font-weight: 800; color: var(--muted); margin: 0 0 .25rem .4rem; }
+    .field input { width: 100%; }
+    .link { background: none; border: 0; color: var(--pink-soft); font-weight: 800; font-size: .8rem; padding: .5rem 0 0; text-decoration: underline; }
+    .authtabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .9rem; }
     dialog { border: 2px solid var(--pink); border-radius: 20px; background: var(--night-2); color: var(--text); padding: 1.2rem; max-width: 340px; width: calc(100% - 2rem); }
     dialog::backdrop { background: rgba(10,4,20,.7); }
     dialog h3 { font-family: "Baloo 2", sans-serif; margin: 0 0 .6rem; }
@@ -102,9 +107,30 @@
     </header>
 
     <section class="panel" id="authPanel">
-      <h2 id="authTitle">Sign in to add a name</h2>
-      <p id="authText">Use the same Google account as the Crush Counter app.</p>
-      <button class="btn" id="signIn">Continue with Google</button>
+      <div class="authtabs" role="tablist">
+        <button class="tab" role="tab" id="authTabIn" aria-selected="true" type="button">Log in</button>
+        <button class="tab" role="tab" id="authTabUp" aria-selected="false" type="button">Sign up</button>
+      </div>
+      <h2 id="authTitle">Log in to add a name</h2>
+      <p id="authText">Use your email and password.</p>
+      <form id="authForm" novalidate>
+        <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="password">Password</label><input type="password" id="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+        <div class="field" id="confirmRow" hidden><label for="password2">Confirm password</label><input type="password" id="password2" autocomplete="new-password"></div>
+        <button class="btn" id="authBtn" type="submit">Log in</button>
+      </form>
+      <button class="link" id="forgot" type="button">Forgot password?</button>
+      <div class="note" id="authNote" role="status"></div>
+    </section>
+
+    <section class="panel" id="recoverPanel" hidden>
+      <h2>Set a new password</h2>
+      <p>Choose a new password for your account.</p>
+      <form id="recoverForm" novalidate>
+        <div class="field"><label for="newpw">New password</label><input type="password" id="newpw" autocomplete="new-password" placeholder="At least 8 characters"></div>
+        <button class="btn" id="recoverBtn" type="submit">Update password</button>
+      </form>
+      <div class="note" id="recoverNote" role="status"></div>
     </section>
 
     <section class="panel" id="addPanel" hidden>
@@ -149,8 +175,9 @@
   <script>
     /*
       REQUIRED: run crush-names.sql once in the Supabase SQL editor.
-      Google sign-in: add THIS page's address (for example https://yoursite.vercel.app/crush-names.html)
-      to Authentication > URL Configuration > Redirect URLs in Supabase, or sign-in will fall back to your Site URL.
+      Email sign-in: in Supabase turn on Authentication > Providers > Email. If "Confirm email" is on, new users
+      get a confirmation email first. Add THIS page's address (for example https://yoursite.vercel.app/crush-names.html)
+      to Authentication > URL Configuration > Redirect URLs so confirmation and password-reset links come back here.
     */
     const SUPABASE_URL = 'https://ifhtaieggnvoaeuecuxd.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_B4IivrzvOfz4Cfv8PigezA_LUqavVsh';
@@ -168,9 +195,9 @@
     function say(text, cls) { const n = $('addNote'); n.textContent = text || ''; n.className = 'note' + (cls ? ' ' + cls : ''); }
 
     /* ---- auth ---- */
-    $('signIn').onclick = () => db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
     $('signOut').onclick = async () => { await db.auth.signOut(); };
     function applySession(s) {
+      if (recovering) return;
       session = s;
       $('authPanel').hidden = !!s; $('addPanel').hidden = !s;
       $('tabMine').hidden = !s;
@@ -182,8 +209,66 @@
       }
       render();
     }
-    db.auth.onAuthStateChange((_e, s) => applySession(s));
+    let recovering = false;
+    db.auth.onAuthStateChange((ev, s) => {
+      if (ev === 'PASSWORD_RECOVERY') { recovering = true; $('recoverPanel').hidden = false; $('authPanel').hidden = true; $('addPanel').hidden = true; return; }
+      if (recovering) return;
+      applySession(s);
+    });
     db.auth.getSession().then(({ data }) => applySession(data.session));
+
+    /* ---- log in / sign up form ---- */
+    let authMode = 'in';
+    function authSay(t, c) { const n = $('authNote'); n.textContent = t || ''; n.className = 'note' + (c ? ' ' + c : ''); }
+    function setAuthMode(m) {
+      authMode = m;
+      const up = m === 'up';
+      $('authTabIn').setAttribute('aria-selected', !up); $('authTabUp').setAttribute('aria-selected', up);
+      $('authTitle').textContent = up ? 'Create an account' : 'Log in to add a name';
+      $('authText').textContent = up ? 'Sign up with your email and a password.' : 'Use your email and password.';
+      $('confirmRow').hidden = !up; $('forgot').hidden = up;
+      $('password').autocomplete = up ? 'new-password' : 'current-password';
+      $('authBtn').textContent = up ? 'Sign up' : 'Log in';
+      authSay('');
+    }
+    $('authTabIn').onclick = () => setAuthMode('in');
+    $('authTabUp').onclick = () => setAuthMode('up');
+
+    $('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = $('email').value.trim(), pw = $('password').value;
+      if (!/^\S+@\S+\.\S+$/.test(email)) { authSay('Enter a valid email.', 'err'); return; }
+      if (pw.length < 8) { authSay('Password must be at least 8 characters.', 'err'); return; }
+      if (authMode === 'up' && pw !== $('password2').value) { authSay('Passwords do not match.', 'err'); return; }
+      $('authBtn').disabled = true; authSay('');
+      const back = location.origin + location.pathname;
+      const r = authMode === 'in'
+        ? await db.auth.signInWithPassword({ email, password: pw })
+        : await db.auth.signUp({ email, password: pw, options: { emailRedirectTo: back } });
+      $('authBtn').disabled = false;
+      if (r.error) { authSay(r.error.message, 'err'); return; }
+      if (authMode === 'up' && !r.data.session) { authSay('Check your email to confirm your account, then log in.', 'ok'); $('password').value = ''; $('password2').value = ''; }
+    });
+
+    $('forgot').onclick = async () => {
+      const email = $('email').value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) { authSay('Type your email above first.', 'err'); return; }
+      const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      if (error) authSay(error.message, 'err'); else authSay('If that email has an account, a reset link is on its way.', 'ok');
+    };
+
+    $('recoverForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pw = $('newpw').value, n = $('recoverNote');
+      if (pw.length < 8) { n.textContent = 'Password must be at least 8 characters.'; n.className = 'note err'; return; }
+      $('recoverBtn').disabled = true;
+      const { error } = await db.auth.updateUser({ password: pw });
+      $('recoverBtn').disabled = false;
+      if (error) { n.textContent = error.message; n.className = 'note err'; return; }
+      recovering = false; $('recoverPanel').hidden = true; $('newpw').value = '';
+      const { data } = await db.auth.getSession(); applySession(data.session);
+    });
+    setAuthMode('in');
 
     /* ---- data ---- */
     async function loadBoard() {
