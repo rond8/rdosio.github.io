@@ -77,6 +77,16 @@
     .msg.error { color: var(--pink-soft); }
     .foot { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 1.4rem; font-weight: 600; }
 
+    textarea {
+      width: 100%; padding: .7rem 1rem; border-radius: 14px; border: 2px solid var(--card); resize: vertical;
+      background: var(--night); color: var(--text); font: 700 .95rem "Nunito", sans-serif; margin-bottom: .6rem;
+    }
+    textarea::placeholder { color: var(--muted); }
+    textarea:focus { outline: 2px solid var(--pink); outline-offset: 2px; }
+    .panel.admin { border: 2px dashed var(--star); }
+    #bulkRes { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; font-size: .8rem; font-weight: 700; }
+    #bulkRes li { display: flex; justify-content: space-between; gap: .6rem; background: var(--night); border-radius: 10px; padding: .35rem .7rem; grid-template-columns: none; border: 0; }
+    #bulkRes .ok { color: var(--ok); } #bulkRes .no { color: var(--pink-soft); }
     dialog { border: 2px solid var(--pink); border-radius: 20px; background: var(--night-2); color: var(--text); padding: 1.2rem; max-width: 340px; width: calc(100% - 2rem); }
     dialog::backdrop { background: rgba(10,4,20,.7); }
     dialog h3 { font-family: "Baloo 2", sans-serif; margin: 0 0 .6rem; }
@@ -104,6 +114,15 @@
         <button class="btn" id="addBtn" type="submit">Add</button>
       </form>
       <div class="note" id="addNote" role="status"></div>
+    </section>
+
+    <section class="panel admin" id="adminPanel" hidden>
+      <h2>Admin: add many names</h2>
+      <p>One full name per line, up to 200 at a time. They are added to your own list.</p>
+      <textarea id="bulk" rows="6" placeholder="Juan Dela Cruz&#10;Maria Santos&#10;Jose Reyes" aria-label="Names, one per line"></textarea>
+      <button class="btn" id="bulkBtn" type="button">Add all</button>
+      <div class="note" id="bulkNote" role="status"></div>
+      <ul id="bulkRes"></ul>
     </section>
 
     <div class="tabs" role="tablist">
@@ -138,7 +157,7 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const $ = (id) => document.getElementById(id);
-    let session = null, tab = 'board', board = [], mine = [], reportTarget = '';
+    let session = null, isAdmin = false, tab = 'board', board = [], mine = [], reportTarget = '';
 
     function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
     const key = (s) => s.trim().replace(/\s+/g, ' ').toLowerCase();
@@ -156,7 +175,11 @@
       $('authPanel').hidden = !!s; $('addPanel').hidden = !s;
       $('tabMine').hidden = !s;
       if (!s && tab === 'mine') setTab('board');
-      if (s) loadMine();
+      isAdmin = false; $('adminPanel').hidden = true;
+      if (s) {
+        loadMine();
+        db.rpc('is_admin').then(({ data }) => { isAdmin = data === true; $('adminPanel').hidden = !isAdmin; });
+      }
       render();
     }
     db.auth.onAuthStateChange((_e, s) => applySession(s));
@@ -188,6 +211,28 @@
       $('fullName').value = ''; say('Added to your list.', 'ok');
       await Promise.all([loadMine(), loadBoard()]);
     });
+
+    /* ---- admin bulk add ---- */
+    $('bulkBtn').onclick = async () => {
+      const seen = new Set();
+      const names = $('bulk').value.split('\n').map(n => n.trim().replace(/\s+/g, ' ')).filter(n => {
+        const k = n.toLowerCase(); if (!n || seen.has(k)) return false; seen.add(k); return true;
+      });
+      const note = $('bulkNote'), res = $('bulkRes');
+      res.replaceChildren();
+      if (!names.length) { note.textContent = 'Type at least one name.'; note.className = 'note err'; return; }
+      if (names.length > 200) { note.textContent = 'Up to 200 names at a time.'; note.className = 'note err'; return; }
+      $('bulkBtn').disabled = true; note.textContent = 'Adding…'; note.className = 'note';
+      const { data, error } = await db.rpc('admin_add_crush_names', { p_names: names });
+      $('bulkBtn').disabled = false;
+      if (error) { note.textContent = error.message || 'Could not add names.'; note.className = 'note err'; return; }
+      const added = data.filter(r => r.status === 'added').length;
+      note.textContent = 'Added ' + added + ', skipped ' + (data.length - added) + '.'; note.className = 'note ok';
+      data.filter(r => r.status !== 'added').forEach(r => {
+        const li = el('li'); li.append(el('span', '', r.full_name || '(blank)'), el('span', 'no', r.status.replace('skipped: ', ''))); res.appendChild(li);
+      });
+      if (added) { $('bulk').value = data.filter(r => r.status !== 'added').map(r => r.full_name).join('\n'); await Promise.all([loadMine(), loadBoard()]); }
+    };
 
     /* ---- tabs ---- */
     function setTab(t) {
