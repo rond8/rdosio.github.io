@@ -67,25 +67,25 @@
   <main class="wrap">
     <header>
       <h1>Check Your Admirers</h1>
-      <p>Type your own full name to see how many admirers you have. Never who.</p>
+      <p>Type your own full name or username to see how many admirers you have. Never who.</p>
     </header>
 
     <section class="panel">
       <form class="addrow" id="checkForm">
-        <input type="text" id="checkName" placeholder="Your full name" maxlength="80" autocomplete="off" aria-label="Your full name">
+        <input type="text" id="checkName" placeholder="Full name or @username" maxlength="80" autocomplete="off" autocapitalize="none" aria-label="Your full name or username">
         <button class="btn" id="checkBtn" type="submit">Reveal</button>
       </form>
       <div class="note" id="checkNote" role="status"></div>
       <div id="reveal"></div>
     </section>
 
-    <p class="foot">You only see an admirer count for the exact full name you type, never who they are. Names are added in the Crush Counter app.</p>
+    <p class="foot">You only see an admirer count for the exact full name or username you type, never who they are. Names are added in the Crush Counter app.</p>
     <p class="views" id="views" hidden></p>
   </main>
 
   <script>
     /*
-      REQUIRED: run the check_crush_name SQL and the page_views SQL once in Supabase (both grant execute to anon).
+      REQUIRED: run the check_crush_name, check_crush_username and page_views SQL once in Supabase (both grant execute to anon).
       Adding names is NOT done on this page, only in the app.
     */
     const SUPABASE_URL = 'https://ifhtaieggnvoaeuecuxd.supabase.co';
@@ -104,7 +104,7 @@
       card.setAttribute('role', 'status');
       card.append(el('div', 'lbl', 'Results for'), el('div', 'who', r.name));
       if (r.crushes === 0) {
-        card.append(el('div', 'big', 'No admirers yet'), el('div', 'fine', 'Nobody has added this exact name. Check your spelling if you expected a result.'));
+        card.append(el('div', 'big', 'No admirers yet'), el('div', 'fine', 'Nobody has added this exact name or username. Check your spelling if you expected a result.'));
       } else {
         card.append(el('div', 'big', String(r.crushes)), el('div', 'sub', r.crushes === 1 ? 'secret admirer' : 'secret admirers'), el('div', 'fine', 'You can never see who.'));
       }
@@ -113,14 +113,21 @@
 
     $('checkForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = norm($('checkName').value);
-      if (name.length < 3 || !name.includes(' ')) { say('Enter your first and last name.', 'err'); return; }
+      const raw = norm($('checkName').value);
+      const isName = raw.includes(' ');
+      const uname = raw.replace(/^@+/, '');
+      if (isName ? raw.length < 3 : !/^[A-Za-z0-9._]{2,40}$/.test(uname)) {
+        say('Enter your full name (first and last) or your username.', 'err'); return;
+      }
       $('checkBtn').disabled = true; say(''); show(null);
-      const { data, error } = await db.rpc('check_crush_name', { p_name: name });
+      const { data, error } = isName
+        ? await db.rpc('check_crush_name', { p_name: raw })
+        : await db.rpc('check_crush_username', { p_username: uname });
       $('checkBtn').disabled = false;
-      if (error) { console.error(error); say('Could not check that name right now. Try again later.', 'err'); return; }
+      if (error) { console.error(error); say('Could not check that right now. Try again later.', 'err'); return; }
       const row = Array.isArray(data) ? data[0] : data;
-      show({ name: (row && row.full_name) || name, crushes: row ? Number(row.crushes) : 0 });
+      const shown = isName ? ((row && row.full_name) || raw) : '@' + ((row && row.username) || uname);
+      show({ name: shown, crushes: row ? Number(row.crushes) : 0 });
     });
     $('checkName').addEventListener('input', () => show(null));
 
