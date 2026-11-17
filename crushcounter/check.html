@@ -59,6 +59,13 @@
     @keyframes pop { from { opacity: 0; transform: scale(.85) translateY(8px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
 
+    .dym { margin-top: .9rem; text-align: center; }
+    .dym span { display: block; color: var(--muted); font-size: .8rem; font-weight: 800; margin-bottom: .4rem; }
+    .chip { margin: .15rem; padding: .4rem .9rem; border-radius: 999px; border: 2px solid var(--pink); background: transparent; font-weight: 800; font-size: .9rem; }
+    .chip:hover { background: var(--pink); color: var(--night); }
+    .dl { margin-top: 1rem; text-align: center; padding: 1.1rem 1rem; border-radius: 18px; background: var(--night-2); border: 2px dashed var(--pink); }
+    .dl p { margin: 0 0 .7rem; color: var(--muted); font-size: .85rem; font-weight: 700; }
+    .dl a.btn { display: inline-block; text-decoration: none; }
     .views { text-align: center; color: var(--pink-soft); font-size: .8rem; font-weight: 800; margin-top: .6rem; }
     .foot { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 1.4rem; font-weight: 600; }
   </style>
@@ -77,6 +84,13 @@
       </form>
       <div class="note" id="checkNote" role="status"></div>
       <div id="reveal"></div>
+      <div class="dym" id="dym" hidden></div>
+    </section>
+
+    <section class="dl">
+      <p>Want to add someone or see who’s on your list? Get the app.</p>
+      <!-- Change this link if you prefer another store (Amazon Appstore, APKPure, etc.) -->
+      <a class="btn" id="dlBtn" href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter" target="_blank" rel="noopener">Download the app</a>
     </section>
 
     <p class="foot">You only see an admirer count for the exact full name or username you type, never who they are. Names are added in the Crush Counter app.</p>
@@ -85,7 +99,7 @@
 
   <script>
     /*
-      REQUIRED: run the check_crush_name, check_crush_username and page_views SQL once in Supabase (both grant execute to anon).
+      REQUIRED: run the check_crush_name, check_crush_username, suggest_usernames and page_views SQL once in Supabase (both grant execute to anon).
       Adding names is NOT done on this page, only in the app.
     */
     const SUPABASE_URL = 'https://ifhtaieggnvoaeuecuxd.supabase.co';
@@ -99,6 +113,7 @@
 
     function show(r) {
       const rv = $('reveal'); rv.replaceChildren();
+      $('dym').hidden = true; $('dym').replaceChildren();
       if (!r) return;
       const card = el('div', 'reveal' + (r.crushes === 0 ? ' zero' : ''));
       card.setAttribute('role', 'status');
@@ -127,9 +142,26 @@
       if (error) { console.error(error); say('Could not check that right now. Try again later.', 'err'); return; }
       const row = Array.isArray(data) ? data[0] : data;
       const shown = isName ? ((row && row.full_name) || raw) : '@' + ((row && row.username) || uname);
-      show({ name: shown, crushes: row ? Number(row.crushes) : 0 });
+      const crushes = row ? Number(row.crushes) : 0;
+      show({ name: shown, crushes });
+      if (!isName && crushes === 0) suggest(uname);
     });
     $('checkName').addEventListener('input', () => show(null));
+
+    /* ---- "Do you mean?" (usernames only) ---- */
+    async function suggest(uname) {
+      const { data, error } = await db.rpc('suggest_usernames', { p_username: uname });
+      if (error || !Array.isArray(data) || !data.length) return;
+      const box = $('dym'); box.replaceChildren(el('span', '', 'Do you mean?'));
+      data.slice(0, 3).forEach((row) => {
+        const u = typeof row === 'string' ? row : (row.username || row.suggest_usernames);
+        if (!u) return;
+        const b = el('button', 'chip', '@' + u); b.type = 'button';
+        b.onclick = () => { $('checkName').value = u; $('checkForm').requestSubmit(); };
+        box.appendChild(b);
+      });
+      box.hidden = box.children.length < 2;
+    }
 
     /* ---- page views: every load/refresh counts ---- */
     (async () => {
