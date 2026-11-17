@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing Sound · Leaderboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#131316; --panel:#1b1c21; --panel2:#24252b; --line:#2c2d34;
+    --text:#ececee; --muted:#85868f;
+    --red:#d63a40; --red-hi:#ee4c52; --red-dim:#5a2124;
+    --display:'Anton','Bebas Neue',Impact,'Arial Narrow',sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 'Inter',system-ui,sans-serif;
+    background-image:radial-gradient(900px 400px at 85% -10%,rgba(214,58,64,.16),transparent 70%)}
+  .wrap{max-width:920px;margin:0 auto;padding:32px 16px 72px}
+
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--red-hi);
+    border:1px solid var(--red-dim);background:rgba(214,58,64,.08);padding:3px 10px;border-radius:3px}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,76px);line-height:1;margin:14px 0 6px;letter-spacing:.5px;text-transform:none}
+  h1 span{color:var(--red-hi)}
+  .sub{color:var(--muted);margin:0 0 14px}
+
+  .wave{display:flex;align-items:flex-end;gap:3px;height:44px;margin:0 0 26px}
+  .wave i{flex:1;max-width:8px;background:var(--red);border-radius:2px;opacity:.9}
+  .wave i.off{background:#3a3b42}
+
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+  .controls button,.controls input{background:var(--panel);color:var(--text);border:1px solid var(--line);
+    border-radius:8px;padding:9px 16px;font:inherit;font-weight:500;cursor:pointer;transition:.15s}
+  .controls button:hover{border-color:var(--red)}
+  .controls button.active{background:var(--red);border-color:var(--red);color:#fff}
+  .controls input{width:96px;cursor:text}
+  .controls input:focus{outline:none;border-color:var(--red)}
+  .spacer{flex:1}
+
+  .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px;align-items:end}
+  .pod{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 10px;text-align:center;position:relative;overflow:hidden}
+  .pod.r1{order:2;padding-top:30px;padding-bottom:30px;border-color:var(--red);box-shadow:0 0 0 1px var(--red-dim),0 10px 40px -12px rgba(214,58,64,.5)}
+  .pod.r2{order:1}.pod.r3{order:3}
+  .pod .no{font-family:var(--display);font-size:34px;color:var(--red-hi);line-height:1;margin-bottom:8px}
+  .pod .nm{font-weight:600;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pod .loc{color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pod .pts{font-family:var(--display);font-size:32px;margin-top:6px;letter-spacing:.5px}
+  .pod .pts small{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.15em;margin-left:4px}
+
+  .avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--panel2);border:1px solid var(--line);
+    display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-size:18px;color:var(--red-hi);flex:none}
+  .pod .avatar{width:64px;height:64px;font-size:26px}
+  .pod.r1 .avatar{border-color:var(--red)}
+
+  .list{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--line);position:relative}
+  .row:first-child{border-top:0}
+  .row:hover{background:var(--panel2)}
+  .rank{width:40px;text-align:center;font-family:var(--display);font-size:22px;color:var(--muted);flex:none}
+  .row:nth-child(-n+3) .rank{color:var(--red-hi)}
+  .info{flex:1;min-width:0}
+  .name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .meta{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chip{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--red-hi);
+    border:1px solid var(--red-dim);border-radius:3px;padding:0 6px;margin-right:5px}
+  .bar{height:3px;background:var(--panel2);border-radius:2px;margin-top:6px;overflow:hidden}
+  .bar b{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red-hi))}
+  .score{font-family:var(--display);font-size:26px;flex:none;text-align:right;letter-spacing:.5px}
+  .score small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.15em}
+  .badge{color:var(--red-hi);margin-left:5px;font-size:13px}
+  .msg{padding:36px;text-align:center;color:var(--muted)}
+  .err{color:#ff8f8f;white-space:pre-wrap;text-align:left;font-family:var(--mono);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">LEADERBOARD</span>
+  <h1>Top <span>sounds.</span></h1>
+  <p class="sub" id="sub">Ranked by recommend points</p>
+  <div class="wave" id="wave"></div>
+
+  <div class="controls" id="controls">
+    <button data-n="10" class="active">Top 10</button>
+    <button data-n="20">Top 20</button>
+    <button data-n="50">Top 50</button>
+    <button data-n="100">Top 100</button>
+    <input id="custom" type="number" min="1" max="1000" placeholder="Custom">
+    <span class="spacer"></span>
+    <button id="refresh">↻ Refresh</button>
+  </div>
+
+  <div id="podium" class="podium"></div>
+  <div id="list" class="list"><div class="msg">Loading…</div></div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://zdqgbwksovegfometxom.supabase.co";
+const SUPABASE_KEY = "sb_publishable_16iZa8_JLy-a-50MQPPsjw_J7fHguk9";
+
+let allRows = [];
+let topN = 10;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// decorative waveform in the header
+(function(){
+  let h = "";
+  for(let i=0;i<64;i++){
+    const v = 8 + Math.abs(Math.sin(i*0.55) * Math.cos(i*0.21)) * 36 + (i*7%5);
+    h += '<i class="'+(i>44?'off':'')+'" style="height:'+Math.min(44,v).toFixed(0)+'px"></i>';
+  }
+  $("wave").innerHTML = h;
+})();
+
+async function load(){
+  $("list").innerHTML = '<div class="msg">Loading…</div>';
+  $("podium").innerHTML = "";
+  // only public-facing columns (no birthday, coordinates, etc.)
+  const url = SUPABASE_URL + "/rest/v1/profiles"
+    + "?select=id,name,location,instruments,avatar_url,recommend_points,is_verified"
+    + "&recommend_points=not.is.null"
+    + "&order=recommend_points.desc.nullslast"
+    + "&limit=1000";
+  try{
+    const res = await fetch(url, { headers: { apikey: SUPABASE_KEY } });
+    const body = await res.text();
+    if(!res.ok) throw new Error(res.status + " " + res.statusText + "\n" + body);
+    allRows = JSON.parse(body);
+    render();
+  }catch(e){
+    $("list").innerHTML = '<div class="msg err">Could not load data.\n' + esc(e.message) +
+      '\n\nIf this says permission denied or returns an empty list, check that your RLS policies on "profiles" allow SELECT for the anon role.</div>';
+  }
+}
+
+const initial = n => esc((n||"?").trim().charAt(0).toUpperCase());
+
+function avatar(r){
+  if(r.avatar_url){
+    return '<img class="avatar" src="'+esc(r.avatar_url)+'" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=&quot;avatar&quot;>'+initial(r.name)+'</span>\'">';
+  }
+  return '<span class="avatar">'+initial(r.name)+'</span>';
+}
+
+function ranked(rows){ // ties share a rank (1,2,2,4)
+  let out = [], prev = null, rank = 0;
+  rows.forEach((r,i)=>{
+    if(r.recommend_points !== prev){ rank = i+1; prev = r.recommend_points; }
+    out.push({...r, rank});
+  });
+  return out;
+}
+
+function render(){
+  const rows = ranked(allRows.slice(0, topN));
+  const max = Math.max(1, ...rows.map(r=>r.recommend_points));
+  $("sub").textContent = "Showing top " + rows.length + " of " + allRows.length + " musicians, ranked by recommend points";
+
+  $("podium").innerHTML = rows.slice(0,3).map((r,i)=>
+    '<div class="pod r'+(i+1)+'"><div class="no">#'+r.rank+'</div>'+avatar(r)+
+    '<div class="nm">'+esc(r.name||"Unnamed")+(r.is_verified?'<span class="badge">✔</span>':'')+'</div>'+
+    '<div class="loc">'+esc(r.location||"—")+'</div>'+
+    '<div class="pts">'+r.recommend_points+'<small>PTS</small></div></div>').join("");
+
+  if(!rows.length){ $("list").innerHTML = '<div class="msg">No profiles found.</div>'; return; }
+
+  $("list").innerHTML = rows.map(r=>{
+    const inst = (r.instruments||[]).map(x=>'<span class="chip">'+esc(String(x).toUpperCase())+'</span>').join("");
+    return '<div class="row"><div class="rank">'+r.rank+'</div>'+avatar(r)+
+      '<div class="info"><div class="name">'+esc(r.name||"Unnamed")+(r.is_verified?'<span class="badge">✔</span>':'')+'</div>'+
+      '<div class="meta">'+inst+esc(r.location||"")+'</div>'+
+      '<div class="bar"><b style="width:'+(r.recommend_points/max*100).toFixed(1)+'%"></b></div></div>'+
+      '<div class="score">'+r.recommend_points+'<small>POINTS</small></div></div>';
+  }).join("");
+}
+
+function setN(n){
+  topN = Math.max(1, Math.min(1000, n|0));
+  document.querySelectorAll("#controls button[data-n]").forEach(b=>b.classList.toggle("active", +b.dataset.n === topN));
+  render();
+}
+
+document.querySelectorAll("#controls button[data-n]").forEach(b=>b.addEventListener("click",()=>{ $("custom").value=""; setN(+b.dataset.n); }));
+$("custom").addEventListener("input", e=>{ const v = parseInt(e.target.value,10); if(v>0) setN(v); });
+$("refresh").addEventListener("click", load);
+
+load();
+</script>
+</body>
+</html>
