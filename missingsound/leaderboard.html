@@ -119,7 +119,7 @@ async function load(){
   $("list").innerHTML = '<div class="msg">Loading…</div>';
   $("podium").innerHTML = "";
   // only public-facing columns (no birthday, coordinates, etc.)
-  const url = SUPABASE_URL + "/rest/v1/profiles"
+  const url = SUPABASE_URL + "/rest/v1/leaderboard"
     + "?select=id,name,location,instruments,avatar_url,recommend_points,is_verified"
     + "&recommend_points=not.is.null"
     + "&order=recommend_points.desc.nullslast"
