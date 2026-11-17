@@ -79,6 +79,8 @@
   .cta h2 span{color:var(--red-hi)}
   .cta p{color:var(--muted);margin:0 0 16px}
   .cta .dl{display:inline-block;padding:12px 26px;font-size:15px}
+  .views{margin:18px 0 0;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+  .views b{color:var(--red-hi);font-weight:500}
   .msg{padding:36px;text-align:center;color:var(--muted)}
   .err{color:#ff8f8f;white-space:pre-wrap;text-align:left;font-family:var(--mono);font-size:12.5px}
 </style>
@@ -111,6 +113,8 @@
     <p>Find local musicians and bandmates on Missing Sound.</p>
     <a class="dl" href="https://play.google.com/store/apps/details?id=com.rdosio.missingsound" target="_blank" rel="noopener">↓ Download on Google Play</a>
   </div>
+
+  <p class="views" id="views" hidden></p>
 </div>
 
 <script>
@@ -204,6 +208,22 @@ function setN(n){
 document.querySelectorAll("#controls button[data-n]").forEach(b=>b.addEventListener("click",()=>{ $("custom").value=""; setN(+b.dataset.n); }));
 $("custom").addEventListener("input", e=>{ const v = parseInt(e.target.value,10); if(v>0) setN(v); });
 $("refresh").addEventListener("click", load);
+
+/* ---- page views: every load/refresh of the page counts ---- */
+(async function(){
+  try{
+    const res = await fetch(SUPABASE_URL + "/rest/v1/rpc/record_page_view", {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+      body: "{}"
+    });
+    if(!res.ok) return;
+    const n = Number(await res.json());
+    if(!isFinite(n)) return;
+    $("views").innerHTML = '<b>' + n.toLocaleString() + '</b> page ' + (n === 1 ? 'view' : 'views');
+    $("views").hidden = false;
+  }catch(e){}
+})();
 
 load();
 </script>
