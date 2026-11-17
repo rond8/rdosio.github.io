@@ -21,26 +21,21 @@
       background: radial-gradient(60% 40% at 50% 0%, rgba(255,77,141,.28), transparent 70%), var(--night);
     }
     .wrap { width: 100%; max-width: 480px; }
-    header { text-align: center; margin-bottom: 1.1rem; }
+    header { text-align: center; margin-bottom: 1.4rem; }
     h1 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 2rem; margin: 0; line-height: 1.1; }
     header p { margin: .25rem 0 0; color: var(--muted); font-weight: 600; }
     button { font: inherit; cursor: pointer; color: inherit; }
     :focus-visible { outline: 2px solid var(--star); outline-offset: 2px; border-radius: 8px; }
     [hidden] { display: none !important; }
 
-    .panel { background: var(--night-2); border-radius: 18px; padding: 1rem; margin-bottom: 1rem; }
-    .panel h2 { font-family: "Baloo 2", sans-serif; font-size: 1.15rem; margin: 0 0 .2rem; }
-    .panel p { margin: 0 0 .7rem; color: var(--muted); font-size: .85rem; font-weight: 600; }
+    .panel { background: var(--night-2); border-radius: 18px; padding: 1rem; }
     .btn {
       background: linear-gradient(90deg, var(--pink), var(--flame)); color: var(--night); border: 0;
       border-radius: 999px; padding: .65rem 1.3rem; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1rem;
     }
     .btn:disabled { opacity: .5; cursor: not-allowed; }
-    .btn.ghost { background: transparent; border: 2px solid var(--card); color: var(--muted); font-size: .85rem; padding: .4rem 1rem; }
-    .signed { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; color: var(--muted); font-size: .8rem; font-weight: 700; }
-
     .addrow { display: flex; gap: .5rem; }
-    input[type="text"], input[type="search"], input[type="email"], input[type="password"] {
+    input[type="text"] {
       flex: 1; min-width: 0; padding: .7rem 1rem; border-radius: 999px; border: 2px solid var(--card);
       background: var(--night); color: var(--text); font: 700 .95rem "Nunito", sans-serif;
     }
@@ -49,24 +44,6 @@
     .note { margin-top: .6rem; font-size: .8rem; font-weight: 700; min-height: 1.1em; }
     .note.err { color: var(--pink-soft); } .note.ok { color: var(--ok); }
 
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1rem; }
-    .tab {
-      border: 2px solid var(--pink); background: transparent; border-radius: 999px; padding: .5rem; font-weight: 800; font-size: .9rem;
-    }
-    .tab[aria-selected="true"] { background: var(--pink); color: var(--night); }
-
-    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
-    li {
-      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .6rem;
-      background: var(--card); border-radius: 16px; padding: .65rem .9rem; border: 2px solid transparent;
-    }
-    .nm { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .nm small { display: block; font-size: .7rem; color: var(--muted); font-weight: 600; }
-    .mini { background: none; border: 0; color: var(--muted); font-size: .75rem; font-weight: 800; padding: .3rem; }
-    .mini:hover { color: var(--pink-soft); }
-
-    /* reveal card */
-    .checkbox { margin-bottom: 1rem; }
     .reveal {
       margin-top: 1rem; text-align: center; padding: 1.4rem 1rem 1.1rem; border-radius: 20px;
       background: linear-gradient(160deg, #4a1f78, var(--card)); border: 2px solid var(--pink);
@@ -82,30 +59,8 @@
     @keyframes pop { from { opacity: 0; transform: scale(.85) translateY(8px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
 
-    .msg { text-align: center; color: var(--muted); font-weight: 600; padding: 1.6rem 1rem; }
-    .msg.error { color: var(--pink-soft); }
+    .views { text-align: center; color: var(--pink-soft); font-size: .8rem; font-weight: 800; margin-top: .6rem; }
     .foot { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 1.4rem; font-weight: 600; }
-
-    textarea {
-      width: 100%; padding: .7rem 1rem; border-radius: 14px; border: 2px solid var(--card); resize: vertical;
-      background: var(--night); color: var(--text); font: 700 .95rem "Nunito", sans-serif; margin-bottom: .6rem;
-    }
-    textarea::placeholder { color: var(--muted); }
-    textarea:focus { outline: 2px solid var(--pink); outline-offset: 2px; }
-    .panel.admin { border: 2px dashed var(--star); }
-    #bulkRes { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; font-size: .8rem; font-weight: 700; }
-    #bulkRes li { display: flex; justify-content: space-between; gap: .6rem; background: var(--night); border-radius: 10px; padding: .35rem .7rem; grid-template-columns: none; border: 0; }
-    #bulkRes .ok { color: var(--ok); } #bulkRes .no { color: var(--pink-soft); }
-    .field { margin-bottom: .7rem; }
-    .field label { display: block; font-size: .8rem; font-weight: 800; color: var(--muted); margin: 0 0 .25rem .4rem; }
-    .field input { width: 100%; }
-    .link { background: none; border: 0; color: var(--pink-soft); font-weight: 800; font-size: .8rem; padding: .5rem 0 0; text-decoration: underline; }
-    .authtabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .9rem; }
-    dialog { border: 2px solid var(--pink); border-radius: 20px; background: var(--night-2); color: var(--text); padding: 1.2rem; max-width: 340px; width: calc(100% - 2rem); }
-    dialog::backdrop { background: rgba(10,4,20,.7); }
-    dialog h3 { font-family: "Baloo 2", sans-serif; margin: 0 0 .6rem; }
-    dialog label { display: block; padding: .35rem 0; font-weight: 700; font-size: .9rem; }
-    dialog .row { display: flex; gap: .5rem; justify-content: flex-end; margin-top: .8rem; }
   </style>
 </head>
 <body>
@@ -115,42 +70,7 @@
       <p>Type your own full name to see how many admirers you have. Never who.</p>
     </header>
 
-    <section class="panel" id="recoverPanel" hidden>
-      <h2>Set a new password</h2>
-      <p>Choose a new password for your account.</p>
-      <form id="recoverForm" novalidate>
-        <div class="field"><label for="newpw">New password</label><input type="password" id="newpw" autocomplete="new-password" placeholder="At least 8 characters"></div>
-        <button class="btn" id="recoverBtn" type="submit">Update password</button>
-      </form>
-      <div class="note" id="recoverNote" role="status"></div>
-    </section>
-
-    <section class="panel" id="addPanel" hidden>
-      <div class="signed"><span>Signed in</span><button class="btn ghost" id="signOut">Sign out</button></div>
-      <h2>Add a crush</h2>
-      <p>Only you see your own list.</p>
-      <form class="addrow" id="addForm">
-        <input type="text" id="fullName" placeholder="Crush’s full name" maxlength="80" autocomplete="off" aria-label="Crush’s full name">
-        <button class="btn" id="addBtn" type="submit">Add</button>
-      </form>
-      <div class="note" id="addNote" role="status"></div>
-    </section>
-
-    <section class="panel admin" id="adminPanel" hidden>
-      <h2>Admin: add many names</h2>
-      <p>One full name per line, up to 200 at a time. They are added to your own list.</p>
-      <textarea id="bulk" rows="6" placeholder="Juan Dela Cruz&#10;Maria Santos&#10;Jose Reyes" aria-label="Names, one per line"></textarea>
-      <button class="btn" id="bulkBtn" type="button">Add all</button>
-      <div class="note" id="bulkNote" role="status"></div>
-      <ul id="bulkRes"></ul>
-    </section>
-
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tabCheck" aria-selected="true">Check my name</button>
-      <button class="tab" role="tab" id="tabMine" aria-selected="false">My list</button>
-    </div>
-
-    <section class="checkbox" id="checkBox" hidden>
+    <section class="panel">
       <form class="addrow" id="checkForm">
         <input type="text" id="checkName" placeholder="Your full name" maxlength="80" autocomplete="off" aria-label="Your full name">
         <button class="btn" id="checkBtn" type="submit">Reveal</button>
@@ -159,159 +79,27 @@
       <div id="reveal"></div>
     </section>
 
-    <section class="panel" id="authPanel">
-      <div class="authtabs" role="tablist">
-        <button class="tab" role="tab" id="authTabIn" aria-selected="true" type="button">Log in</button>
-        <button class="tab" role="tab" id="authTabUp" aria-selected="false" type="button">Sign up</button>
-      </div>
-      <h2 id="authTitle">Log in to add a crush</h2>
-      <p id="authText">Use your email and password.</p>
-      <form id="authForm" novalidate>
-        <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com"></div>
-        <div class="field"><label for="password">Password</label><input type="password" id="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
-        <div class="field" id="confirmRow" hidden><label for="password2">Confirm password</label><input type="password" id="password2" autocomplete="new-password"></div>
-        <button class="btn" id="authBtn" type="submit">Log in</button>
-      </form>
-      <button class="link" id="forgot" type="button">Forgot password?</button>
-      <div class="note" id="authNote" role="status"></div>
-    </section>
-
-    <ol id="list"></ol>
-    <div class="msg" id="status">Loading…</div>
-    <p class="foot">You only see an admirer count for the exact full name you type, never who they are. Names reported by several people are hidden.</p>
+    <p class="foot">You only see an admirer count for the exact full name you type, never who they are. Names are added in the Crush Counter app.</p>
+    <p class="views" id="views" hidden></p>
   </main>
-
-  <dialog id="rep">
-    <h3>Report this name</h3>
-    <label><input type="radio" name="why" value="harassment" checked> Harassment or bullying</label>
-    <label><input type="radio" name="why" value="private person or minor"> Private person or minor</label>
-    <label><input type="radio" name="why" value="fake or spam"> Fake or spam</label>
-    <label><input type="radio" name="why" value="other"> Other</label>
-    <div class="row"><button class="btn ghost" id="repCancel" type="button">Cancel</button><button class="btn" id="repSend" type="button">Report</button></div>
-  </dialog>
 
   <script>
     /*
-      REQUIRED: run crush-names.sql once in the Supabase SQL editor, PLUS the check_crush_name function
-      (create or replace function check_crush_name(p_name text) ... grant execute to anon, authenticated).
-      Email sign-in: in Supabase turn on Authentication > Providers > Email. If "Confirm email" is on, new users
-      get a confirmation email first. Add THIS page's address to Authentication > URL Configuration > Redirect URLs.
+      REQUIRED: run the check_crush_name SQL and the page_views SQL once in Supabase (both grant execute to anon).
+      Adding names is NOT done on this page, only in the app.
     */
     const SUPABASE_URL = 'https://ifhtaieggnvoaeuecuxd.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_B4IivrzvOfz4Cfv8PigezA_LUqavVsh';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const $ = (id) => document.getElementById(id);
-    let session = null, isAdmin = false, tab = 'check', mine = [], reportTarget = '', result = null;
-
     function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
     const norm = (s) => s.trim().replace(/\s+/g, ' ');
-    function ago(iso) {
-      const s = Math.max(1, (Date.now() - new Date(iso)) / 1000), u = [[60,'sec'],[60,'min'],[24,'hour'],[30,'day'],[12,'month'],[Infinity,'year']];
-      let v = s; for (const [d, n] of u) { if (v < d) { const k = Math.floor(v); return k + ' ' + n + (k === 1 ? '' : 's') + ' ago'; } v /= d; }
-    }
-    function say(text, cls) { const n = $('addNote'); n.textContent = text || ''; n.className = 'note' + (cls ? ' ' + cls : ''); }
-    function saySel(id, text, cls) { const n = $(id); n.textContent = text || ''; n.className = 'note' + (cls ? ' ' + cls : ''); }
+    function say(text, cls) { const n = $('checkNote'); n.textContent = text || ''; n.className = 'note' + (cls ? ' ' + cls : ''); }
 
-    /* ---- auth ---- */
-    $('signOut').onclick = async () => { await db.auth.signOut(); };
-    function applySession(s) {
-      if (recovering) return;
-      session = s;
-      $('authPanel').hidden = !!s; $('addPanel').hidden = !s;
-      $('tabMine').hidden = !s;
-      if (!s) { result = null; mine = []; if (tab === 'mine') setTab('check'); }
-      isAdmin = false; $('adminPanel').hidden = true;
-      if (s) {
-        loadMine();
-        db.rpc('is_admin').then(({ data }) => { isAdmin = data === true; $('adminPanel').hidden = !isAdmin; });
-      }
-      render();
-    }
-    let recovering = false;
-    db.auth.onAuthStateChange((ev, s) => {
-      if (ev === 'PASSWORD_RECOVERY') { recovering = true; $('recoverPanel').hidden = false; $('authPanel').hidden = true; $('addPanel').hidden = true; return; }
-      if (recovering) return;
-      applySession(s);
-    });
-    db.auth.getSession().then(({ data }) => applySession(data.session));
-
-    /* ---- log in / sign up form ---- */
-    let authMode = 'in';
-    function authSay(t, c) { const n = $('authNote'); n.textContent = t || ''; n.className = 'note' + (c ? ' ' + c : ''); }
-    function setAuthMode(m) {
-      authMode = m;
-      const up = m === 'up';
-      $('authTabIn').setAttribute('aria-selected', !up); $('authTabUp').setAttribute('aria-selected', up);
-      $('authTitle').textContent = up ? 'Create an account' : 'Log in to add a crush';
-      $('authText').textContent = up ? 'Sign up with your email and a password.' : 'Use your email and password.';
-      $('confirmRow').hidden = !up; $('forgot').hidden = up;
-      $('password').autocomplete = up ? 'new-password' : 'current-password';
-      $('authBtn').textContent = up ? 'Sign up' : 'Log in';
-      authSay('');
-    }
-    $('authTabIn').onclick = () => setAuthMode('in');
-    $('authTabUp').onclick = () => setAuthMode('up');
-
-    $('authForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = $('email').value.trim(), pw = $('password').value;
-      if (!/^\S+@\S+\.\S+$/.test(email)) { authSay('Enter a valid email.', 'err'); return; }
-      if (pw.length < 8) { authSay('Password must be at least 8 characters.', 'err'); return; }
-      if (authMode === 'up' && pw !== $('password2').value) { authSay('Passwords do not match.', 'err'); return; }
-      $('authBtn').disabled = true; authSay('');
-      const back = location.origin + location.pathname;
-      const r = authMode === 'in'
-        ? await db.auth.signInWithPassword({ email, password: pw })
-        : await db.auth.signUp({ email, password: pw, options: { emailRedirectTo: back } });
-      $('authBtn').disabled = false;
-      if (r.error) { authSay(r.error.message, 'err'); return; }
-      if (authMode === 'up' && !r.data.session) { authSay('Check your email to confirm your account, then log in.', 'ok'); $('password').value = ''; $('password2').value = ''; }
-    });
-
-    $('forgot').onclick = async () => {
-      const email = $('email').value.trim();
-      if (!/^\S+@\S+\.\S+$/.test(email)) { authSay('Type your email above first.', 'err'); return; }
-      const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-      if (error) authSay(error.message, 'err'); else authSay('If that email has an account, a reset link is on its way.', 'ok');
-    };
-
-    $('recoverForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const pw = $('newpw').value, n = $('recoverNote');
-      if (pw.length < 8) { n.textContent = 'Password must be at least 8 characters.'; n.className = 'note err'; return; }
-      $('recoverBtn').disabled = true;
-      const { error } = await db.auth.updateUser({ password: pw });
-      $('recoverBtn').disabled = false;
-      if (error) { n.textContent = error.message; n.className = 'note err'; return; }
-      recovering = false; $('recoverPanel').hidden = true; $('newpw').value = '';
-      const { data } = await db.auth.getSession(); applySession(data.session);
-    });
-    setAuthMode('in');
-
-    /* ---- data ---- */
-    async function loadMine() {
-      const { data, error } = await db.rpc('get_my_crush_names');
-      if (error) { console.error(error); return; }
-      mine = data || []; render();
-    }
-
-    /* ---- check my name (the reveal) ---- */
-    $('checkForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = norm($('checkName').value);
-      if (name.length < 3 || !name.includes(' ')) { saySel('checkNote', 'Enter your first and last name.', 'err'); return; }
-      $('checkBtn').disabled = true; saySel('checkNote', ''); result = null; render();
-      const { data, error } = await db.rpc('check_crush_name', { p_name: name });
-      $('checkBtn').disabled = false;
-      if (error) { console.error(error); saySel('checkNote', 'Could not check that name. Run the check_crush_name SQL in Supabase first.', 'err'); return; }
-      const row = Array.isArray(data) ? data[0] : data;
-      result = { name: (row && row.full_name) || name, crushes: row ? Number(row.crushes) : 0 };
-      render();
-    });
-    $('checkName').addEventListener('input', () => { if (result) { result = null; render(); } });
-
-    function buildReveal(r) {
+    function show(r) {
+      const rv = $('reveal'); rv.replaceChildren();
+      if (!r) return;
       const card = el('div', 'reveal' + (r.crushes === 0 ? ' zero' : ''));
       card.setAttribute('role', 'status');
       card.append(el('div', 'lbl', 'Results for'), el('div', 'who', r.name));
@@ -319,93 +107,34 @@
         card.append(el('div', 'big', 'No admirers yet'), el('div', 'fine', 'Nobody has added this exact name. Check your spelling if you expected a result.'));
       } else {
         card.append(el('div', 'big', String(r.crushes)), el('div', 'sub', r.crushes === 1 ? 'secret admirer' : 'secret admirers'), el('div', 'fine', 'You can never see who.'));
-        if (session) { const rp = el('button', 'mini', 'Report this name'); rp.setAttribute('aria-label', 'Report ' + r.name);
-        rp.onclick = () => openReport(r.name); card.appendChild(rp); }
       }
-      return card;
+      rv.appendChild(card);
     }
 
-    /* ---- add ---- */
-    $('addForm').addEventListener('submit', async (e) => {
+    $('checkForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = norm($('fullName').value);
-      if (name.length < 3 || !name.includes(' ')) { say('Enter first and last name.', 'err'); return; }
-      $('addBtn').disabled = true; say('');
-      const { error } = await db.rpc('add_crush_name', { p_full_name: name });
-      $('addBtn').disabled = false;
-      if (error) { say(error.message || 'Could not add that name.', 'err'); return; }
-      $('fullName').value = ''; say('Added to your list.', 'ok');
-      await loadMine();
+      const name = norm($('checkName').value);
+      if (name.length < 3 || !name.includes(' ')) { say('Enter your first and last name.', 'err'); return; }
+      $('checkBtn').disabled = true; say(''); show(null);
+      const { data, error } = await db.rpc('check_crush_name', { p_name: name });
+      $('checkBtn').disabled = false;
+      if (error) { console.error(error); say('Could not check that name right now. Try again later.', 'err'); return; }
+      const row = Array.isArray(data) ? data[0] : data;
+      show({ name: (row && row.full_name) || name, crushes: row ? Number(row.crushes) : 0 });
     });
+    $('checkName').addEventListener('input', () => show(null));
 
-    /* ---- admin bulk add ---- */
-    $('bulkBtn').onclick = async () => {
-      const seen = new Set();
-      const names = $('bulk').value.split('\n').map(n => n.trim().replace(/\s+/g, ' ')).filter(n => {
-        const k = n.toLowerCase(); if (!n || seen.has(k)) return false; seen.add(k); return true;
-      });
-      const note = $('bulkNote'), res = $('bulkRes');
-      res.replaceChildren();
-      if (!names.length) { note.textContent = 'Type at least one name.'; note.className = 'note err'; return; }
-      if (names.length > 200) { note.textContent = 'Up to 200 names at a time.'; note.className = 'note err'; return; }
-      $('bulkBtn').disabled = true; note.textContent = 'Adding…'; note.className = 'note';
-      const { data, error } = await db.rpc('admin_add_crush_names', { p_names: names });
-      $('bulkBtn').disabled = false;
-      if (error) { note.textContent = error.message || 'Could not add names.'; note.className = 'note err'; return; }
-      const added = data.filter(r => r.status === 'added').length;
-      note.textContent = 'Added ' + added + ', skipped ' + (data.length - added) + '.'; note.className = 'note ok';
-      data.filter(r => r.status !== 'added').forEach(r => {
-        const li = el('li'); li.append(el('span', '', r.full_name || '(blank)'), el('span', 'no', r.status.replace('skipped: ', ''))); res.appendChild(li);
-      });
-      if (added) { $('bulk').value = data.filter(r => r.status !== 'added').map(r => r.full_name).join('\n'); await loadMine(); }
-    };
-
-    /* ---- tabs ---- */
-    function setTab(t) {
-      tab = t;
-      $('tabCheck').setAttribute('aria-selected', t === 'check');
-      $('tabMine').setAttribute('aria-selected', t === 'mine');
-      render();
-    }
-    $('tabCheck').onclick = () => setTab('check');
-    $('tabMine').onclick = () => setTab('mine');
-
-    /* ---- render ---- */
-    function render() {
-      const ol = $('list'); ol.replaceChildren();
-      const s = $('status'); s.className = 'msg';
-      const rv = $('reveal'); rv.replaceChildren();
-      const showCheck = tab === 'check';
-      $('checkBox').hidden = !showCheck;
-      let text = '';
-      if (tab === 'mine') {
-        mine.forEach((r) => {
-          const li = el('li');
-          const nm = el('div', 'nm', r.full_name); nm.appendChild(el('small', '', 'Added ' + ago(r.created_at)));
-          const rm = el('button', 'mini', 'Remove'); rm.setAttribute('aria-label', 'Remove ' + r.full_name);
-          rm.onclick = async () => { rm.disabled = true; const { error } = await db.rpc('remove_crush_name', { p_id: r.id }); if (!error) await loadMine(); else rm.disabled = false; };
-          li.append(nm, rm); ol.appendChild(li);
-        });
-        if (!mine.length) text = 'Your list is empty. Add a name above.';
-      } else if (result) {
-        rv.appendChild(buildReveal(result));
-      }
-      s.textContent = text;
-      s.style.display = text ? 'block' : 'none';
-    }
-
-    /* ---- report ---- */
-    const dlg = $('rep');
-    function openReport(name) { reportTarget = name; dlg.showModal(); }
-    $('repCancel').onclick = () => dlg.close();
-    $('repSend').onclick = async () => {
-      const why = (document.querySelector('input[name="why"]:checked') || {}).value || 'other';
-      $('repSend').disabled = true;
-      await db.rpc('report_crush_name', { p_name: reportTarget, p_reason: why });
-      $('repSend').disabled = false; dlg.close(); saySel('checkNote', 'Thanks, your report was sent.', 'ok');
-    };
-
-    render();
+    /* ---- page views: counted once per browser session ---- */
+    (async () => {
+      let counted = false;
+      try { counted = sessionStorage.getItem('cc_viewed') === '1'; } catch (e) {}
+      const { data, error } = await db.rpc(counted ? 'get_page_views' : 'record_page_view');
+      if (error || data == null) return;
+      try { sessionStorage.setItem('cc_viewed', '1'); } catch (e) {}
+      const n = Number(data);
+      $('views').textContent = n.toLocaleString() + (n === 1 ? ' page view' : ' page views');
+      $('views').hidden = false;
+    })();
   </script>
 </body>
 </html>
