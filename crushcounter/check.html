@@ -124,13 +124,10 @@
     });
     $('checkName').addEventListener('input', () => show(null));
 
-    /* ---- page views: counted once per browser session ---- */
+    /* ---- page views: every load/refresh counts ---- */
     (async () => {
-      let counted = false;
-      try { counted = sessionStorage.getItem('cc_viewed') === '1'; } catch (e) {}
-      const { data, error } = await db.rpc(counted ? 'get_page_views' : 'record_page_view');
+      const { data, error } = await db.rpc('record_page_view');
       if (error || data == null) return;
-      try { sessionStorage.setItem('cc_viewed', '1'); } catch (e) {}
       const n = Number(data);
       $('views').textContent = n.toLocaleString() + (n === 1 ? ' page view' : ' page views');
       $('views').hidden = false;
