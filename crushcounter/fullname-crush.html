@@ -352,7 +352,7 @@
           const li = el('li', (i < 3 && !q && r.crushes > 1 ? 'top ' : '') + (myKeys.has(key(r.full_name)) ? 'mine' : ''));
           const nm = el('div', 'nm', r.full_name);
           if (myKeys.has(key(r.full_name))) nm.appendChild(el('span', 'tag', 'Yours'));
-          const c = el('div', 'cnt', String(r.crushes)); c.appendChild(el('small', '', r.crushes === 1 ? 'crush' : 'crushes'));
+          const c = el('div', 'cnt', String(r.crushes)); c.appendChild(el('small', '', r.crushes === 1 ? 'admirer' : 'admirers'));
           li.append(el('div', 'rank', String(i + 1)), nm, c);
           if (session) { const rp = el('button', 'mini', 'Report'); rp.setAttribute('aria-label', 'Report ' + r.full_name); rp.onclick = () => openReport(r.full_name); li.appendChild(rp); }
           else li.style.gridTemplateColumns = '2.2rem 1fr auto';
