@@ -292,13 +292,12 @@ let shown = 0, sponsorIdx = 0;
 
 function adsterraFrame(u){
   const S='scr'+'ipt';
-  const doc='<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}</style></head><body>'
+  const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><style>:root{color-scheme:dark}html,body{margin:0;background:transparent}</style></head><body>'
     +'<'+S+'>atOptions={"key":"'+u.key+'","format":"iframe","height":'+u.h+',"width":'+u.w+',"params":{}};</'+S+'>'
     +'<'+S+' src="https://bicea.org/22/'+u.key+'"></'+S+'></body></html>';
   const f=document.createElement('iframe');
   f.width=u.w;f.height=u.h;f.title='Advertisement';f.scrolling='no';f.loading='lazy';
-  f.style.cssText='border:0;max-width:100%;display:block;background:transparent';
-  f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
+  f.style.cssText='border:0;max-width:100%;display:block;background:transparent;color-scheme:dark';
   f.srcdoc=doc;return f;
 }
 function adCard(){
