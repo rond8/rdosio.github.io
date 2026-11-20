@@ -128,36 +128,6 @@ input::placeholder{color:var(--muted)}
   <div id="feed"></div>
   <button class="more" id="more" hidden>Load more</button>
 </main>
-<!--
-  AD NETWORK CODE
-  Each <template class="ad-snippet"> is one ad slot, used in order (a slot appears after every AD_EVERY whispers).
-  Slot 1 uses the aclib banner (zone 12472314). The aclib.js library is loaded once, just below, so the
-  banner code can run as soon as the slot is added to the feed.
--->
-<script id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js"></script>
-<template class="ad-snippet">
-  <div>
-    <script type="text/javascript">
-      aclib.runBanner({
-        zoneId: '12472314',
-      });
-    </script>
-  </div>
-</template>
-<!-- Slot 2: 160x300 banner (key d9225fa0...). Use this snippet only once per page, because it reads a global atOptions. -->
-<template class="ad-snippet">
-  <script type="text/javascript">
-    atOptions = {
-      'key' : 'd9225fa093a1e8e87a91da5001e41ee8',
-      'format' : 'iframe',
-      'height' : 300,
-      'width' : 160,
-      'params' : {}
-    };
-  </script>
-  <script type="text/javascript" src="https://bicea.org/22/d9225fa093a1e8e87a91da5001e41ee8"></script>
-</template>
-
 <div class="ov" id="ov" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ovT" aria-describedby="ovP">
     <button class="x" id="ovX" aria-label="Close">✕</button>
@@ -304,24 +274,32 @@ function card(w){
    A Sponsored card appears after every AD_EVERY whispers.
    What it shows, in this order:
    1) SPONSORS: your own direct sponsors, rotated one per slot.
-   2) Ad-network code: paste each snippet inside its own <template class="ad-snippet"> near the bottom of this file. One snippet per slot, in order.
+   2) Adsterra units: listed in ADSTERRA below, used in turn, one per slot.
    3) Otherwise the placeholder below, which invites advertisers to email you. */
 const AD_EVERY = 5;
 const CONTACT_EMAIL = 'rondosio8@gmail.com';
 const SPONSORS = [
   // { name:'Your Sponsor', text:'One short line about them.', cta:'Visit', url:'https://example.com', image:'https://example.com/logo.png' }
 ];
-const NETWORK_ADS = [...document.querySelectorAll('template.ad-snippet')]
-  .map(t=>t.innerHTML.replace(/<!--[\s\S]*?-->/g,'').trim()).filter(Boolean);
+/* Adsterra units. Slots take them in turn. Each ad runs in its own iframe so the
+   global atOptions of one unit can never clash with another. */
+const ADSTERRA = [
+  { key:'00672884418f688ddaf45f98b195f2bc', w:300, h:250 },
+  { key:'d9225fa093a1e8e87a91da5001e41ee8', w:160, h:300 }
+];
 let netIdx = 0;
 let shown = 0, sponsorIdx = 0;
 
-function runScripts(box){
-  box.querySelectorAll('script').forEach(old=>{
-    const n=document.createElement('script');
-    [...old.attributes].forEach(a=>n.setAttribute(a.name,a.value));
-    n.text=old.textContent;old.replaceWith(n);
-  });
+function adsterraFrame(u){
+  const S='scr'+'ipt';
+  const doc='<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}</style></head><body>'
+    +'<'+S+'>atOptions={"key":"'+u.key+'","format":"iframe","height":'+u.h+',"width":'+u.w+',"params":{}};</'+S+'>'
+    +'<'+S+' src="https://bicea.org/22/'+u.key+'"></'+S+'></body></html>';
+  const f=document.createElement('iframe');
+  f.width=u.w;f.height=u.h;f.title='Advertisement';f.scrolling='no';f.loading='lazy';
+  f.style.cssText='border:0;max-width:100%;display:block;background:transparent';
+  f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
+  f.srcdoc=doc;return f;
 }
 function adCard(){
   const box = el('aside','ad');box.setAttribute('aria-label','Sponsored');
@@ -334,8 +312,9 @@ function adCard(){
     t.append(b,d);if(sp.cta){const c=el('em');c.textContent=sp.cta;t.appendChild(c)}
     a.appendChild(t);box.appendChild(a);return box;
   }
-  if(netIdx<NETWORK_ADS.length){
-    const slot=el('div','netslot');slot.innerHTML=NETWORK_ADS[netIdx++];box.appendChild(slot);runScripts(slot);return box;
+  if(ADSTERRA.length){
+    const u=ADSTERRA[netIdx++%ADSTERRA.length];
+    const slot=el('div','netslot');slot.style.minHeight=u.h+'px';slot.appendChild(adsterraFrame(u));box.appendChild(slot);return box;
   }
   const a=el('a','sp');
   a.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Advertise on Crush Counter Whispers');
