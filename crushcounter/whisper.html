@@ -129,15 +129,20 @@ input::placeholder{color:var(--muted)}
   <button class="more" id="more" hidden>Load more</button>
 </main>
 <!--
-  AD NETWORK CODE (Adsterra, Media.net, etc.)
-  Paste each ad unit's code between a pair of template tags. Add more templates for more slots.
-  Use a separate ad unit (its own code) for each template.
+  AD NETWORK CODE
+  Each <template class="ad-snippet"> is one ad slot, used in order (a slot appears after every AD_EVERY whispers).
+  Slot 1 uses the aclib banner (zone 12472314). The aclib.js library is loaded once, just below, so the
+  banner code can run as soon as the slot is added to the feed.
 -->
+<script id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js"></script>
 <template class="ad-snippet">
-  <!-- paste ad code for slot 1 here -->
-</template>
-<template class="ad-snippet">
-  <!-- paste ad code for slot 2 here -->
+  <div>
+    <script type="text/javascript">
+      aclib.runBanner({
+        zoneId: '12472314',
+      });
+    </script>
+  </div>
 </template>
 
 <div class="ov" id="ov" hidden>
