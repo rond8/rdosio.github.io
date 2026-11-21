@@ -119,7 +119,7 @@
     /*
       REQUIRED: run these SQL functions once in Supabase (all granted to anon):
       check_crush_name, check_crush_username, suggest_usernames, record_page_view,
-      check_crush_hearts, check_crush_admirers, check_crush_name_admirers.
+      check_crush_hearts, check_crush_admirers, check_crush_name_admirers, check_crush_name_hearts.
       Adding names is NOT done on this page, only in the app.
     */
     const SUPABASE_URL = 'https://ifhtaieggnvoaeuecuxd.supabase.co';
@@ -168,7 +168,7 @@
       const card = show({ name: shown, crushes });
       if (!isName && crushes === 0) suggest(uname);
       if (crushes > 0) {
-        if (!isName) await loadHearts(uname, card);
+        await loadHearts(isName ? raw : uname, card, isName);
         if (key) await loadAdmirers(isName ? raw : uname, key, card, isName);
       }
     });
@@ -195,8 +195,10 @@
       question:     ['❓', 'Question']
     };
 
-    async function loadHearts(uname, card) {
-      const { data, error } = await db.rpc('check_crush_hearts', { p_username: uname });
+    async function loadHearts(who, card, isName) {
+      const { data, error } = isName
+        ? await db.rpc('check_crush_name_hearts', { p_name: who })
+        : await db.rpc('check_crush_hearts', { p_username: who });
       if (error || !Array.isArray(data) || !data.length || !card.isConnected) return;
       const box = el('div', 'hearts');
       data.forEach((row) => {
