@@ -35,12 +35,15 @@
     }
     .btn:disabled { opacity: .5; cursor: not-allowed; }
     .addrow { display: flex; gap: .5rem; }
-    input[type="text"] {
+    input[type="text"], input[type="password"] {
       flex: 1; min-width: 0; padding: .7rem 1rem; border-radius: 999px; border: 2px solid var(--card);
       background: var(--night); color: var(--text); font: 700 .95rem "Nunito", sans-serif;
     }
     input::placeholder { color: var(--muted); }
     input:focus { outline: 2px solid var(--pink); outline-offset: 2px; }
+    #adminKey { width: 100%; margin-top: .6rem; }
+    .linkbtn { margin-top: .6rem; background: transparent; border: 0; color: var(--muted); font: 800 .8rem "Nunito", sans-serif; text-decoration: underline; padding: .2rem .5rem; }
+    .linkbtn:hover { color: var(--pink-soft); }
     .note { margin-top: .6rem; font-size: .8rem; font-weight: 700; min-height: 1.1em; }
     .note.err { color: var(--pink-soft); } .note.ok { color: var(--ok); }
 
@@ -59,6 +62,16 @@
     @keyframes pop { from { opacity: 0; transform: scale(.85) translateY(8px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
 
+    /* heart types */
+    .hlbl { color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-top: .9rem; }
+    .hearts, .adm { margin-top: .5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+    .hchip { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .8rem; border-radius: 999px;
+      background: rgba(0,0,0,.25); border: 1px solid var(--card); font-weight: 800; font-size: .85rem; }
+    .hchip b { color: var(--star); font-family: "Baloo 2", sans-serif; }
+    /* admin hints */
+    .achip { padding: .35rem .8rem; border-radius: 999px; border: 2px dashed var(--pink);
+      font: 800 .9rem "Baloo 2", sans-serif; letter-spacing: .05em; }
+
     .dym { margin-top: .9rem; text-align: center; }
     .dym span { display: block; color: var(--muted); font-size: .8rem; font-weight: 800; margin-bottom: .4rem; }
     .chip { margin: .15rem; padding: .4rem .9rem; border-radius: 999px; border: 2px solid var(--pink); background: transparent; font-weight: 800; font-size: .9rem; }
@@ -74,7 +87,7 @@
   <main class="wrap">
     <header>
       <h1>Check Your Admirers</h1>
-      <p>Type your own full name or username to see how many admirers you have. Never who.</p>
+      <p>Type your own full name or username to see how many admirers you have and what hearts they sent.</p>
     </header>
 
     <section class="panel">
@@ -82,6 +95,11 @@
         <input type="text" id="checkName" placeholder="Full name or @username" maxlength="80" autocomplete="off" autocapitalize="none" aria-label="Your full name or username">
         <button class="btn" id="checkBtn" type="submit">Reveal</button>
       </form>
+      <div style="text-align:center">
+        <button type="button" class="linkbtn" id="adminToggle" aria-expanded="false" aria-controls="adminKey">Admin</button>
+      </div>
+      <input type="password" id="adminKey" form="checkForm" inputmode="numeric" maxlength="5"
+             placeholder="Admin key" autocomplete="off" aria-label="Admin key" hidden>
       <div class="note" id="checkNote" role="status"></div>
       <div id="reveal"></div>
       <div class="dym" id="dym" hidden></div>
@@ -93,13 +111,15 @@
       <a class="btn" id="dlBtn" href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter" target="_blank" rel="noopener">Download the app</a>
     </section>
 
-    <p class="foot">You only see an admirer count for the exact full name or username you type, never who they are. Names are added in the Crush Counter app.</p>
+    <p class="foot">You see admirer counts and heart types for the exact full name or username you type. Names are added in the Crush Counter app.</p>
     <p class="views" id="views" hidden></p>
   </main>
 
   <script>
     /*
-      REQUIRED: run the check_crush_name, check_crush_username, suggest_usernames and page_views SQL once in Supabase (both grant execute to anon).
+      REQUIRED: run these SQL functions once in Supabase (all granted to anon):
+      check_crush_name, check_crush_username, suggest_usernames, record_page_view,
+      check_crush_hearts, check_crush_admirers.
       Adding names is NOT done on this page, only in the app.
     */
     const SUPABASE_URL = 'https://ifhtaieggnvoaeuecuxd.supabase.co';
@@ -114,7 +134,7 @@
     function show(r) {
       const rv = $('reveal'); rv.replaceChildren();
       $('dym').hidden = true; $('dym').replaceChildren();
-      if (!r) return;
+      if (!r) return null;
       const card = el('div', 'reveal' + (r.crushes === 0 ? ' zero' : ''));
       card.setAttribute('role', 'status');
       card.append(el('div', 'lbl', 'Results for'), el('div', 'who', r.name));
@@ -124,11 +144,13 @@
         card.append(el('div', 'big', String(r.crushes)), el('div', 'sub', r.crushes === 1 ? 'secret admirer' : 'secret admirers'), el('div', 'fine', 'You can never see who.'));
       }
       rv.appendChild(card);
+      return card;
     }
 
     $('checkForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const raw = norm($('checkName').value);
+      const key = $('adminKey').hidden ? '' : $('adminKey').value.trim();
       const isName = raw.includes(' ');
       const uname = raw.replace(/^@+/, '');
       if (isName ? raw.length < 3 : !/^[A-Za-z0-9._]{2,40}$/.test(uname)) {
@@ -143,10 +165,60 @@
       const row = Array.isArray(data) ? data[0] : data;
       const shown = isName ? ((row && row.full_name) || raw) : '@' + ((row && row.username) || uname);
       const crushes = row ? Number(row.crushes) : 0;
-      show({ name: shown, crushes });
+      const card = show({ name: shown, crushes });
       if (!isName && crushes === 0) suggest(uname);
+      if (!isName && crushes > 0) {
+        await loadHearts(uname, card);
+        if (key) await loadAdmirers(uname, key, card);
+      } else if (isName && key) {
+        say('The admin key only works with usernames.', 'err');
+      }
     });
     $('checkName').addEventListener('input', () => show(null));
+
+    /* ---- admin key box: hidden until the Admin button is clicked ---- */
+    $('adminToggle').addEventListener('click', () => {
+      const k = $('adminKey');
+      k.hidden = !k.hidden;
+      $('adminToggle').setAttribute('aria-expanded', String(!k.hidden));
+      if (k.hidden) k.value = ''; else k.focus();
+    });
+
+    /* ---- heart types received (usernames only) ---- */
+    const HEARTS = {
+      pink:         ['💗', 'Pink'],
+      relationship: ['❤️', 'Relationship'],
+      black:        ['🖤', 'Black'],
+      messy:        ['🌀', 'Messy'],
+      attractive:   ['😍', 'Attractive'],
+      golden:       ['💛', 'Golden'],
+      missyou:      ['🥺', 'Miss you'],
+      blue:         ['💙', 'Blue'],
+      question:     ['❓', 'Question']
+    };
+
+    async function loadHearts(uname, card) {
+      const { data, error } = await db.rpc('check_crush_hearts', { p_username: uname });
+      if (error || !Array.isArray(data) || !data.length || !card.isConnected) return;
+      const box = el('div', 'hearts');
+      data.forEach((row) => {
+        const [emoji, label] = HEARTS[row.heart_type] || ['💌', row.heart_type];
+        const chip = el('span', 'hchip');
+        chip.append(document.createTextNode(emoji + ' ' + label), el('b', '', '×' + Number(row.total)));
+        box.appendChild(chip);
+      });
+      card.append(el('div', 'hlbl', 'Hearts received'), box);
+    }
+
+    /* ---- admin key: first 3 letters of each admirer's username ---- */
+    async function loadAdmirers(uname, key, card) {
+      const { data, error } = await db.rpc('check_crush_admirers', { p_username: uname, p_key: key });
+      if (error) { say('Wrong admin key.', 'err'); return; }
+      if (!card.isConnected || !Array.isArray(data) || !data.length) return;
+      const box = el('div', 'adm');
+      data.forEach((row) => box.appendChild(el('span', 'achip', (row.prefix || row) + '***')));
+      card.append(el('div', 'hlbl', 'Admirer hints'), box);
+    }
 
     /* ---- "Do you mean?" (usernames only) ---- */
     async function suggest(uname) {
