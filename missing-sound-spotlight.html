@@ -19,6 +19,109 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/article.css">
+
+<style>
+  :root, [data-theme="light"] {
+    --accent: #b91c1c;
+    --accent-hover: #991b1b;
+    --accent-soft: rgba(185, 28, 28, 0.08);
+    --accent-border: rgba(185, 28, 28, 0.25);
+    --bg: #fff9f9;
+    --surface: #fff2f2;
+    --text: #1c1010;
+    --muted: #6e4747;
+    --border: #f0d4d4;
+  }
+
+  [data-theme="dark"] {
+    --accent: #ef4444;
+    --accent-hover: #f87171;
+    --accent-soft: rgba(239, 68, 68, 0.14);
+    --accent-border: rgba(239, 68, 68, 0.35);
+    --bg: #120909;
+    --surface: #1c0e0e;
+    --text: #f9eded;
+    --muted: #c49b9b;
+    --border: #361b1b;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: #ef4444;
+      --accent-hover: #f87171;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --accent-border: rgba(239, 68, 68, 0.35);
+      --bg: #120909;
+      --surface: #1c0e0e;
+      --text: #f9eded;
+      --muted: #c49b9b;
+      --border: #361b1b;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  .top .brand,
+  .head .byline strong,
+  .sec h2 {
+    color: var(--accent);
+  }
+
+  .top .kind {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .btn,
+  .theme {
+    border-color: var(--accent-border);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .btn:hover,
+  .theme:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .hero .zoom,
+  .gallery .zoom {
+    border: 1px solid var(--border);
+  }
+
+  .hero .zoom:hover,
+  .gallery .zoom:hover {
+    border-color: var(--accent);
+    box-shadow: 0 12px 28px var(--accent-soft);
+  }
+
+  .quote {
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .quote .tl {
+    color: var(--text);
+  }
+
+  .quote .en {
+    color: var(--muted);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #ffffff;
+  }
+</style>
 </head>
 <body>
 
