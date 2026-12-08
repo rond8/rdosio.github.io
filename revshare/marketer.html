@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Revenue Share Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 540px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .login-box {
+      display: flex;
+      gap: 10px;
+    }
+    input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+    button {
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      background: #3b82f6;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    .error {
+      color: #f87171;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      display: none;
+    }
+    #dashboard {
+      display: none;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #0ea5e922;
+      color: #38bdf8;
+      border: 1px solid #38bdf844;
+    }
+    .badge.qualified {
+      background: #10b98122;
+      color: #34d399;
+      border-color: #34d39944;
+    }
+    .badge.warning {
+      background: #f59e0b22;
+      color: #fbbf24;
+      border-color: #fbbf2444;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card-label {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .card-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .highlight {
+      color: #34d399;
+    }
+    .progress-section {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .details-list {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+    .row:last-child {
+      border-bottom: none;
+    }
+    .row span:first-child {
+      color: #94a3b8;
+    }
+    a.proof-btn {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      background: #334155;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    a.proof-btn:hover {
+      background: #475569;
+    }
+    .logout-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid #475569;
+      color: #94a3b8;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="loginView">
+      <h1>Partner Revenue Portal</h1>
+      <p class="subtitle">Enter your assigned partner code to view your monthly AdMob revenue share and post status.</p>
+      <div class="login-box">
+        <input type="text" id="codeInput" placeholder="e.g. MKT-101">
+        <button id="loginBtn" onclick="fetchPartnerData()">View</button>
+      </div>
+      <p class="error" id="errorMsg"></p>
+    </div>
+
+    <div id="dashboard">
+      <div class="header-bar">
+        <div>
+          <h1 id="appName">App Name</h1>
+          <p class="subtitle" style="margin:0;" id="partnerHeader">Partner • Cycle</p>
+        </div>
+        <span class="badge" id="statusBadge">Status</span>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-label">Your Estimated Share</div>
+          <div class="card-value highlight" id="estimatedShare">₱0.00</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Your Pool Split</div>
+          <div class="card-value" id="sharePercent">0%</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Covered App Gross</div>
+          <div class="card-value" id="grossAmount">₱0.00</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Monthly Posts</div>
+          <div class="card-value" id="postsProgress">0 / 6</div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-top">
+          <span>AdMob Payout Threshold Progress</span>
+          <span id="thresholdText">₱0 / ₱5,800</span>
+        </div>
+        <div class="bar-bg">
+          <div class="bar-fill" id="thresholdBar"></div>
+        </div>
+        <p style="font-size:0.75rem; color:#94a3b8; margin-top:8px;" id="adMobStatusText">
+          Shares disburse within 7 days after AdMob releases the threshold payout.
+        </p>
+      </div>
+
+      <div class="details-list">
+        <div class="row"><span>Payout Channel</span><span id="payoutChannel">-</span></div>
+        <div class="row"><span>Account Number</span><span id="accountNum">-</span></div>
+        <div class="row"><span>Last Payout Sent</span><span id="lastPaid">-</span></div>
+        <div class="row"><span>Reference No.</span><span id="refNum">-</span></div>
+      </div>
+
+      <a id="proofLink" href="#" target="_blank" class="proof-btn">View Filtered AdMob Proof</a>
+      <button class="logout-btn" onclick="logout()">Switch Partner Code</button>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIwSHNeFYLkRAug46UwnfiCKeWmzSFAKXgcHN4LvTgYxEWKxYO1bMCMZQtctQosGH0/exec";
+
+    function formatPHP(amount) {
+      return "₱" + Number(amount).toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    async function fetchPartnerData() {
+      const code = document.getElementById("codeInput").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+      const btn = document.getElementById("loginBtn");
+
+      if (!code) {
+        errorMsg.textContent = "Please enter your partner code.";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+      btn.textContent = "Loading...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?code=${encodeURIComponent(code)}`);
+        const data = await res.json();
+
+        if (!data.ok) {
+          errorMsg.textContent = data.message || "Code not found.";
+          errorMsg.style.display = "block";
+          return;
+        }
+
+        renderDashboard(data.summary, data.marketer);
+      } catch (err) {
+        errorMsg.textContent = "Unable to connect to tracker. Check your connection.";
+        errorMsg.style.display = "block";
+      } finally {
+        btn.textContent = "View";
+        btn.disabled = false;
+      }
+    }
+
+    function renderDashboard(summary, marketer) {
+      const estimated = (summary.grossPHP * marketer.sharePercent) / 100;
+      const pct = Math.min(100, Math.round((summary.grossPHP / summary.thresholdPHP) * 100));
+
+      document.getElementById("appName").textContent = summary.appName;
+      document.getElementById("partnerHeader").textContent = `${marketer.name} • ${summary.currentMonth}`;
+      document.getElementById("estimatedShare").textContent = formatPHP(estimated);
+      document.getElementById("sharePercent").textContent = marketer.sharePercent + "%";
+      document.getElementById("grossAmount").textContent = formatPHP(summary.grossPHP);
+      document.getElementById("postsProgress").textContent = `${marketer.postsDone} / ${marketer.postsRequired}`;
+
+      document.getElementById("thresholdText").textContent = `${formatPHP(summary.grossPHP)} / ${formatPHP(summary.thresholdPHP)} (${pct}%)`;
+      document.getElementById("thresholdBar").style.width = pct + "%";
+      document.getElementById("adMobStatusText").textContent = `AdMob Status: ${summary.adMobStatus} • Payouts release within 7 days of disbursement.`;
+
+      const badge = document.getElementById("statusBadge");
+      badge.textContent = marketer.status;
+      badge.className = "badge " + (marketer.postsDone >= marketer.postsRequired ? "qualified" : "warning");
+
+      document.getElementById("payoutChannel").textContent = marketer.paymentMethod;
+      document.getElementById("accountNum").textContent = marketer.accountNumber;
+      document.getElementById("lastPaid").textContent = marketer.lastPaidAmount > 0
+        ? `${formatPHP(marketer.lastPaidAmount)} (${marketer.lastPaidDate})`
+        : "None yet";
+      document.getElementById("refNum").textContent = marketer.refNumber || "-";
+
+      const proofBtn = document.getElementById("proofLink");
+      if (summary.proofLink && summary.proofLink.startsWith("http")) {
+        proofBtn.href = summary.proofLink;
+        proofBtn.style.display = "block";
+      } else {
+        proofBtn.style.display = "none";
+      }
+
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("dashboard").style.display = "block";
+    }
+
+    function logout() {
+      document.getElementById("codeInput").value = "";
+      document.getElementById("dashboard").style.display = "none";
+      document.getElementById("loginView").style.display = "block";
+    }
+
+    document.getElementById("codeInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") fetchPartnerData();
+    });
+  </script>
+</body>
+</html>
