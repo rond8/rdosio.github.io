@@ -42,14 +42,16 @@
       display: flex;
       gap: 10px;
     }
-    input {
-      flex: 1;
+    input, select {
       padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid #475569;
       background: #0f172a;
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+    }
+    #codeInput {
+      flex: 1;
       text-transform: uppercase;
     }
     button {
@@ -64,8 +66,18 @@
     button:hover {
       background: #2563eb;
     }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
     .error {
       color: #f87171;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      display: none;
+    }
+    .success {
+      color: #34d399;
       font-size: 0.85rem;
       margin-top: 10px;
       display: none;
@@ -106,11 +118,20 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-    .card {
+    .card, .box-section {
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 12px;
       padding: 14px;
+    }
+    .box-section {
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 10px;
     }
     .card-label {
       font-size: 0.78rem;
@@ -123,13 +144,6 @@
     }
     .highlight {
       color: #34d399;
-    }
-    .progress-section {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
     }
     .progress-top {
       display: flex;
@@ -151,6 +165,52 @@
       width: 0%;
       transition: width 0.4s ease;
     }
+    .submit-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .submit-row select {
+      width: 125px;
+    }
+    .submit-row input {
+      flex: 1;
+      min-width: 0;
+    }
+    .submit-btn {
+      width: 100%;
+      background: #10b981;
+    }
+    .submit-btn:hover {
+      background: #059669;
+    }
+    .post-list {
+      margin-top: 12px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+    .post-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid #1e293b;
+      font-size: 0.82rem;
+    }
+    .post-item a {
+      color: #38bdf8;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+      display: inline-block;
+    }
+    .post-meta {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
     .details-list {
       background: #0f172a;
       border: 1px solid #334155;
@@ -171,6 +231,9 @@
     .row span:first-child {
       color: #94a3b8;
     }
+    .proof-box {
+      margin-bottom: 10px;
+    }
     a.proof-btn {
       display: block;
       text-align: center;
@@ -181,10 +244,18 @@
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 10px;
     }
     a.proof-btn:hover {
       background: #475569;
+    }
+    .no-proof {
+      text-align: center;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px dashed #475569;
+      color: #94a3b8;
+      font-size: 0.83rem;
     }
     .logout-btn {
       width: 100%;
@@ -199,7 +270,7 @@
   <div class="container">
     <div id="loginView">
       <h1>Partner Revenue Portal</h1>
-      <p class="subtitle">Enter your assigned partner code to view your monthly AdMob revenue share and post status.</p>
+      <p class="subtitle">Enter your assigned partner code to view your monthly AdMob revenue share and submit post links.</p>
       <div class="login-box">
         <input type="text" id="codeInput" placeholder="e.g. MKT-101">
         <button id="loginBtn" onclick="fetchPartnerData()">View</button>
@@ -230,12 +301,12 @@
           <div class="card-value" id="grossAmount">₱0.00</div>
         </div>
         <div class="card">
-          <div class="card-label">Monthly Posts</div>
+          <div class="card-label">Approved Posts</div>
           <div class="card-value" id="postsProgress">0 / 6</div>
         </div>
       </div>
 
-      <div class="progress-section">
+      <div class="box-section">
         <div class="progress-top">
           <span>AdMob Payout Threshold Progress</span>
           <span id="thresholdText">₱0 / ₱5,800</span>
@@ -248,6 +319,26 @@
         </p>
       </div>
 
+      <div class="box-section">
+        <div class="section-title">Submit Post Proof Link</div>
+        <div class="submit-row">
+          <select id="platformInput">
+            <option value="TikTok">TikTok</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Instagram">Instagram</option>
+            <option value="YouTube Shorts">YouTube Shorts</option>
+            <option value="Threads">Threads</option>
+            <option value="Other">Other</option>
+          </select>
+          <input type="url" id="postUrlInput" placeholder="https://...">
+        </div>
+        <button id="submitPostBtn" class="submit-btn" onclick="submitPostLink()">Submit Post Link</button>
+        <p class="error" id="postError"></p>
+        <p class="success" id="postSuccess"></p>
+
+        <div class="post-list" id="postList"></div>
+      </div>
+
       <div class="details-list">
         <div class="row"><span>Payout Channel</span><span id="payoutChannel">-</span></div>
         <div class="row"><span>Account Number</span><span id="accountNum">-</span></div>
@@ -255,13 +346,18 @@
         <div class="row"><span>Reference No.</span><span id="refNum">-</span></div>
       </div>
 
-      <a id="proofLink" href="#" target="_blank" class="proof-btn">View Filtered AdMob Proof</a>
+      <div class="proof-box">
+        <a id="proofLink" href="#" target="_blank" class="proof-btn" style="display:none;">View Filtered AdMob Proof</a>
+        <div id="noProofBox" class="no-proof">No filtered AdMob proof uploaded yet for this cycle.</div>
+      </div>
+
       <button class="logout-btn" onclick="logout()">Switch Partner Code</button>
     </div>
   </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIwSHNeFYLkRAug46UwnfiCKeWmzSFAKXgcHN4LvTgYxEWKxYO1bMCMZQtctQosGH0/exec";
+    let activeCode = "";
 
     function formatPHP(amount) {
       return "₱" + Number(amount).toLocaleString("en-PH", {
@@ -270,8 +366,8 @@
       });
     }
 
-    async function fetchPartnerData() {
-      const code = document.getElementById("codeInput").value.trim();
+    async function fetchPartnerData(overrideCode) {
+      const code = (overrideCode || document.getElementById("codeInput").value).trim().toUpperCase();
       const errorMsg = document.getElementById("errorMsg");
       const btn = document.getElementById("loginBtn");
 
@@ -295,7 +391,8 @@
           return;
         }
 
-        renderDashboard(data.summary, data.marketer);
+        activeCode = code;
+        renderDashboard(data.summary, data.marketer, data.posts || []);
       } catch (err) {
         errorMsg.textContent = "Unable to connect to tracker. Check your connection.";
         errorMsg.style.display = "block";
@@ -305,7 +402,54 @@
       }
     }
 
-    function renderDashboard(summary, marketer) {
+    async function submitPostLink() {
+      const platform = document.getElementById("platformInput").value;
+      const urlInput = document.getElementById("postUrlInput");
+      const url = urlInput.value.trim();
+      const postError = document.getElementById("postError");
+      const postSuccess = document.getElementById("postSuccess");
+      const btn = document.getElementById("submitPostBtn");
+
+      postError.style.display = "none";
+      postSuccess.style.display = "none";
+
+      if (!url || !/^https?:\/\//i.test(url)) {
+        postError.textContent = "Enter a valid link starting with https://";
+        postError.style.display = "block";
+        return;
+      }
+
+      btn.textContent = "Submitting...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ code: activeCode, platform: platform, url: url })
+        });
+        const data = await res.json();
+
+        if (!data.ok) {
+          postError.textContent = data.message || "Could not submit link.";
+          postError.style.display = "block";
+          return;
+        }
+
+        urlInput.value = "";
+        postSuccess.textContent = data.message;
+        postSuccess.style.display = "block";
+        fetchPartnerData(activeCode);
+      } catch (err) {
+        postError.textContent = "Failed to send post link. Try again.";
+        postError.style.display = "block";
+      } finally {
+        btn.textContent = "Submit Post Link";
+        btn.disabled = false;
+      }
+    }
+
+    function renderDashboard(summary, marketer, posts) {
       const estimated = (summary.grossPHP * marketer.sharePercent) / 100;
       const pct = Math.min(100, Math.round((summary.grossPHP / summary.thresholdPHP) * 100));
 
@@ -331,12 +475,39 @@
         : "None yet";
       document.getElementById("refNum").textContent = marketer.refNumber || "-";
 
+      const postList = document.getElementById("postList");
+      postList.innerHTML = "";
+      if (posts.length === 0) {
+        postList.innerHTML = `<div class="post-meta" style="margin-top:8px;">No post links submitted yet.</div>`;
+      } else {
+        posts.forEach(p => {
+          const item = document.createElement("div");
+          item.className = "post-item";
+          item.innerHTML = `
+            <div>
+              <a href="${p.url}" target="_blank" rel="noopener">${p.url}</a>
+              <div class="post-meta">${p.platform} • ${p.cycle} • ${p.date}</div>
+            </div>
+            <span class="badge ${p.status.toLowerCase() === 'approved' ? 'qualified' : 'warning'}">${p.status}</span>
+          `;
+          postList.appendChild(item);
+        });
+      }
+
+      const rawProof = String(summary.proofLink || "").trim();
+      const hiddenKeywords = ["", "none", "no proof", "null", "n/a", "na", "pending"];
+      const hasValidProof = !hiddenKeywords.includes(rawProof.toLowerCase()) && /^https?:\/\//i.test(rawProof);
+
       const proofBtn = document.getElementById("proofLink");
-      if (summary.proofLink && summary.proofLink.startsWith("http")) {
-        proofBtn.href = summary.proofLink;
+      const noProofBox = document.getElementById("noProofBox");
+
+      if (hasValidProof) {
+        proofBtn.href = rawProof;
         proofBtn.style.display = "block";
+        noProofBox.style.display = "none";
       } else {
         proofBtn.style.display = "none";
+        noProofBox.style.display = "block";
       }
 
       document.getElementById("loginView").style.display = "none";
@@ -344,7 +515,10 @@
     }
 
     function logout() {
+      activeCode = "";
       document.getElementById("codeInput").value = "";
+      document.getElementById("postError").style.display = "none";
+      document.getElementById("postSuccess").style.display = "none";
       document.getElementById("dashboard").style.display = "none";
       document.getElementById("loginView").style.display = "block";
     }
