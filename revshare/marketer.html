@@ -355,6 +355,13 @@
     </div>
   </div>
 
+  <iframe name="hiddenPostFrame" style="display:none;"></iframe>
+  <form id="hiddenPostForm" method="POST" target="hiddenPostFrame" style="display:none;">
+    <input type="hidden" name="code" id="formCode">
+    <input type="hidden" name="platform" id="formPlatform">
+    <input type="hidden" name="url" id="formUrl">
+  </form>
+
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIwSHNeFYLkRAug46UwnfiCKeWmzSFAKXgcHN4LvTgYxEWKxYO1bMCMZQtctQosGH0/exec";
     let activeCode = "";
@@ -366,7 +373,7 @@
       });
     }
 
-    async function fetchPartnerData(overrideCode) {
+    function fetchPartnerData(overrideCode) {
       const code = (overrideCode || document.getElementById("codeInput").value).trim().toUpperCase();
       const errorMsg = document.getElementById("errorMsg");
       const btn = document.getElementById("loginBtn");
@@ -381,28 +388,51 @@
       btn.textContent = "Loading...";
       btn.disabled = true;
 
-      try {
-        const res = await fetch(`${SCRIPT_URL}?code=${encodeURIComponent(code)}`);
-        const data = await res.json();
+      const cbName = "handlePortalResponse_" + Date.now();
+      const scriptEl = document.createElement("script");
 
-        if (!data.ok) {
-          errorMsg.textContent = data.message || "Code not found.";
+      const timeoutId = setTimeout(() => {
+        cleanup();
+        errorMsg.textContent = "Request timed out. Check your Apps Script access settings.";
+        errorMsg.style.display = "block";
+        btn.textContent = "View";
+        btn.disabled = false;
+      }, 10000);
+
+      function cleanup() {
+        clearTimeout(timeoutId);
+        delete window[cbName];
+        if (scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+      }
+
+      window[cbName] = function(data) {
+        cleanup();
+        btn.textContent = "View";
+        btn.disabled = false;
+
+        if (!data || !data.ok) {
+          errorMsg.textContent = (data && data.message) || "Code not found.";
           errorMsg.style.display = "block";
           return;
         }
 
         activeCode = code;
         renderDashboard(data.summary, data.marketer, data.posts || []);
-      } catch (err) {
-        errorMsg.textContent = "Unable to connect to tracker. Check your connection.";
-        errorMsg.style.display = "block";
-      } finally {
+      };
+
+      scriptEl.onerror = function() {
+        cleanup();
         btn.textContent = "View";
         btn.disabled = false;
-      }
+        errorMsg.textContent = "Unable to load data from Google Apps Script.";
+        errorMsg.style.display = "block";
+      };
+
+      scriptEl.src = `${SCRIPT_URL}?code=${encodeURIComponent(code)}&callback=${cbName}&t=${Date.now()}`;
+      document.body.appendChild(scriptEl);
     }
 
-    async function submitPostLink() {
+    function submitPostLink() {
       const platform = document.getElementById("platformInput").value;
       const urlInput = document.getElementById("postUrlInput");
       const url = urlInput.value.trim();
@@ -422,31 +452,21 @@
       btn.textContent = "Submitting...";
       btn.disabled = true;
 
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ code: activeCode, platform: platform, url: url })
-        });
-        const data = await res.json();
+      const form = document.getElementById("hiddenPostForm");
+      form.action = SCRIPT_URL;
+      document.getElementById("formCode").value = activeCode;
+      document.getElementById("formPlatform").value = platform;
+      document.getElementById("formUrl").value = url;
+      form.submit();
 
-        if (!data.ok) {
-          postError.textContent = data.message || "Could not submit link.";
-          postError.style.display = "block";
-          return;
-        }
-
+      setTimeout(() => {
         urlInput.value = "";
-        postSuccess.textContent = data.message;
+        postSuccess.textContent = "Post link sent! Refreshing list...";
         postSuccess.style.display = "block";
-        fetchPartnerData(activeCode);
-      } catch (err) {
-        postError.textContent = "Failed to send post link. Try again.";
-        postError.style.display = "block";
-      } finally {
         btn.textContent = "Submit Post Link";
         btn.disabled = false;
-      }
+        fetchPartnerData(activeCode);
+      }, 1500);
     }
 
     function renderDashboard(summary, marketer, posts) {
