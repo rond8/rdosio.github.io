@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <script src="../js/pageviews.js" data-slug="randel-mico"></script>
   <script>(function(s){s.dataset.zone='11948136',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
@@ -27,20 +27,20 @@
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --paper:#eef9e9;
-  --ink:#17321f;
-  --graphite:#58745f;
-  --rule:#cfe6c7;
-  --panel:#e0f2d8;
-  --sans:"Outfit","Helvetica Neue",Arial,sans-serif;
+  --paper:#fff3f3;
+  --ink:#2a0a10;
+  --graphite:#8a5a60;
+  --rule:#f0c9cd;
+  --panel:#fbe0e2;
+  --accent:#d91f35;--sans:"Outfit","Helvetica Neue",Arial,sans-serif;
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#13231a;--ink:#e6f4e1;--graphite:#a3c0a8;--rule:#2f4a38;--panel:#1b3022;
+    --paper:#0a0607;--ink:#f6eaeb;--graphite:#c9a3a7;--rule:#3a1a1f;--panel:#151011;--accent:#ff3b4e;
   }
 }
-:root[data-theme="dark"]{--paper:#13231a;--ink:#e6f4e1;--graphite:#a3c0a8;--rule:#2f4a38;--panel:#1b3022;}
+:root[data-theme="dark"]{--paper:#0a0607;--ink:#f6eaeb;--graphite:#c9a3a7;--rule:#3a1a1f;--panel:#151011;--accent:#ff3b4e;}
 html{scroll-padding-top:env(safe-area-inset-top,0px);}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.2rem;line-height:1.72;-webkit-font-smoothing:antialiased}
@@ -121,6 +121,15 @@ button.theme:hover{background:var(--ink);color:var(--paper)}
 button.theme .ico{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 
 .hero.cover{max-width:640px}.hero.cover img{width:100%}.grid.two{grid-template-columns:repeat(2,1fr)}.grid.two img{aspect-ratio:3/4}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.solid:hover{background:transparent;color:var(--accent)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.lede::first-letter{color:var(--accent)}
+.sec h2,.support h2{border-left:4px solid var(--accent);padding-left:12px;align-self:start}
+.quote .tl{color:var(--accent)}
+:focus-visible{outline-color:var(--accent)}
+.embeds{display:grid;gap:12px;margin:0 0 1.2em}
+.embeds iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
 </style>
 </head>
 <body>
@@ -160,9 +169,13 @@ button.theme .ico{width:14px;height:14px;border-radius:50%;border:1.5px solid cu
     </section>
 
     <section class="sec">
-      <h2>Where to listen</h2>
+      <h2>Listen now</h2>
       <div>
-        <p>“Oh Bakit” is already out. You can find it on Spotify, YouTube Music and other streaming platforms.</p>
+        <p>“Oh Bakit” is already out. You can find it on Spotify, YouTube Music and other streaming platforms. Two of his tracks are right here.</p>
+        <div class="embeds">
+          <iframe title="Randel Mico on Spotify, track 1" src="https://open.spotify.com/embed/track/5RB24cXdpLP6KfLsFjBGEB" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          <iframe title="Randel Mico on Spotify, track 2" src="https://open.spotify.com/embed/track/0X2ZEjG5uoWHcYo75fbPPx" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
       </div>
     </section>
 
@@ -193,6 +206,16 @@ button.theme .ico{width:14px;height:14px;border-radius:50%;border:1.5px solid cu
 
   </div>
 
+  <div class="body" style="padding-bottom:0">
+    <section class="sec">
+      <h2>On Missing Sound</h2>
+      <div>
+        <p>Randel also has an account on Missing Sound. Visit his profile to hear and follow his music there.</p>
+        <div class="btns"><a class="btn solid" href="https://missingsound.rdosio.shop/profile/a1d0b8ff-131b-4687-ba77-ac4d3b95602c" target="_blank" rel="noopener">View his Missing Sound profile</a></div>
+      </div>
+    </section>
+  </div>
+
   <div class="gallery">
     <p class="cap">Photos of Randel Mico. Tap any photo to view it larger.</p>
     <div class="grid two">
@@ -205,9 +228,10 @@ button.theme .ico{width:14px;height:14px;border-radius:50%;border:1.5px solid cu
     <div class="in">
       <div><h2>Where to follow</h2></div>
       <div>
-        <p>Follow Randel Mico on Instagram for updates, and search “Oh Bakit” on Spotify or YouTube Music to hear the single.</p>
+        <p>Follow Randel Mico on Instagram for updates, find his profile on Missing Sound, and search “Oh Bakit” on Spotify or YouTube Music to hear the single.</p>
         <div class="btns">
           <a class="btn solid" href="https://www.instagram.com/micointhecorner/" target="_blank" rel="noopener">@micointhecorner on Instagram</a>
+          <a class="btn" href="https://missingsound.rdosio.shop/profile/a1d0b8ff-131b-4687-ba77-ac4d3b95602c" target="_blank" rel="noopener">Missing Sound profile</a>
         </div>
       </div>
     </div>
