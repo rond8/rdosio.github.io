@@ -24,13 +24,12 @@
       "name": "RD Osio",
       "legalName": "Ron David M. Osio",
       "alternateName": ["Ron David Osio", "Ron Osio"],
-      "jobTitle": ["Website Developer", "Mobile App Developer", "Webcomic Creator", "Violinist", "Songwriter"],
+      "jobTitle": ["Website Developer", "Mobile App Developer"],
       "nationality": [{"@type": "Country", "name": "Philippines"}],
       "knowsLanguage": ["English", "Tagalog", "Japanese"],
       "sameAs": [
         "https://www.wikidata.org/wiki/Q141556701",
-        "https://play.google.com/store/apps/dev?id=8888062837330088921",
-        "https://www.webtoons.com/p/community/en/u/_caud8"
+        "https://play.google.com/store/apps/dev?id=8888062837330088921"
       ]
     },
     {
@@ -77,10 +76,6 @@ h1{font-size:clamp(4rem,15vw,9.5rem);font-weight:800;letter-spacing:-.035em;line
 .site p:last-child{margin:0}
 .skills{list-style:none;padding:0;margin:0;columns:2 18rem;column-gap:2.5rem}
 .skills li{break-inside:avoid;margin-bottom:.9rem}
-.pink{background:var(--pink)}
-.pink a{color:var(--ink)}
-.bars{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:1rem}
-.bars span{flex:1;background:var(--ink)}
 footer{padding:1rem 0 2rem;font-size:.95rem}
 @media(min-width:760px){
  .c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}
@@ -91,7 +86,7 @@ footer{padding:1rem 0 2rem;font-size:.95rem}
 </head>
 <body>
 <div class="page">
-<nav aria-label="Sections"><a href="#websites">Websites</a><a href="#skills">Web skills</a><a href="#app">App</a><a href="articles.html">Articles</a><a href="#webcomics">Webcomics</a><a href="#music">Music</a></nav>
+<nav aria-label="Sections"><a href="#websites">Websites</a><a href="#app">App</a><a href="#skills">Web skills</a><a href="https://github.com/rond8">GitHub</a></nav>
 <main>
 <div class="strip">
   <header class="panel c4 hero" id="hero">
@@ -99,8 +94,9 @@ footer{padding:1rem 0 2rem;font-size:.95rem}
     <p class="lead">I build and maintain websites and mobile apps.</p>
   </header>
   <div class="panel c2 say">
-    <div class="bubble"><p>I also draw webcomics, play violin and write songs.</p></div>
-    <p>Ron David M. Osio, from the Philippines. I work in English, Tagalog and Japanese.</p>
+    <div class="bubble"><p>I work with HTML, CSS, JavaScript and Supabase.</p></div>
+    <p>Ron David M. Osio, a developer from the Philippines.</p>
+    <p><a href="https://github.com/rond8">See my code on GitHub</a></p>
   </div>
 </div>
 
@@ -120,10 +116,18 @@ footer{padding:1rem 0 2rem;font-size:.95rem}
 </div>
 
 <div class="strip">
+  <section class="panel" id="app">
+    <h2>Crush Counter</h2>
+    <p>My Android app, published on Google Play.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter">Get it on Google Play</a>
+  </section>
+</div>
+
+<div class="strip">
   <section class="panel" id="skills">
     <h2>What I do on a website</h2>
     <ul class="skills">
-      <li><strong>Publishing.</strong> Formatting and posting <a href="articles.html">articles</a>.</li>
+      <li><strong>Publishing.</strong> Adding and formatting web pages.</li>
       <li><strong>SEO.</strong> Page titles, meta descriptions and share previews.</li>
       <li><strong>Schema markup.</strong> JSON-LD structured data.</li>
       <li><strong>Automation.</strong> A build script that creates article cards.</li>
@@ -132,37 +136,6 @@ footer{padding:1rem 0 2rem;font-size:.95rem}
   </section>
 </div>
 
-<div class="strip">
-  <section class="panel c2" id="app">
-    <h3>Crush Counter</h3>
-    <p>My Android app.</p>
-    <a href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter">Get it on Google Play</a>
-  </section>
-  <section class="panel c2" id="articles">
-    <h3>Articles</h3>
-    <p>Essays, interviews and editorial pieces.</p>
-    <a href="articles.html">Read the articles</a>
-  </section>
-  <section class="panel c2" id="artcon1">
-    <h3>Art Con 1</h3>
-    <p>Results of the "To My Crush" art contest.</p>
-    <a href="artcon1_result.html">See the winners</a>
-  </section>
-</div>
-
-<div class="strip">
-  <section class="panel c3 pink" id="webcomics">
-    <h2>Webcomics</h2>
-    <p>My comics are on WEBTOON Canvas.</p>
-    <a href="https://www.webtoons.com/p/community/en/u/_caud8">Read the comics</a>
-  </section>
-  <section class="panel c3" id="music">
-    <h2>Violin and songwriting</h2>
-    <p>I play violin and write original songs.</p>
-    <a href="pages/w.html">Request a WOW L interview or feature</a>
-    <div class="bars" aria-hidden="true"><span style="height:35%"></span><span style="height:60%"></span><span style="height:25%"></span><span style="height:80%"></span><span style="height:45%"></span><span style="height:65%"></span><span style="height:30%"></span><span style="height:50%"></span><span style="height:70%"></span><span style="height:40%"></span><span style="height:100%"></span><span style="height:55%"></span><span style="height:20%"></span><span style="height:45%"></span><span style="height:75%"></span><span style="height:35%"></span></div>
-  </section>
-</div>
 </main>
 <footer>Verified record: <a href="https://www.wikidata.org/wiki/Q141556701">Wikidata Q141556701</a></footer>
 </div>
