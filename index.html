@@ -3,9 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RD Osio | Developer, Webcomic Creator, Violinist & Songwriter</title>
+<title>RD Osio | Website &amp; Mobile App Developer</title>
+<meta name="description" content="RD Osio builds and maintains websites and mobile apps: page publishing, on-page SEO, schema markup and web forms. Based in the Philippines.">
+<link rel="canonical" href="https://apps.rdosio.shop/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RD Osio | Website &amp; Mobile App Developer">
+<meta property="og:description" content="RD Osio builds and maintains websites and mobile apps: page publishing, on-page SEO, schema markup and web forms. Based in the Philippines.">
+<meta property="og:url" content="https://apps.rdosio.shop/">
+<meta property="og:image" content="https://apps.rdosio.shop/images/portfolio/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <!-- Structured Data for Google & AI Parsers -->
 <script type="application/ld+json">
@@ -18,7 +27,7 @@
       "name": "RD Osio",
       "legalName": "Ron David M. Osio",
       "alternateName": ["Ron David Osio", "Ron Osio"],
-      "jobTitle": ["Mobile App Developer", "Webcomic Creator", "Violinist", "Songwriter"],
+      "jobTitle": ["Website Developer", "Mobile App Developer", "Webcomic Creator", "Violinist", "Songwriter"],
       "nationality": [{"@type": "Country", "name": "Philippines"}],
       "knowsLanguage": ["English", "Tagalog", "Japanese"],
       "sameAs": [
@@ -378,6 +387,15 @@
   }
   footer a{color:var(--ink-soft); text-decoration:underline;}
 
+  .work{display:grid; gap:1.25rem;}
+  .work article{background:var(--panel); border:1px solid var(--rule); border-radius:10px; overflow:hidden;}
+  .work img{display:block; width:100%; height:auto; border-bottom:1px solid var(--rule);}
+  .work div{padding:1rem 1.25rem 1.2rem;}
+  .work h3{margin:0 0 .3rem; font-size:1.05rem;}
+  .work p{margin:0 0 .6rem; font-size:.95rem; color:var(--ink-soft);}
+  .skills{margin:0; padding-left:1.1rem;}
+  .skills li{margin-bottom:.5rem;}
+
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
     .app-card{transition:none;}
@@ -385,10 +403,6 @@
 </style>
 </head>
 <body>
-
-<marquee behavior="scroll" direction="left" scrollamount="8" style="background-color: #ffcc00; color: #000; font-family: sans-serif; font-weight: bold; padding: 10px; font-size: 16px;">
-  🚧 UNDER DEVELOPMENT — CHECK BACK SOON! 🚧
-</marquee>
 
 <!-- Toggle Button -->
 <button class="nav-toggle-btn" id="openNav" aria-label="Open Navigation">
@@ -405,11 +419,13 @@
     </div>
     <ul class="nav-links">
       <li><a href="#hero" class="nav-item">About</a></li>
+      <li><a href="#websites" class="nav-item">Websites</a></li>
+      <li><a href="#skills" class="nav-item">Web Skills</a></li>
       <li><a href="#app" class="nav-item">App (Crush Counter)</a></li>
       <li><a href="#artcon1" class="nav-item">Art Con 1 Results</a></li>
       <li><a href="articles.html" class="nav-item">Articles</a></li>
       <li><a href="wow-l-live-shows/" class="nav-item">WOW L Live Shows</a></li>
-      <li><a href="pages/w" class="nav-item">WOW L Interview & Feature</a></li>
+      <li><a href="pages/w.html" class="nav-item">WOW L Interview & Feature</a></li>
       <li><a href="#webcomics" class="nav-item">Webcomics</a></li>
       <li><a href="#music" class="nav-item">Music & Violin</a></li>
     </ul>
@@ -424,11 +440,50 @@
     <span></span><span></span><span></span><span></span>
   </div>
   <h1>RD Osio</h1>
-  <p class="role-line">Builds mobile apps, draws webcomics, and writes songs — <em>usually all in the same week</em>.</p>
-  <p class="bio">RD Osio (legal name: Ron David M. Osio) is a Filipino mobile application developer, webcomic creator, violinist, and songwriter. <span class="lang">Works comfortably in English, Tagalog, and Japanese.</span></p>
+  <p class="role-line">Builds and maintains <em>websites and mobile apps</em>.</p>
+  <p class="bio">RD Osio (legal name: Ron David M. Osio) is a Filipino website and mobile app developer who also draws webcomics, plays violin and writes songs. <span class="lang">Works comfortably in English, Tagalog, and Japanese.</span></p>
 </header>
 
 <div class="wrap" style="padding-top:0;">
+
+  <section id="websites">
+    <div class="section-head">
+      <h2>Websites</h2>
+      <span class="tag">web</span>
+    </div>
+    <div class="work">
+      <article>
+        <a href="business/"><img src="images/portfolio/supplierlink.jpg" width="1200" height="750" alt="SupplierLink homepage with a supplier search box" loading="lazy"></a>
+        <div>
+          <h3>SupplierLink</h3>
+          <p>A supplier directory for small businesses, with search, supplier registration and offer posting. HTML, CSS, JavaScript and Supabase.</p>
+          <a class="comic-link" href="business/">Visit SupplierLink &rarr;</a>
+        </div>
+      </article>
+      <article>
+        <a href="wow-l-live-shows/"><img src="images/portfolio/wowl.jpg" width="1200" height="750" alt="W.O.W LIVE artist performance request page" loading="lazy"></a>
+        <div>
+          <h3>W.O.W LIVE artist portal</h3>
+          <p>An application page where performers send their details, with a form that saves to Supabase.</p>
+          <a class="comic-link" href="wow-l-live-shows/">Visit the artist portal &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <h2>Web skills</h2>
+      <span class="tag">on this site</span>
+    </div>
+    <ul class="skills">
+      <li><strong>Publishing:</strong> formatting and posting <a href="articles.html">articles</a>.</li>
+      <li><strong>SEO:</strong> page titles, meta descriptions and share previews.</li>
+      <li><strong>Schema markup:</strong> JSON-LD structured data.</li>
+      <li><strong>Automation:</strong> a build script that creates article cards.</li>
+      <li><strong>Tracking:</strong> Cloudflare Web Analytics and page view logging.</li>
+    </ul>
+  </section>
 
   <section id="app">
     <div class="section-head">
@@ -495,7 +550,7 @@
       <span style="height:40%"></span><span style="height:55%"></span><span style="height:20%"></span>
     </div>
     <p class="music-desc">Plays violin and writes original songs. More recordings and releases coming soon.</p>
-    <a class="comic-link" href="pages/w">Request a WOW L interview or feature &rarr;</a>
+    <a class="comic-link" href="pages/w.html">Request a WOW L interview or feature &rarr;</a>
   </section>
 
   <footer>

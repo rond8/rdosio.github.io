@@ -1,4 +1,10 @@
 {
   "buildCommand": "node scripts/build-articles.js",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/pages/w",
+      "destination": "/pages/w.html"
+    }
+  ]
 }
