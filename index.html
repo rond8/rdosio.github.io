@@ -12,9 +12,6 @@
 <meta property="og:url" content="https://apps.rdosio.shop/">
 <meta property="og:image" content="https://apps.rdosio.shop/images/portfolio/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <!-- Structured Data for Google & AI Parsers -->
 <script type="application/ld+json">
@@ -48,545 +45,133 @@
 </script>
 
 <style>
-  :root{
-    --paper:#f6f3ec;
-    --ink:#1c1a17;
-    --ink-soft:#4a463f;
-    --rule:#d8d2c4;
-    --brass:#a9762c;
-    --brass-deep:#7c541c;
-    --panel:#efe9db;
-    --max:640px;
-  }
-
-  *{box-sizing:border-box;}
-
-  html{scroll-behavior:smooth;}
-
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Inter',sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    opacity:.035;
-    background-image:radial-gradient(circle at 1px 1px, #000 1px, transparent 0);
-    background-size:3px 3px;
-  }
-
-  a{color:var(--brass-deep);}
-  a:hover{color:var(--brass);}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--brass-deep); outline-offset:3px;}
-
-  /* --- SIDE NAVIGATION STYLES --- */
-  .nav-toggle-btn {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 1001;
-    background: var(--panel);
-    border: 1px solid var(--rule);
-    color: var(--ink);
-    padding: 10px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    transition: background 0.2s ease, border-color 0.2s ease;
-  }
-  .nav-toggle-btn:hover {
-    border-color: var(--brass);
-    background: var(--paper);
-  }
-
-  .nav-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(28, 26, 23, 0.4);
-    backdrop-filter: blur(2px);
-    z-index: 1002;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  .nav-overlay.active {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .side-nav {
-    position: fixed;
-    top: 0;
-    right: -300px;
-    width: 280px;
-    height: 100%;
-    background: var(--paper);
-    border-left: 1px solid var(--rule);
-    z-index: 1003;
-    padding: 2.5rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: right 0.3s ease;
-    box-shadow: -8px 0 24px rgba(0,0,0,0.1);
-  }
-  .side-nav.active {
-    right: 0;
-  }
-
-  .nav-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 1rem;
-  }
-  .nav-header h3 {
-    font-family: 'Fraunces', serif;
-    margin: 0;
-    font-size: 1.2rem;
-  }
-  .close-btn {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: var(--ink-soft);
-    line-height: 1;
-  }
-
-  .nav-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-  .nav-links a {
-    text-decoration: none;
-    font-size: 1rem;
-    color: var(--ink);
-    font-weight: 500;
-    display: block;
-    transition: color 0.15s ease;
-  }
-  .nav-links a:hover {
-    color: var(--brass);
-  }
-
-  .nav-footer {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--ink-soft);
-    border-top: 1px solid var(--rule);
-    padding-top: 1rem;
-  }
-
-  /* --- EXISTING PAGE STYLES --- */
-  .wrap{
-    max-width:var(--max);
-    margin:0 auto;
-    padding:5rem 1.5rem 6rem;
-  }
-
-  header.hero{
-    padding:5rem 1.5rem 3.5rem;
-    max-width:var(--max);
-    margin:0 auto;
-  }
-
-  .staff{
-    display:flex;
-    flex-direction:column;
-    gap:5px;
-    width:56px;
-    margin-bottom:1.75rem;
-  }
-  .staff span{
-    display:block;
-    height:1px;
-    background:var(--rule);
-  }
-  .staff span:nth-child(3){background:var(--brass); height:2px;}
-
-  h1{
-    font-family:'Fraunces', serif;
-    font-optical-sizing:auto;
-    font-weight:500;
-    font-size:clamp(2.6rem, 7vw, 3.6rem);
-    line-height:1.05;
-    margin:0 0 1.1rem;
-    letter-spacing:-0.01em;
-  }
-
-  .role-line{
-    font-size:1.05rem;
-    color:var(--ink-soft);
-    margin:0 0 1.75rem;
-    max-width:32ch;
-  }
-
-  .role-line em{
-    font-style:normal;
-    color:var(--ink);
-    border-bottom:1px solid var(--brass);
-  }
-
-  p.bio{
-    font-size:1.05rem;
-    max-width:56ch;
-    margin:0;
-  }
-
-  p.bio .lang{
-    color:var(--ink-soft);
-    font-size:.95rem;
-  }
-
-  section{
-    padding:3.25rem 0;
-    border-top:1px solid var(--rule);
-  }
-
-  .section-head{
-    display:flex;
-    align-items:baseline;
-    justify-content:space-between;
-    gap:1rem;
-    margin-bottom:1.75rem;
-  }
-
-  .section-head h2{
-    font-family:'Fraunces', serif;
-    font-weight:500;
-    font-size:1.55rem;
-    margin:0;
-  }
-
-  .section-head .tag{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.78rem;
-    color:var(--brass-deep);
-    white-space:nowrap;
-  }
-
-  /* App project: framed like a small device card */
-  .app-card{
-    display:flex;
-    gap:1.25rem;
-    align-items:center;
-    background:var(--panel);
-    border:1px solid var(--rule);
-    border-radius:10px;
-    padding:1.1rem 1.25rem;
-    text-decoration:none;
-    color:inherit;
-    transition:border-color .15s ease, transform .15s ease;
-  }
-  .app-card:hover{border-color:var(--brass); transform:translateX(2px);}
-
-  .app-glyph{
-    flex:none;
-    width:52px;
-    height:52px;
-    border-radius:13px;
-    background:linear-gradient(160deg, #c98b3c, var(--brass-deep));
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#fff;
-    font-family:'Fraunces', serif;
-    font-size:1.3rem;
-  }
-
-  .app-copy h3{
-    margin:0 0 .2rem;
-    font-size:1.05rem;
-    font-weight:600;
-  }
-  .app-copy p{
-    margin:0;
-    font-size:.92rem;
-    color:var(--ink-soft);
-  }
-
-  /* Webcomic: film-strip / panel motif */
-  .panels{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:2px;
-    background:var(--ink);
-    border:1px solid var(--ink);
-    border-radius:6px;
-    overflow:hidden;
-    margin-bottom:1.1rem;
-  }
-  .panels div{
-    aspect-ratio:1/1;
-    background:
-      repeating-linear-gradient(135deg, #ded6c2 0 8px, #e7e0d0 8px 16px);
-  }
-  .panels div:nth-child(2){
-    background:
-      repeating-linear-gradient(45deg, #ddb377 0 8px, #e8c99a 8px 16px);
-  }
-
-  .comic-link{
-    display:inline-flex;
-    align-items:center;
-    gap:.5rem;
-    font-weight:600;
-    text-decoration:none;
-    border-bottom:1px solid var(--brass);
-    padding-bottom:2px;
-  }
-
-  /* Music: waveform */
-  .waveform{
-    display:flex;
-    align-items:flex-end;
-    gap:3px;
-    height:48px;
-    margin-bottom:1.1rem;
-  }
-  .waveform span{
-    flex:1;
-    background:var(--brass);
-    border-radius:2px;
-    opacity:.85;
-  }
-
-  .music-desc{
-    font-size:.98rem;
-    color:var(--ink-soft);
-    max-width:52ch;
-    margin:0;
-  }
-
-  footer{
-    padding-top:3rem;
-    border-top:1px solid var(--rule);
-    font-family:'IBM Plex Mono', monospace;
-    font-size:.8rem;
-    color:var(--ink-soft);
-  }
-  footer a{color:var(--ink-soft); text-decoration:underline;}
-
-  .work{display:grid; gap:1.25rem;}
-  .work article{background:var(--panel); border:1px solid var(--rule); border-radius:10px; overflow:hidden;}
-  .work img{display:block; width:100%; height:auto; border-bottom:1px solid var(--rule);}
-  .work div{padding:1rem 1.25rem 1.2rem;}
-  .work h3{margin:0 0 .3rem; font-size:1.05rem;}
-  .work p{margin:0 0 .6rem; font-size:.95rem; color:var(--ink-soft);}
-  .skills{margin:0; padding-left:1.1rem;}
-  .skills li{margin-bottom:.5rem;}
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    .app-card{transition:none;}
-  }
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#151821;--paper:#fff;--desk:#e9ecf5;--blue:#2447d6;--yellow:#ffd23f;--pink:#ff9db0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--desk);color:var(--ink);font:1.05rem/1.55 Atkinson,system-ui,sans-serif}
+.page{max-width:1080px;margin:0 auto;padding:1rem}
+h1,h2,h3{font-family:Bricolage,system-ui,sans-serif;line-height:1.05;margin:0 0 .6rem}
+h2{font-size:1.9rem}h3{font-size:1.4rem}
+p{margin:0 0 .8rem}
+a{color:var(--blue);text-underline-offset:3px;font-weight:700}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;padding:.25rem 0 1rem}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:14px}
+.panel{grid-column:span 6;background:var(--paper);border:3px solid var(--ink);padding:1.5rem;min-width:0}
+.hero{background:var(--yellow);padding:2rem 1.5rem}
+h1{font-size:clamp(4rem,15vw,9.5rem);font-weight:800;letter-spacing:-.035em;line-height:.9;margin-bottom:1.25rem}
+.lead{font-size:1.35rem;line-height:1.4;max-width:30ch;margin:0}
+.say{background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.say a{color:#fff}
+.bubble{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:2rem;padding:1.1rem 1.3rem;position:relative;margin-bottom:1.75rem}
+.bubble:after{content:"";position:absolute;left:2.2rem;bottom:-14px;width:22px;height:22px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.bubble p{margin:0}
+.site{padding:0;display:flex;flex-direction:column}
+.site img{display:block;width:100%;height:auto;border-bottom:3px solid var(--ink)}
+.site div{padding:1.25rem 1.5rem}
+.site p:last-child{margin:0}
+.skills{list-style:none;padding:0;margin:0;columns:2 18rem;column-gap:2.5rem}
+.skills li{break-inside:avoid;margin-bottom:.9rem}
+.pink{background:var(--pink)}
+.pink a{color:var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:1rem}
+.bars span{flex:1;background:var(--ink)}
+footer{padding:1rem 0 2rem;font-size:.95rem}
+@media(min-width:760px){
+ .c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}
+ .hero{padding:3rem 2.5rem;clip-path:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<!-- Toggle Button -->
-<button class="nav-toggle-btn" id="openNav" aria-label="Open Navigation">
-  ☰ Menu
-</button>
-
-<!-- Navigation Overlay & Sidebar Drawer -->
-<div class="nav-overlay" id="navOverlay"></div>
-<nav class="side-nav" id="sideNav">
-  <div>
-    <div class="nav-header">
-      <h3>Navigation</h3>
-      <button class="close-btn" id="closeNav" aria-label="Close Navigation">&times;</button>
-    </div>
-    <ul class="nav-links">
-      <li><a href="#hero" class="nav-item">About</a></li>
-      <li><a href="#websites" class="nav-item">Websites</a></li>
-      <li><a href="#skills" class="nav-item">Web Skills</a></li>
-      <li><a href="#app" class="nav-item">App (Crush Counter)</a></li>
-      <li><a href="#artcon1" class="nav-item">Art Con 1 Results</a></li>
-      <li><a href="articles.html" class="nav-item">Articles</a></li>
-      <li><a href="wow-l-live-shows/" class="nav-item">WOW L Live Shows</a></li>
-      <li><a href="pages/w.html" class="nav-item">WOW L Interview & Feature</a></li>
-      <li><a href="#webcomics" class="nav-item">Webcomics</a></li>
-      <li><a href="#music" class="nav-item">Music & Violin</a></li>
-    </ul>
+<div class="page">
+<nav aria-label="Sections"><a href="#websites">Websites</a><a href="#skills">Web skills</a><a href="#app">App</a><a href="articles.html">Articles</a><a href="#webcomics">Webcomics</a><a href="#music">Music</a></nav>
+<main>
+<div class="strip">
+  <header class="panel c4 hero" id="hero">
+    <h1>RD Osio</h1>
+    <p class="lead">I build and maintain websites and mobile apps.</p>
+  </header>
+  <div class="panel c2 say">
+    <div class="bubble"><p>I also draw webcomics, play violin and write songs.</p></div>
+    <p>Ron David M. Osio, from the Philippines. I work in English, Tagalog and Japanese.</p>
   </div>
-  <div class="nav-footer">
-    RD Osio Portfolio &copy;
-  </div>
-</nav>
-
-<header class="hero" id="hero">
-  <div class="staff" aria-hidden="true">
-    <span></span><span></span><span></span><span></span>
-  </div>
-  <h1>RD Osio</h1>
-  <p class="role-line">Builds and maintains <em>websites and mobile apps</em>.</p>
-  <p class="bio">RD Osio (legal name: Ron David M. Osio) is a Filipino website and mobile app developer who also draws webcomics, plays violin and writes songs. <span class="lang">Works comfortably in English, Tagalog, and Japanese.</span></p>
-</header>
-
-<div class="wrap" style="padding-top:0;">
-
-  <section id="websites">
-    <div class="section-head">
-      <h2>Websites</h2>
-      <span class="tag">web</span>
-    </div>
-    <div class="work">
-      <article>
-        <a href="business/"><img src="images/portfolio/supplierlink.jpg" width="1200" height="750" alt="SupplierLink homepage with a supplier search box" loading="lazy"></a>
-        <div>
-          <h3>SupplierLink</h3>
-          <p>A supplier directory for small businesses, with search, supplier registration and offer posting. HTML, CSS, JavaScript and Supabase.</p>
-          <a class="comic-link" href="business/">Visit SupplierLink &rarr;</a>
-        </div>
-      </article>
-      <article>
-        <a href="wow-l-live-shows/"><img src="images/portfolio/wowl.jpg" width="1200" height="750" alt="W.O.W LIVE artist performance request page" loading="lazy"></a>
-        <div>
-          <h3>W.O.W LIVE artist portal</h3>
-          <p>An application page where performers send their details, with a form that saves to Supabase.</p>
-          <a class="comic-link" href="wow-l-live-shows/">Visit the artist portal &rarr;</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="section-head">
-      <h2>Web skills</h2>
-      <span class="tag">on this site</span>
-    </div>
-    <ul class="skills">
-      <li><strong>Publishing:</strong> formatting and posting <a href="articles.html">articles</a>.</li>
-      <li><strong>SEO:</strong> page titles, meta descriptions and share previews.</li>
-      <li><strong>Schema markup:</strong> JSON-LD structured data.</li>
-      <li><strong>Automation:</strong> a build script that creates article cards.</li>
-      <li><strong>Tracking:</strong> Cloudflare Web Analytics and page view logging.</li>
-    </ul>
-  </section>
-
-  <section id="app">
-    <div class="section-head">
-      <h2>App</h2>
-      <span class="tag">android</span>
-    </div>
-    <a class="app-card" href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter">
-      <span class="app-glyph" aria-hidden="true">C</span>
-      <span class="app-copy">
-        <h3>Crush Counter</h3>
-        <p>Android app on Google Play — tap through to install.</p>
-      </span>
-    </a>
-  </section>
-
-  <section id="artcon1">
-    <div class="section-head">
-      <h2>Contest</h2>
-      <span class="tag">art con 1</span>
-    </div>
-    <a class="app-card" href="artcon1_result.html">
-      <span class="app-glyph" style="background: linear-gradient(160deg, #ffc417, #7a5c00);" aria-hidden="true">🏆</span>
-      <span class="app-copy">
-        <h3>Art Con 1 Official Results</h3>
-        <p>Theme: "TO MY CRUSH" — view the winners and full breakdown.</p>
-      </span>
-    </a>
-  </section>
-
-  <section id="articles">
-    <div class="section-head">
-      <h2>Articles</h2>
-      <span class="tag">writing</span>
-    </div>
-    <a class="app-card" href="articles.html">
-      <span class="app-glyph" style="background: linear-gradient(160deg, #7b8f6a, #2f4f2f);" aria-hidden="true">✍</span>
-      <span class="app-copy">
-        <h3>All Articles</h3>
-        <p>Browse the latest essays, interviews, and editorial pieces.</p>
-      </span>
-    </a>
-  </section>
-
-  <section id="webcomics">
-    <div class="section-head">
-      <h2>Webcomics</h2>
-      <span class="tag">webtoon canvas</span>
-    </div>
-    <div class="panels" aria-hidden="true">
-      <div></div><div></div><div></div>
-    </div>
-    <p><a class="comic-link" href="https://www.webtoons.com/p/community/en/u/_caud8">Read the comics on WEBTOON &rarr;</a></p>
-  </section>
-
-  <section id="music">
-    <div class="section-head">
-      <h2>Violin & Songwriting</h2>
-      <span class="tag">music</span>
-    </div>
-    <div class="waveform" aria-hidden="true">
-      <span style="height:35%"></span><span style="height:60%"></span><span style="height:25%"></span>
-      <span style="height:80%"></span><span style="height:45%"></span><span style="height:65%"></span>
-      <span style="height:30%"></span><span style="height:50%"></span><span style="height:70%"></span>
-      <span style="height:40%"></span><span style="height:55%"></span><span style="height:20%"></span>
-    </div>
-    <p class="music-desc">Plays violin and writes original songs. More recordings and releases coming soon.</p>
-    <a class="comic-link" href="pages/w.html">Request a WOW L interview or feature &rarr;</a>
-  </section>
-
-  <footer>
-    <p>Verified record: <a href="https://www.wikidata.org/wiki/Q141556701">Wikidata Q141556701</a></p>
-  </footer>
-
 </div>
 
+<div class="strip" id="websites">
+  <article class="panel c3 site">
+    <a href="business/"><img src="images/portfolio/supplierlink.jpg" width="1200" height="750" alt="SupplierLink homepage with a supplier search box"></a>
+    <div><h2>SupplierLink</h2>
+    <p>A supplier directory for small businesses, with search, supplier registration and offer posting. Built with HTML, CSS, JavaScript and Supabase.</p>
+    <p><a href="business/">Visit SupplierLink</a></p></div>
+  </article>
+  <article class="panel c3 site">
+    <a href="wow-l-live-shows/"><img src="images/portfolio/wowl.jpg" width="1200" height="750" alt="W.O.W LIVE artist application page"></a>
+    <div><h2>W.O.W LIVE artist portal</h2>
+    <p>An application page where performers send their details, with a form that saves to Supabase.</p>
+    <p><a href="wow-l-live-shows/">Visit the artist portal</a></p></div>
+  </article>
+</div>
+
+<div class="strip">
+  <section class="panel" id="skills">
+    <h2>What I do on a website</h2>
+    <ul class="skills">
+      <li><strong>Publishing.</strong> Formatting and posting <a href="articles.html">articles</a>.</li>
+      <li><strong>SEO.</strong> Page titles, meta descriptions and share previews.</li>
+      <li><strong>Schema markup.</strong> JSON-LD structured data.</li>
+      <li><strong>Automation.</strong> A build script that creates article cards.</li>
+      <li><strong>Tracking.</strong> Cloudflare Web Analytics and page view logging.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="strip">
+  <section class="panel c2" id="app">
+    <h3>Crush Counter</h3>
+    <p>My Android app.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter">Get it on Google Play</a>
+  </section>
+  <section class="panel c2" id="articles">
+    <h3>Articles</h3>
+    <p>Essays, interviews and editorial pieces.</p>
+    <a href="articles.html">Read the articles</a>
+  </section>
+  <section class="panel c2" id="artcon1">
+    <h3>Art Con 1</h3>
+    <p>Results of the "To My Crush" art contest.</p>
+    <a href="artcon1_result.html">See the winners</a>
+  </section>
+</div>
+
+<div class="strip">
+  <section class="panel c3 pink" id="webcomics">
+    <h2>Webcomics</h2>
+    <p>My comics are on WEBTOON Canvas.</p>
+    <a href="https://www.webtoons.com/p/community/en/u/_caud8">Read the comics</a>
+  </section>
+  <section class="panel c3" id="music">
+    <h2>Violin and songwriting</h2>
+    <p>I play violin and write original songs.</p>
+    <a href="pages/w.html">Request a WOW L interview or feature</a>
+    <div class="bars" aria-hidden="true"><span style="height:35%"></span><span style="height:60%"></span><span style="height:25%"></span><span style="height:80%"></span><span style="height:45%"></span><span style="height:65%"></span><span style="height:30%"></span><span style="height:50%"></span><span style="height:70%"></span><span style="height:40%"></span><span style="height:100%"></span><span style="height:55%"></span><span style="height:20%"></span><span style="height:45%"></span><span style="height:75%"></span><span style="height:35%"></span></div>
+  </section>
+</div>
+</main>
+<footer>Verified record: <a href="https://www.wikidata.org/wiki/Q141556701">Wikidata Q141556701</a></footer>
+</div>
 <script>
   // Page View Tracker Script
   fetch("https://rdosio.vercel.app/?page=" + encodeURIComponent(window.location.href))
     .then(response => console.log("View logged"))
     .catch(error => console.error("Error logging view:", error));
 
-  // Side Navigation Drawer JavaScript
-  const openNav = document.getElementById('openNav');
-  const closeNav = document.getElementById('closeNav');
-  const sideNav = document.getElementById('sideNav');
-  const navOverlay = document.getElementById('navOverlay');
-  const navItems = document.querySelectorAll('.nav-item');
-
-  function toggleMenu() {
-    sideNav.classList.toggle('active');
-    navOverlay.classList.toggle('active');
-  }
-
-  openNav.addEventListener('click', toggleMenu);
-  closeNav.addEventListener('click', toggleMenu);
-  navOverlay.addEventListener('click', toggleMenu);
-
-  navItems.forEach(item => {
-    item.addEventListener('click', () => {
-      sideNav.classList.remove('active');
-      navOverlay.classList.remove('active');
-    });
-  });
 </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1641709938311639"
      crossorigin="anonymous"></script>
