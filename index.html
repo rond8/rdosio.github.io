@@ -44,98 +44,80 @@
 </script>
 
 <style>
-@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:Atkinson;src:url(fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Atkinson;src:url(fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--ink:#151821;--paper:#fff;--desk:#e9ecf5;--blue:#2447d6;--yellow:#ffd23f;--pink:#ff9db0}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#16181d;--soft:#5b616e;--line:#e6e8ec;--blue:#1f4fd1}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--desk);color:var(--ink);font:1.05rem/1.55 Atkinson,system-ui,sans-serif}
-.page{max-width:1080px;margin:0 auto;padding:1rem}
-h1,h2,h3{font-family:Bricolage,system-ui,sans-serif;line-height:1.05;margin:0 0 .6rem}
-h2{font-size:1.9rem}h3{font-size:1.4rem}
-p{margin:0 0 .8rem}
-a{color:var(--blue);text-underline-offset:3px;font-weight:700}
-a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-nav{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;padding:.25rem 0 1rem}
-nav a{color:var(--ink);text-decoration:none}
-nav a:hover{text-decoration:underline}
-.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:14px}
-.panel{grid-column:span 6;background:var(--paper);border:3px solid var(--ink);padding:1.5rem;min-width:0}
-.hero{background:var(--yellow);padding:2rem 1.5rem}
-h1{font-size:clamp(4rem,15vw,9.5rem);font-weight:800;letter-spacing:-.035em;line-height:.9;margin-bottom:1.25rem}
-.lead{font-size:1.35rem;line-height:1.4;max-width:30ch;margin:0}
-.say{background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center}
-.say a{color:#fff}
-.bubble{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:2rem;padding:1.1rem 1.3rem;position:relative;margin-bottom:1.75rem}
-.bubble:after{content:"";position:absolute;left:2.2rem;bottom:-14px;width:22px;height:22px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
-.bubble p{margin:0}
-.site{padding:0;display:flex;flex-direction:column}
-.site img{display:block;width:100%;height:auto;border-bottom:3px solid var(--ink)}
-.site div{padding:1.25rem 1.5rem}
-.site p:last-child{margin:0}
-.skills{list-style:none;padding:0;margin:0;columns:2 18rem;column-gap:2.5rem}
-.skills li{break-inside:avoid;margin-bottom:.9rem}
-footer{padding:1rem 0 2rem;font-size:.95rem}
-@media(min-width:760px){
- .c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}
- .hero{padding:3rem 2.5rem;clip-path:none}
-}
+body{margin:0;background:#fff;color:var(--ink);font:1rem/1.65 Inter,system-ui,sans-serif}
+.page{max-width:960px;margin:0 auto;padding:0 1.5rem}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.2rem,5.5vw,3.5rem);font-weight:650;max-width:20ch;text-wrap:balance}
+h2{font-size:1.25rem;font-weight:600;margin-bottom:1.75rem}
+h3{font-size:1.1rem;font-weight:600;margin:1rem 0 .25rem}
+p{margin:0 0 .6rem;color:var(--soft)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem;padding:1.75rem 0;font-size:.95rem}
+.top strong{font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:1.5rem}
+nav a{color:var(--soft)}
+.intro{padding:4.5rem 0 5rem}
+.intro p{font-size:1.15rem;max-width:52ch;margin:1.25rem 0 1.5rem}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:2.5rem 2rem}
+.work img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+dl{margin:0;display:grid;grid-template-columns:12rem 1fr;gap:.9rem 2rem}
+dt{font-weight:600}
+dd{margin:0;color:var(--soft)}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:1rem}.intro{padding:2.5rem 0 3.5rem}}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;font-size:.9rem;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="page">
-<nav aria-label="Sections"><a href="#websites">Websites</a><a href="#app">App</a><a href="#skills">Web skills</a><a href="https://github.com/rond8">GitHub</a></nav>
+<header class="top"><strong>RD Osio</strong>
+  <nav aria-label="Main"><a href="#websites">Work</a><a href="#skills">Skills</a><a href="https://github.com/rond8">GitHub</a></nav>
+</header>
 <main>
-<div class="strip">
-  <header class="panel c4 hero" id="hero">
-    <h1>RD Osio</h1>
-    <p class="lead">I build and maintain websites and mobile apps.</p>
-  </header>
-  <div class="panel c2 say">
-    <div class="bubble"><p>I work with HTML, CSS, JavaScript and Supabase.</p></div>
-    <p>Ron David M. Osio, a developer from the Philippines.</p>
-    <p><a href="https://github.com/rond8">See my code on GitHub</a></p>
+<div class="intro">
+  <h1>I build and maintain websites and mobile apps.</h1>
+  <p>I'm Ron David M. Osio, a developer from the Philippines. I work with HTML, CSS, JavaScript and Supabase.</p>
+  <a href="https://github.com/rond8">See my code on GitHub</a>
+</div>
+<section id="websites">
+  <h2>Websites</h2>
+  <div class="work">
+    <article>
+      <a href="business/"><img src="images/portfolio/supplierlink.jpg" width="1200" height="750" alt="SupplierLink homepage with a supplier search box"></a>
+      <h3>SupplierLink</h3>
+      <p>A supplier directory for small businesses, with search, supplier registration and offer posting.</p>
+      <a href="business/">Visit SupplierLink</a>
+    </article>
+    <article>
+      <a href="wow-l-live-shows/"><img src="images/portfolio/wowl.jpg" width="1200" height="750" alt="W.O.W LIVE artist application page"></a>
+      <h3>W.O.W LIVE artist portal</h3>
+      <p>An application page for performers, with a form that saves to Supabase.</p>
+      <a href="wow-l-live-shows/">Visit the artist portal</a>
+    </article>
   </div>
-</div>
-
-<div class="strip" id="websites">
-  <article class="panel c3 site">
-    <a href="business/"><img src="images/portfolio/supplierlink.jpg" width="1200" height="750" alt="SupplierLink homepage with a supplier search box"></a>
-    <div><h2>SupplierLink</h2>
-    <p>A supplier directory for small businesses, with search, supplier registration and offer posting. Built with HTML, CSS, JavaScript and Supabase.</p>
-    <p><a href="business/">Visit SupplierLink</a></p></div>
-  </article>
-  <article class="panel c3 site">
-    <a href="wow-l-live-shows/"><img src="images/portfolio/wowl.jpg" width="1200" height="750" alt="W.O.W LIVE artist application page"></a>
-    <div><h2>W.O.W LIVE artist portal</h2>
-    <p>An application page where performers send their details, with a form that saves to Supabase.</p>
-    <p><a href="wow-l-live-shows/">Visit the artist portal</a></p></div>
-  </article>
-</div>
-
-<div class="strip">
-  <section class="panel" id="app">
-    <h2>Crush Counter</h2>
-    <p>My Android app, published on Google Play.</p>
-    <a href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter">Get it on Google Play</a>
-  </section>
-</div>
-
-<div class="strip">
-  <section class="panel" id="skills">
-    <h2>What I do on a website</h2>
-    <ul class="skills">
-      <li><strong>Publishing.</strong> Adding and formatting web pages.</li>
-      <li><strong>SEO.</strong> Page titles, meta descriptions and share previews.</li>
-      <li><strong>Schema markup.</strong> JSON-LD structured data.</li>
-      <li><strong>Automation.</strong> A build script that creates article cards.</li>
-      <li><strong>Tracking.</strong> Cloudflare Web Analytics and page view logging.</li>
-    </ul>
-  </section>
-</div>
-
+</section>
+<section id="app">
+  <h2>Mobile app</h2>
+  <p>Crush Counter, an Android app published on Google Play.</p>
+  <a href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter">Get Crush Counter</a>
+</section>
+<section id="skills">
+  <h2>What I do on a website</h2>
+  <dl>
+    <dt>Publishing</dt><dd>Adding and formatting web pages.</dd>
+    <dt>SEO</dt><dd>Page titles, meta descriptions and share previews.</dd>
+    <dt>Schema markup</dt><dd>JSON-LD structured data.</dd>
+    <dt>Automation</dt><dd>A build script that creates article cards.</dd>
+    <dt>Tracking</dt><dd>Cloudflare Web Analytics and page view logging.</dd>
+  </dl>
+</section>
 </main>
 <footer>Verified record: <a href="https://www.wikidata.org/wiki/Q141556701">Wikidata Q141556701</a></footer>
 </div>
