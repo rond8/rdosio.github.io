@@ -64,6 +64,11 @@ nav{display:flex;flex-wrap:wrap;gap:1.5rem}
 nav a{color:var(--soft)}
 .intro{padding:4.5rem 0 5rem}
 .intro p{font-size:1.15rem;max-width:52ch;margin:1.25rem 0 1.5rem}
+.feature{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;background:#faf5fc;border-radius:16px;padding:2rem;margin-bottom:2.5rem}
+.feature img{width:128px;height:128px;border-radius:28px}
+.feature div{flex:1;min-width:16rem}
+.feature h3{font-size:1.6rem;margin-top:0}
+.work h3{margin-top:1rem}
 section{padding:3.5rem 0;border-top:1px solid var(--line)}
 .work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:2.5rem 2rem}
 .work img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
@@ -78,14 +83,37 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;font-size:.9rem;colo
 <body>
 <div class="page">
 <header class="top"><strong>RD Osio</strong>
-  <nav aria-label="Main"><a href="#websites">Work</a><a href="#skills">Skills</a><a href="https://github.com/rond8">GitHub</a></nav>
+  <nav aria-label="Main"><a href="#app">Apps</a><a href="#websites">Websites</a><a href="#skills">Skills</a><a href="https://github.com/rond8">GitHub</a></nav>
 </header>
 <main>
 <div class="intro">
-  <h1>I build and maintain websites and mobile apps.</h1>
-  <p>I'm Ron David M. Osio, a developer from the Philippines. I work with HTML, CSS, JavaScript and Supabase.</p>
+  <h1>I build and maintain mobile apps and websites.</h1>
+  <p>I'm Ron David M. Osio, a developer from the Philippines. I work with JavaScript, React, Kotlin and Supabase.</p>
   <a href="https://github.com/rond8">See my code on GitHub</a>
 </div>
+<section id="app">
+  <h2>My apps</h2>
+  <article class="feature">
+    <img src="images/portfolio/crush-counter.png" width="256" height="256" alt="Crush Counter icon">
+    <div>
+      <h3>Crush Counter</h3>
+      <p>Send an anonymous heart to someone's username. Names are revealed only when the feeling is mutual. Built with React, Vite and Supabase, and published on Google Play.</p>
+      <a href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter">Get it on Google Play</a>
+    </div>
+  </article>
+  <div class="work">
+    <article>
+      <h3>Missing Sound</h3>
+      <p>Helps musicians find bandmates and gigs, with matching and live chat. Built with React, Vite and Supabase.</p>
+      <a href="https://missingsound.rdosio.shop">Visit Missing Sound</a>
+    </article>
+    <article>
+      <h3>Knight Quest</h3>
+      <p>A 3D game for Android, built with Kotlin and Three.js.</p>
+      <a href="https://github.com/rond8/KnightQuest">View the code</a>
+    </article>
+  </div>
+</section>
 <section id="websites">
   <h2>Websites</h2>
   <div class="work">
@@ -102,11 +130,6 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;font-size:.9rem;colo
       <a href="wow-l-live-shows/">Visit the artist portal</a>
     </article>
   </div>
-</section>
-<section id="app">
-  <h2>Mobile app</h2>
-  <p>Crush Counter, an Android app published on Google Play.</p>
-  <a href="https://play.google.com/store/apps/details?id=com.rdosio.crushcounter">Get Crush Counter</a>
 </section>
 <section id="skills">
   <h2>What I do on a website</h2>
